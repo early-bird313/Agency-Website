@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgWeb1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F8FAFC" />
+      <stop offset="100%" stop-color="#EFF6FF" />
+    </linearGradient>
+    <linearGradient id="primaryWeb1" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0052FF" />
+      <stop offset="100%" stop-color="#2563EB" />
+    </linearGradient>
+  </defs>
+  
+  <rect width="800" height="600" fill="url(#bgWeb1)" />
+  
+  <!-- Browser Frame -->
+  <rect x="70" y="50" width="660" height="500" rx="16" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2" filter="drop-shadow(0px 12px 24px rgba(0,0,0,0.06))" />
+  
+  <!-- Browser Chrome / Toolbar -->
+  <rect x="70" y="50" width="660" height="48" rx="16" fill="#F1F5F9" />
+  <rect x="70" y="80" width="660" height="18" fill="#F1F5F9" />
+  <line x1="70" y1="98" x2="730" y2="98" stroke="#E2E8F0" stroke-width="1" />
+  
+  <circle cx="100" cy="74" r="5" fill="#EF4444" />
+  <circle cx="116" cy="74" r="5" fill="#F59E0B" />
+  <circle cx="132" cy="74" r="5" fill="#10B981" />
+  
+  <rect x="180" y="62" width="440" height="24" rx="6" fill="#FFFFFF" stroke="#E2E8F0" />
+  <text x="320" y="78" fill="#64748B" font-family="system-ui, sans-serif" font-size="11">https://modernbusiness.io</text>
+
+  <!-- Website Mockup Body -->
+  <!-- Navbar -->
+  <rect x="100" y="118" width="600" height="32" rx="6" fill="#F8FAFC" />
+  <rect x="120" y="128" width="80" height="12" rx="3" fill="#0052FF" />
+  <rect x="580" y="124" width="100" height="20" rx="6" fill="url(#primaryWeb1)" />
+
+  <!-- Hero Section -->
+  <rect x="180" y="180" width="440" height="28" rx="6" fill="#0F172A" />
+  <rect x="240" y="220" width="320" height="14" rx="4" fill="#64748B" />
+  <rect x="280" y="244" width="240" height="14" rx="4" fill="#94A3B8" />
+
+  <rect x="330" y="280" width="140" height="36" rx="8" fill="url(#primaryWeb1)" />
+
+  <!-- 3 Feature Cards -->
+  <rect x="110" y="350" width="170" height="140" rx="12" fill="#F8FAFC" stroke="#E2E8F0" />
+  <circle cx="145" cy="385" r="16" fill="#DBEAFE" />
+  <rect x="130" y="420" width="100" height="12" rx="3" fill="#1E293B" />
+  <rect x="130" y="442" width="130" height="8" rx="2" fill="#94A3B8" />
+  <rect x="130" y="456" width="110" height="8" rx="2" fill="#CBD5E1" />
+
+  <rect x="315" y="350" width="170" height="140" rx="12" fill="#F8FAFC" stroke="#E2E8F0" />
+  <circle cx="350" cy="385" r="16" fill="#DCFCE7" />
+  <rect x="335" y="420" width="100" height="12" rx="3" fill="#1E293B" />
+  <rect x="335" y="442" width="130" height="8" rx="2" fill="#94A3B8" />
+  <rect x="335" y="456" width="110" height="8" rx="2" fill="#CBD5E1" />
+
+  <rect x="520" y="350" width="170" height="140" rx="12" fill="#F8FAFC" stroke="#E2E8F0" />
+  <circle cx="555" cy="385" r="16" fill="#F3E8FF" />
+  <rect x="540" y="420" width="100" height="12" rx="3" fill="#1E293B" />
+  <rect x="540" y="442" width="130" height="8" rx="2" fill="#94A3B8" />
+  <rect x="540" y="456" width="110" height="8" rx="2" fill="#CBD5E1" />
+</svg>

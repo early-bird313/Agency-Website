@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgVideo1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0F172A" />
+      <stop offset="100%" stop-color="#1E1B4B" />
+    </linearGradient>
+    <linearGradient id="glowVideo1" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0052FF" />
+      <stop offset="100%" stop-color="#8B5CF6" />
+    </linearGradient>
+  </defs>
+  
+  <rect width="800" height="600" fill="url(#bgVideo1)" />
+  
+  <!-- Subtle Grid lines -->
+  <g stroke="#334155" stroke-width="1" opacity="0.3">
+    <line x1="0" y1="150" x2="800" y2="150" />
+    <line x1="0" y1="300" x2="800" y2="300" />
+    <line x1="0" y1="450" x2="800" y2="450" />
+    <line x1="200" y1="0" x2="200" y2="600" />
+    <line x1="400" y1="0" x2="400" y2="600" />
+    <line x1="600" y1="0" x2="600" y2="600" />
+  </g>
+
+  <!-- Video Window Frame -->
+  <rect x="80" y="80" width="640" height="400" rx="16" fill="#1E293B" stroke="#475569" stroke-width="2" />
+  
+  <!-- Audio wave animation -->
+  <g fill="url(#glowVideo1)" opacity="0.7">
+    <rect x="220" y="250" width="8" height="60" rx="4" />
+    <rect x="240" y="230" width="8" height="100" rx="4" />
+    <rect x="260" y="260" width="8" height="40" rx="4" />
+    <rect x="280" y="220" width="8" height="120" rx="4" />
+    <rect x="300" y="240" width="8" height="80" rx="4" />
+    <rect x="320" y="210" width="8" height="140" rx="4" />
+    <rect x="340" y="235" width="8" height="90" rx="4" />
+    
+    <rect x="460" y="235" width="8" height="90" rx="4" />
+    <rect x="480" y="210" width="8" height="140" rx="4" />
+    <rect x="500" y="240" width="8" height="80" rx="4" />
+    <rect x="520" y="220" width="8" height="120" rx="4" />
+    <rect x="540" y="260" width="8" height="40" rx="4" />
+    <rect x="560" y="230" width="8" height="100" rx="4" />
+    <rect x="580" y="250" width="8" height="60" rx="4" />
+  </g>
+
+  <!-- Play button circle -->
+  <circle cx="400" cy="280" r="48" fill="#0052FF" filter="drop-shadow(0px 8px 16px rgba(0,82,255,0.4))" />
+  <polygon points="392,260 418,280 392,300" fill="#FFFFFF" />
+
+  <!-- Video timeline bar -->
+  <rect x="110" y="440" width="580" height="8" rx="4" fill="#334155" />
+  <rect x="110" y="440" width="260" height="8" rx="4" fill="#0052FF" />
+  <circle cx="370" cy="444" r="7" fill="#FFFFFF" />
+
+  <!-- Label -->
+  <text x="400" y="530" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="18" font-weight="600" text-anchor="middle">
+    Dynamic Brand Commercial &amp; Reel Edit
+  </text>
+</svg>
