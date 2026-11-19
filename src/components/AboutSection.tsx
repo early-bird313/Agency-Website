@@ -28,17 +28,17 @@ export default function AboutSection() {
   ];
 
   return (
-    <section id="about" className="py-20 md:py-28 bg-white">
+    <section id="about" className="py-20 md:py-28 bg-[#FAF8F5] border-t border-[#E8E2D8]/80">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl mx-auto text-center mb-16">
-          <div className="inline-flex items-center gap-1.5 text-xs font-bold text-blue-600 uppercase tracking-widest bg-blue-50 px-3 py-1 rounded-full mb-3">
+          <div className="inline-flex items-center gap-1.5 text-xs font-bold text-blue-600 uppercase tracking-widest bg-blue-50 px-3.5 py-1 rounded-full mb-3 border border-blue-100">
             <span>About Us</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-stone-900 tracking-tight">
             Built for Modern Businesses That Want Real Growth
           </h2>
-          <p className="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed">
-            {AGENCY_INFO.name} was founded on one clear premise: <span className="font-semibold text-slate-900">&ldquo;{AGENCY_INFO.slogan}&rdquo;</span>. We bridge the gap between creative visual artistry and measurable business outcomes.
+          <p className="mt-4 text-base sm:text-lg text-stone-600 leading-relaxed">
+            {AGENCY_INFO.name} was founded on one clear premise: <span className="font-semibold text-stone-900">&ldquo;{AGENCY_INFO.slogan}&rdquo;</span>. We bridge the gap between creative visual artistry and measurable business outcomes.
           </p>
         </div>
 
@@ -49,7 +49,7 @@ export default function AboutSection() {
             return (
               <div
                 key={idx}
-                className="p-8 rounded-2xl border border-slate-100 bg-slate-50/50 hover:bg-white hover:border-blue-100 hover:shadow-xl transition-all duration-300 flex flex-col justify-between"
+                className="p-8 rounded-2xl border border-[#E8E2D8] bg-white hover:border-blue-200 hover:shadow-xl transition-all duration-300 flex flex-col justify-between shadow-xs"
               >
                 <div>
                   <div
@@ -57,10 +57,10 @@ export default function AboutSection() {
                   >
                     <Icon className="w-6 h-6" />
                   </div>
-                  <h3 className="text-xl font-bold text-slate-900 mb-3">
+                  <h3 className="text-xl font-bold text-stone-900 mb-3">
                     {item.title}
                   </h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <p className="text-sm text-stone-600 leading-relaxed">
                     {item.description}
                   </p>
                 </div>
@@ -70,25 +70,25 @@ export default function AboutSection() {
         </div>
 
         {/* Quick Highlights / Why Us */}
-        <div className="mt-16 bg-slate-900 text-white rounded-3xl p-8 sm:p-12 flex flex-col md:flex-row items-center justify-between gap-8">
+        <div className="mt-16 bg-[#0A1128] text-white rounded-3xl p-8 sm:p-12 flex flex-col md:flex-row items-center justify-between gap-8 shadow-xl">
           <div className="max-w-lg">
             <h3 className="text-2xl font-bold tracking-tight mb-2">
               Ready to elevate your online presence?
             </h3>
-            <p className="text-slate-400 text-sm">
+            <p className="text-stone-300 text-sm">
               Whether you need high-performing ad creatives, dynamic video editing, or a brand new website — we are here to bring your vision to life.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-4">
-            <div className="flex items-center gap-2 bg-slate-800/80 px-4 py-2.5 rounded-xl text-xs font-semibold text-slate-300">
+            <div className="flex items-center gap-2 bg-white/10 px-4 py-2.5 rounded-xl text-xs font-semibold text-stone-200 backdrop-blur-xs">
               <Zap className="w-4 h-4 text-blue-400" />
               <span>Fast Turnaround</span>
             </div>
-            <div className="flex items-center gap-2 bg-slate-800/80 px-4 py-2.5 rounded-xl text-xs font-semibold text-slate-300">
+            <div className="flex items-center gap-2 bg-white/10 px-4 py-2.5 rounded-xl text-xs font-semibold text-stone-200 backdrop-blur-xs">
               <Target className="w-4 h-4 text-emerald-400" />
               <span>Conversion-Driven</span>
             </div>
-            <div className="flex items-center gap-2 bg-slate-800/80 px-4 py-2.5 rounded-xl text-xs font-semibold text-slate-300">
+            <div className="flex items-center gap-2 bg-white/10 px-4 py-2.5 rounded-xl text-xs font-semibold text-stone-200 backdrop-blur-xs">
               <Users className="w-4 h-4 text-purple-400" />
               <span>Dedicated Support</span>
             </div>

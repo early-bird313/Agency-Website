@@ -3,34 +3,44 @@
 import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { AGENCY_INFO } from '@/lib/constants';
 import { MessageSquare, Menu, X, ArrowUpRight, Shield } from 'lucide-react';
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const pathname = usePathname();
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
+      setScrolled(window.scrollY > 15);
     };
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  const navLinks = [
+    { label: 'Home', href: '/' },
+    { label: 'Services', href: '/services' },
+    { label: 'Our Works', href: '/our-works' },
+    { label: 'About Us', href: '/about' },
+    { label: 'Contact Us', href: '/contact' },
+  ];
+
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         scrolled
-          ? 'bg-white/90 backdrop-blur-md shadow-sm border-b border-slate-100 py-3'
-          : 'bg-white/60 backdrop-blur-sm py-4'
+          ? 'bg-[#FAF8F5]/95 backdrop-blur-md shadow-xs border-b border-[#E8E2D8] py-3.5'
+          : 'bg-[#FAF8F5]/85 backdrop-blur-sm border-b border-[#E8E2D8]/50 py-4.5'
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between">
-          {/* Logo & Brand Name */}
+          {/* Left: Logo + "SmartRise Studio" */}
           <Link href="/" className="flex items-center gap-3 group">
-            <div className="relative w-10 h-10 rounded-xl overflow-hidden shadow-sm border border-slate-100 bg-white flex items-center justify-center group-hover:scale-105 transition-transform">
+            <div className="relative w-10 h-10 rounded-xl overflow-hidden shadow-xs border border-[#E8E2D8] bg-white flex items-center justify-center group-hover:scale-105 transition-transform">
               <Image
                 src={AGENCY_INFO.logo}
                 alt={AGENCY_INFO.name}
@@ -40,53 +50,50 @@ export default function Navbar() {
               />
             </div>
             <div className="flex flex-col">
-              <span className="font-bold text-lg tracking-tight text-slate-900 group-hover:text-blue-600 transition-colors">
-                SmartRise<span className="text-blue-600 font-extrabold">.</span>
+              <span className="font-bold text-lg sm:text-xl tracking-tight text-stone-900 group-hover:text-blue-600 transition-colors">
+                SmartRise Studio
               </span>
-              <span className="text-[10px] uppercase tracking-wider font-semibold text-slate-400 -mt-1">
-                Studio
+              <span className="text-[10px] uppercase tracking-wider font-semibold text-stone-400 -mt-1 hidden sm:block">
+                Digital Agency
               </span>
             </div>
           </Link>
 
-          {/* Desktop Navigation Links */}
-          <nav className="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600">
-            <a
-              href="#work"
-              className="hover:text-blue-600 transition-colors py-1 relative hover:after:w-full after:w-0 after:h-0.5 after:bg-blue-600 after:absolute after:bottom-0 after:left-0 after:transition-all"
-            >
-              Our Work
-            </a>
-            <a
-              href="#about"
-              className="hover:text-blue-600 transition-colors py-1 relative hover:after:w-full after:w-0 after:h-0.5 after:bg-blue-600 after:absolute after:bottom-0 after:left-0 after:transition-all"
-            >
-              About
-            </a>
-            <a
-              href="#contact"
-              className="hover:text-blue-600 transition-colors py-1 relative hover:after:w-full after:w-0 after:h-0.5 after:bg-blue-600 after:absolute after:bottom-0 after:left-0 after:transition-all"
-            >
-              Contact
-            </a>
+          {/* Center: 5 Navigation Links (Home, Services, Our Works, About Us, Contact Us) */}
+          <nav className="hidden md:flex items-center gap-7 text-sm font-medium text-stone-600">
+            {navLinks.map((item) => {
+              const isActive = pathname === item.href;
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={`transition-colors py-1 relative ${
+                    isActive
+                      ? 'text-blue-600 font-semibold after:w-full after:h-0.5 after:bg-blue-600 after:absolute after:bottom-0 after:left-0'
+                      : 'hover:text-stone-900 hover:after:w-full after:w-0 after:h-0.5 after:bg-stone-400 after:absolute after:bottom-0 after:left-0 after:transition-all'
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
           </nav>
 
-          {/* Action CTAs */}
+          {/* Right: "Let's Talk" Button */}
           <div className="hidden md:flex items-center gap-4">
             <Link
               href="/admin"
-              className="text-xs text-slate-400 hover:text-slate-800 transition-colors flex items-center gap-1 px-2.5 py-1.5 rounded-lg hover:bg-slate-50"
+              className="text-xs text-stone-400 hover:text-stone-700 transition-colors flex items-center gap-1 px-2 py-1 rounded-md"
               title="Admin Portal"
             >
               <Shield className="w-3.5 h-3.5" />
-              <span>Admin</span>
             </Link>
 
             <a
               href={AGENCY_INFO.whatsappLink}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white font-medium text-sm px-4 py-2.5 rounded-xl shadow-sm hover:shadow-md transition-all active:scale-95"
+              className="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-medium text-sm px-5 py-2.5 rounded-full shadow-xs hover:shadow-md transition-all active:scale-95"
             >
               <MessageSquare className="w-4 h-4 fill-white/20" />
               <span>Let&apos;s Talk</span>
@@ -94,20 +101,20 @@ export default function Navbar() {
             </a>
           </div>
 
-          {/* Mobile Menu Button */}
+          {/* Mobile Hamburger Button */}
           <div className="flex md:hidden items-center gap-2">
             <a
               href={AGENCY_INFO.whatsappLink}
               target="_blank"
               rel="noopener noreferrer"
-              className="p-2 text-blue-600 bg-blue-50 rounded-lg"
+              className="p-2 text-white bg-blue-600 rounded-full"
               aria-label="WhatsApp"
             >
-              <MessageSquare className="w-5 h-5" />
+              <MessageSquare className="w-4 h-4" />
             </a>
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 text-slate-600 hover:text-slate-900 focus:outline-none"
+              className="p-2 text-stone-700 hover:text-stone-950 focus:outline-none"
               aria-label="Toggle menu"
             >
               {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -115,35 +122,28 @@ export default function Navbar() {
           </div>
         </div>
 
-        {/* Mobile dropdown */}
+        {/* Mobile Dropdown Menu */}
         {mobileMenuOpen && (
-          <div className="md:hidden mt-3 pt-3 pb-4 border-t border-slate-100 flex flex-col gap-3">
-            <a
-              href="#work"
-              onClick={() => setMobileMenuOpen(false)}
-              className="text-base font-medium text-slate-700 hover:text-blue-600 px-2 py-1.5 rounded-lg hover:bg-slate-50"
-            >
-              Our Work
-            </a>
-            <a
-              href="#about"
-              onClick={() => setMobileMenuOpen(false)}
-              className="text-base font-medium text-slate-700 hover:text-blue-600 px-2 py-1.5 rounded-lg hover:bg-slate-50"
-            >
-              About Us
-            </a>
-            <a
-              href="#contact"
-              onClick={() => setMobileMenuOpen(false)}
-              className="text-base font-medium text-slate-700 hover:text-blue-600 px-2 py-1.5 rounded-lg hover:bg-slate-50"
-            >
-              Contact
-            </a>
-            <div className="pt-2 border-t border-slate-100 flex items-center justify-between">
+          <div className="md:hidden mt-3 pt-3 pb-4 border-t border-[#E8E2D8] flex flex-col gap-2">
+            {navLinks.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                onClick={() => setMobileMenuOpen(false)}
+                className={`text-base font-medium px-3 py-2 rounded-xl transition-colors ${
+                  pathname === item.href
+                    ? 'text-blue-600 bg-blue-50/80 font-semibold'
+                    : 'text-stone-700 hover:bg-stone-100/70'
+                }`}
+              >
+                {item.label}
+              </Link>
+            ))}
+            <div className="pt-3 border-t border-[#E8E2D8] flex items-center justify-between px-2">
               <Link
                 href="/admin"
                 onClick={() => setMobileMenuOpen(false)}
-                className="text-xs text-slate-500 hover:text-slate-900 flex items-center gap-1.5 px-2 py-1"
+                className="text-xs text-stone-500 hover:text-stone-900 flex items-center gap-1.5"
               >
                 <Shield className="w-3.5 h-3.5" />
                 <span>Admin Login</span>
@@ -152,9 +152,9 @@ export default function Navbar() {
                 href={AGENCY_INFO.whatsappLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-xs font-semibold text-blue-600 bg-blue-50 px-3 py-1.5 rounded-lg"
+                className="text-xs font-semibold text-white bg-blue-600 px-3.5 py-1.5 rounded-full"
               >
-                WhatsApp: {AGENCY_INFO.whatsappNumber}
+                Let&apos;s Talk
               </a>
             </div>
           </div>

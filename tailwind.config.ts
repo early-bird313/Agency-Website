@@ -9,6 +9,12 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
+        canvas: {
+          DEFAULT: "#FAF8F5",
+          warm: "#F5F2EB",
+          border: "#E8E2D8",
+          card: "#FFFFFF",
+        },
         brand: {
           blue: "#0052FF",
           navy: "#0A1128",
@@ -19,7 +25,7 @@ const config: Config = {
         },
       },
       fontFamily: {
-        sans: ["var(--font-inter)", "sans-serif"],
+        sans: ["var(--font-inter)", "-apple-system", "BlinkMacSystemFont", "Segoe UI", "sans-serif"],
       },
     },
   },

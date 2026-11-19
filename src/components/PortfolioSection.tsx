@@ -82,7 +82,7 @@ export default function PortfolioSection() {
       if (cat) {
         setActiveCategory(cat);
         setTimeout(() => {
-          const el = document.getElementById('work');
+          const el = document.getElementById('our-works') || document.getElementById('work');
           if (el) {
             el.scrollIntoView({ behavior: 'smooth' });
           }
@@ -111,24 +111,24 @@ export default function PortfolioSection() {
   };
 
   return (
-    <section id="work" className="py-20 md:py-28 bg-slate-50/70 border-t border-slate-100">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="our-works" className="py-20 md:py-28 bg-[#FAF8F5] border-t border-[#E8E2D8]/80">
+      <div id="work" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto mb-12">
-          <div className="inline-flex items-center gap-1.5 text-xs font-bold text-blue-600 uppercase tracking-widest bg-blue-50 px-3 py-1 rounded-full mb-3">
+          <div className="inline-flex items-center gap-1.5 text-xs font-bold text-blue-600 uppercase tracking-widest bg-blue-50 px-3.5 py-1 rounded-full mb-3 border border-blue-100">
             <Layers className="w-3.5 h-3.5" />
             <span>Showcase</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
-            Our Selected Works
+          <h2 className="text-3xl sm:text-5xl font-extrabold text-stone-900 tracking-tight">
+            Our Works
           </h2>
-          <p className="mt-3 text-base text-slate-600">
-            A snapshot of our graphic designs, high-retention video edits, and custom web applications.
+          <p className="mt-3.5 text-base sm:text-lg text-stone-600 leading-relaxed">
+            Explore our latest graphic designs, high-retention video edits, and modern web applications crafted for real business growth.
           </p>
         </div>
 
         {/* Filter Navigation Tabs */}
-        <div className="flex flex-wrap items-center justify-center gap-2 mb-12">
+        <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-12">
           {categories.map((cat) => {
             const Icon = cat.icon;
             const count = getCategoryCount(cat.id);
@@ -138,19 +138,19 @@ export default function PortfolioSection() {
               <button
                 key={cat.id}
                 onClick={() => setActiveCategory(cat.id)}
-                className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium transition-all ${
+                className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                   isActive
                     ? 'bg-blue-600 text-white shadow-md shadow-blue-500/20 scale-105'
-                    : 'bg-white text-slate-600 hover:text-slate-900 hover:bg-slate-100 border border-slate-200'
+                    : 'bg-white text-stone-600 hover:text-stone-900 hover:bg-stone-50 border border-[#E8E2D8]'
                 }`}
               >
-                <Icon className={`w-4 h-4 ${isActive ? 'text-white' : 'text-slate-400'}`} />
+                <Icon className={`w-4 h-4 ${isActive ? 'text-white' : 'text-stone-400'}`} />
                 <span>{cat.label}</span>
                 <span
-                  className={`text-xs px-1.5 py-0.5 rounded-full font-mono ${
+                  className={`text-xs px-2 py-0.5 rounded-full font-mono ${
                     isActive
-                      ? 'bg-blue-700/60 text-white'
-                      : 'bg-slate-100 text-slate-600'
+                      ? 'bg-blue-700/70 text-white'
+                      : 'bg-stone-100 text-stone-500'
                   }`}
                 >
                   {count}
@@ -162,10 +162,10 @@ export default function PortfolioSection() {
 
         {/* Projects Grid */}
         {loading ? (
-          <div className="py-20 text-center text-slate-400">Loading portfolio works...</div>
+          <div className="py-20 text-center text-stone-400">Loading portfolio works...</div>
         ) : filteredProjects.length === 0 ? (
-          <div className="py-16 text-center bg-white rounded-2xl border border-slate-200 max-w-md mx-auto p-8">
-            <p className="text-slate-500 font-medium text-sm">
+          <div className="py-16 text-center bg-white rounded-2xl border border-[#E8E2D8] max-w-md mx-auto p-8 shadow-xs">
+            <p className="text-stone-500 font-medium text-sm">
               No projects added in this category yet.
             </p>
           </div>
@@ -179,10 +179,10 @@ export default function PortfolioSection() {
                 <div
                   key={project.id}
                   onClick={() => setSelectedProject(project)}
-                  className="group relative bg-white rounded-2xl overflow-hidden border border-slate-200/80 shadow-xs hover:shadow-xl hover:border-blue-200 transition-all duration-300 cursor-pointer flex flex-col"
+                  className="group relative bg-white rounded-2xl overflow-hidden border border-[#E8E2D8] shadow-xs hover:shadow-xl hover:border-blue-300 transition-all duration-300 cursor-pointer flex flex-col"
                 >
                   {/* Thumbnail Container */}
-                  <div className="relative w-full aspect-[4/3] bg-slate-100 overflow-hidden">
+                  <div className="relative w-full aspect-[4/3] bg-stone-100 overflow-hidden">
                     <Image
                       src={project.imageUrl}
                       alt={project.title}
@@ -192,8 +192,8 @@ export default function PortfolioSection() {
                     />
 
                     {/* Gradient Overlay on hover */}
-                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
-                      <span className="inline-flex items-center gap-1 text-xs font-semibold text-white bg-blue-600/90 px-3 py-1.5 rounded-lg backdrop-blur-xs">
+                    <div className="absolute inset-0 bg-gradient-to-t from-stone-950/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+                      <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-white bg-blue-600 px-3 py-1.5 rounded-full shadow-sm">
                         <span>View Details</span>
                         <ArrowUpRight className="w-3.5 h-3.5" />
                       </span>
@@ -202,15 +202,15 @@ export default function PortfolioSection() {
                     {/* Video Play Badge */}
                     {isVideo && (
                       <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-                        <div className="w-12 h-12 rounded-full bg-white/90 shadow-lg flex items-center justify-center text-blue-600 group-hover:scale-110 group-hover:bg-blue-600 group-hover:text-white transition-all">
+                        <div className="w-12 h-12 rounded-full bg-white/95 shadow-md flex items-center justify-center text-blue-600 group-hover:scale-110 group-hover:bg-blue-600 group-hover:text-white transition-all">
                           <Play className="w-5 h-5 fill-current ml-0.5" />
                         </div>
                       </div>
                     )}
 
-                    {/* Top Category Badge */}
+                    {/* Category Badge */}
                     <div className="absolute top-3 left-3">
-                      <span className="text-[11px] font-bold tracking-wide uppercase px-2.5 py-1 rounded-md bg-white/90 text-slate-800 shadow-xs backdrop-blur-xs border border-white/50">
+                      <span className="text-[10px] font-bold tracking-wide uppercase px-2.5 py-1 rounded-full bg-white/95 text-stone-800 shadow-xs border border-white/50">
                         {project.category.replace('-', ' ')}
                       </span>
                     </div>
@@ -218,7 +218,7 @@ export default function PortfolioSection() {
                     {/* Web indicator badge */}
                     {isWeb && project.liveDemoUrl && (
                       <div className="absolute top-3 right-3">
-                        <span className="text-[10px] font-semibold text-blue-700 bg-blue-50/95 border border-blue-200 px-2 py-0.5 rounded shadow-xs flex items-center gap-1">
+                        <span className="text-[10px] font-semibold text-blue-700 bg-blue-50/95 border border-blue-200 px-2.5 py-0.5 rounded-full shadow-xs flex items-center gap-1">
                           <Globe className="w-3 h-3" />
                           <span>Live Site</span>
                         </span>
@@ -234,21 +234,21 @@ export default function PortfolioSection() {
                           {project.client}
                         </div>
                       )}
-                      <h3 className="font-bold text-base sm:text-lg text-slate-900 group-hover:text-blue-600 transition-colors line-clamp-2">
+                      <h3 className="font-bold text-base sm:text-lg text-stone-900 group-hover:text-blue-600 transition-colors line-clamp-2">
                         {project.title}
                       </h3>
-                      <p className="mt-1.5 text-xs sm:text-sm text-slate-500 line-clamp-2 leading-relaxed">
+                      <p className="mt-1.5 text-xs sm:text-sm text-stone-500 line-clamp-2 leading-relaxed">
                         {project.description}
                       </p>
                     </div>
 
                     {/* Tags */}
                     {project.tags && project.tags.length > 0 && (
-                      <div className="mt-4 pt-3 border-t border-slate-100 flex flex-wrap gap-1.5">
+                      <div className="mt-4 pt-3 border-t border-stone-100 flex flex-wrap gap-1.5">
                         {project.tags.slice(0, 3).map((tag, idx) => (
                           <span
                             key={idx}
-                            className="text-[11px] font-medium text-slate-500 bg-slate-50 px-2 py-0.5 rounded"
+                            className="text-[11px] font-medium text-stone-500 bg-[#FAF8F5] px-2.5 py-0.5 rounded-md border border-[#E8E2D8]/60"
                           >
                             #{tag}
                           </span>
