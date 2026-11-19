@@ -60,7 +60,7 @@ export default function Navbar() {
           </Link>
 
           {/* Center: 5 Navigation Links (Home, Services, Our Works, About Us, Contact Us) */}
-          <nav className="hidden md:flex items-center gap-7 text-sm font-medium text-stone-600">
+          <nav className="hidden sm:flex items-center gap-5 md:gap-7 text-xs sm:text-sm font-medium text-stone-600">
             {navLinks.map((item) => {
               const isActive = pathname === item.href;
               return (
@@ -80,7 +80,7 @@ export default function Navbar() {
           </nav>
 
           {/* Right: "Let's Talk" Button */}
-          <div className="hidden md:flex items-center gap-4">
+          <div className="hidden sm:flex items-center gap-3 md:gap-4">
             <Link
               href="/admin"
               className="text-xs text-stone-400 hover:text-stone-700 transition-colors flex items-center gap-1 px-2 py-1 rounded-md"
@@ -93,7 +93,7 @@ export default function Navbar() {
               href={AGENCY_INFO.whatsappLink}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-medium text-sm px-5 py-2.5 rounded-full shadow-xs hover:shadow-md transition-all active:scale-95"
+              className="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-medium text-xs sm:text-sm px-4 sm:px-5 py-2 sm:py-2.5 rounded-full shadow-xs hover:shadow-md transition-all active:scale-95"
             >
               <MessageSquare className="w-4 h-4 fill-white/20" />
               <span>Let&apos;s Talk</span>
@@ -102,7 +102,7 @@ export default function Navbar() {
           </div>
 
           {/* Mobile Hamburger Button */}
-          <div className="flex md:hidden items-center gap-2">
+          <div className="flex sm:hidden items-center gap-2">
             <a
               href={AGENCY_INFO.whatsappLink}
               target="_blank"
@@ -124,7 +124,7 @@ export default function Navbar() {
 
         {/* Mobile Dropdown Menu */}
         {mobileMenuOpen && (
-          <div className="md:hidden mt-3 pt-3 pb-4 border-t border-[#E8E2D8] flex flex-col gap-2">
+          <div className="sm:hidden mt-3 pt-3 pb-4 border-t border-[#E8E2D8] flex flex-col gap-2">
             {navLinks.map((item) => (
               <Link
                 key={item.href}
