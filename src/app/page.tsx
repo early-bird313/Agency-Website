@@ -1,5 +1,5 @@
 import Navbar from '@/components/Navbar';
-import Hero from '@/components/Hero';
+import HeroBannerSlider from '@/components/HeroBannerSlider';
 import PortfolioSection from '@/components/PortfolioSection';
 import AboutSection from '@/components/AboutSection';
 import ContactSection from '@/components/ContactSection';
@@ -10,7 +10,8 @@ export default function Home() {
     <div className="flex min-h-screen flex-col bg-white">
       <Navbar />
       <main className="flex-1">
-        <Hero />
+        {/* Main Hero 1920x786 Banner Slider with Clickable CTAs */}
+        <HeroBannerSlider />
         <PortfolioSection />
         <AboutSection />
         <ContactSection />

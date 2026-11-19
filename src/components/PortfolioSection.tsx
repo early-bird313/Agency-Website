@@ -75,6 +75,24 @@ export default function PortfolioSection() {
     loadProjects();
   }, []);
 
+  // Listen for filter events triggered from Hero Banner or navigation
+  useEffect(() => {
+    const handleFilterEvent = (e: any) => {
+      const cat = e.detail?.category;
+      if (cat) {
+        setActiveCategory(cat);
+        setTimeout(() => {
+          const el = document.getElementById('work');
+          if (el) {
+            el.scrollIntoView({ behavior: 'smooth' });
+          }
+        }, 50);
+      }
+    };
+    window.addEventListener('filter-portfolio', handleFilterEvent);
+    return () => window.removeEventListener('filter-portfolio', handleFilterEvent);
+  }, []);
+
   const categories = [
     { id: 'all' as PortfolioCategory, label: 'All Projects', icon: LayoutGrid },
     { id: 'graphic-design' as PortfolioCategory, label: 'Graphic Design', icon: Palette },
