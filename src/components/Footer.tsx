@@ -7,10 +7,16 @@ export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-white border-t border-stone-200/80 text-stone-600 select-none">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-10">
-        {/* Main 4-Column Layout (Graphy Minimal Style) */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-12 pb-12">
+    <footer className="bg-[#FAF8F5] pb-10 sm:pb-14 pt-4 select-none">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Footer Background Shape (Graphy Style Floating Card Container) */}
+        <div className="rounded-[28px] sm:rounded-[36px] bg-white border border-stone-200/90 p-8 sm:p-12 lg:p-14 shadow-sm relative overflow-hidden text-stone-600">
+          {/* Subtle Ambient Background Gradients */}
+          <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-bl from-blue-50/60 via-stone-50/30 to-transparent rounded-full blur-2xl pointer-events-none" />
+          <div className="absolute -bottom-20 -left-20 w-80 h-80 bg-gradient-to-tr from-sky-50/40 via-stone-50/20 to-transparent rounded-full blur-2xl pointer-events-none" />
+
+          {/* Main 4-Column Layout (Graphy Minimal Style) */}
+          <div className="relative z-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-12 pb-12">
           {/* Brand Info & Mission (Left Side - 5 columns) */}
           <div className="lg:col-span-5 flex flex-col justify-between">
             <div>
@@ -207,7 +213,7 @@ export default function Footer() {
         </div>
 
         {/* Bottom Copyright Strip */}
-        <div className="pt-6 border-t border-stone-200/80 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-stone-500">
+        <div className="relative z-10 pt-6 border-t border-stone-200/80 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-stone-500">
           <p>
             &copy; {currentYear} {AGENCY_INFO.name}. All rights reserved.
           </p>
@@ -216,6 +222,7 @@ export default function Footer() {
           </p>
         </div>
       </div>
-    </footer>
+    </div>
+  </footer>
   );
 }
