@@ -18,6 +18,8 @@ import {
   Mail,
   MapPin,
   X,
+  XCircle,
+  CheckCircle2,
   ChevronLeft,
   ChevronRight,
   Star,
@@ -463,12 +465,12 @@ function FeaturedWorksSection() {
           onMouseLeave={() => setIsPaused(false)}
         >
           {/* Deck Container */}
-          <div className="relative min-h-[640px] sm:min-h-[490px]">
+          <div className="relative min-h-[760px] sm:min-h-[700px] lg:min-h-[530px]">
             {FEATURED_WORKS.map((work, index) => {
               const depth = getDepth(index);
               const isFront = depth === 0;
 
-              const translateY = -depth * 46;
+              const translateY = -depth * 44;
               const scale = 1 - depth * 0.045;
               const zIndex = total - depth;
               const opacity = 1 - depth * 0.08;
@@ -493,9 +495,9 @@ function FeaturedWorksSection() {
                       : `${work.peekBg} cursor-pointer hover:brightness-[1.03]`
                   }`}
                 >
-                  <div className="p-6 sm:p-10 lg:p-11">
+                  <div className="p-6 sm:p-9 lg:p-10">
                     {/* Top Category Strip (always visible when card peeks behind) */}
-                    <div className="flex items-center justify-between mb-5 sm:mb-6">
+                    <div className="flex items-center justify-between mb-4 sm:mb-6">
                       <span className="text-sm sm:text-base font-bold text-[#0B132B]/90 tracking-tight">
                         {work.category}
                       </span>
@@ -506,29 +508,29 @@ function FeaturedWorksSection() {
 
                     {/* Main Split Layout: Left Details + Right Visual Sample */}
                     <div
-                      className={`grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-center transition-opacity duration-300 ${
+                      className={`grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center transition-opacity duration-300 ${
                         isFront ? 'opacity-100' : 'opacity-40 pointer-events-none select-none'
                       }`}
                     >
                       {/* Left Column */}
                       <div className="lg:col-span-6 flex flex-col justify-between">
                         <div>
-                          <h3 className="text-2xl sm:text-3.5xl lg:text-4xl font-extrabold text-[#0B132B] tracking-tight leading-tight">
+                          <h3 className="text-2xl sm:text-3.5xl lg:text-3.5xl font-extrabold text-[#0B132B] tracking-tight leading-tight">
                             {work.title}
                           </h3>
-                          <p className="mt-3 text-sm sm:text-base text-[#0B132B]/85 leading-relaxed max-w-md">
+                          <p className="mt-2.5 text-sm sm:text-base text-[#0B132B]/85 leading-relaxed max-w-md">
                             {work.summary}
                           </p>
                         </div>
 
                         {/* Two Bold Metrics Badges */}
-                        <div className="grid grid-cols-2 gap-6 mt-6 mb-7">
+                        <div className="grid grid-cols-2 gap-4 mt-5 mb-6">
                           {work.stats.map((stat, sIdx) => (
                             <div key={sIdx}>
-                              <p className="text-3xl sm:text-4.5xl font-black text-[#0B132B] tracking-tight">
+                              <p className="text-3xl sm:text-4xl font-black text-[#0B132B] tracking-tight">
                                 {stat.value}
                               </p>
-                              <p className="text-xs sm:text-sm font-semibold text-[#0B132B]/75 mt-1">
+                              <p className="text-xs sm:text-sm font-semibold text-[#0B132B]/75 mt-0.5">
                                 {stat.label}
                               </p>
                             </div>
@@ -539,7 +541,7 @@ function FeaturedWorksSection() {
                         <div className="flex flex-wrap items-center gap-3">
                           <Link
                             href="/our-works"
-                            className="inline-flex items-center gap-2 bg-[#0B132B] hover:bg-stone-900 text-white font-semibold text-sm px-6 py-3.5 rounded-full transition-all active:scale-95 shadow-md"
+                            className="inline-flex items-center gap-2 bg-[#0B132B] hover:bg-stone-900 text-white font-semibold text-sm px-6 py-3 rounded-full transition-all active:scale-95 shadow-md"
                           >
                             <span>View Full Case Study</span>
                             <ArrowRight className="w-4 h-4" />
@@ -575,7 +577,7 @@ function FeaturedWorksSection() {
           </div>
 
           {/* Bottom Deck Controls & Category Switcher */}
-          <div className="mt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="relative z-30 mt-10 sm:mt-12 flex flex-col sm:flex-row items-center justify-between gap-4">
             <div className="flex flex-wrap items-center justify-center gap-2">
               {FEATURED_WORKS.map((work, idx) => (
                 <button
