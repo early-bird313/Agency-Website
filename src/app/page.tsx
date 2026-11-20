@@ -498,108 +498,11 @@ function FeaturedWorksSection() {
 }
 
 // ============================================================================
-// SECTION 3: THE SMARTRISE SYSTEM (Midnight Navy Brand Contrast)
+// SECTION 3: FROM IDEA TO MEASURABLE GROWTH (4-Step Cyber Architecture)
 // ============================================================================
-function WhySmartRiseSection() {
-  const randomPoints = [
-    'Generic static flyers that viewers scroll right past',
-    'Slow or missing website causing lost leads in DMs',
-    'Boosting posts blindly with zero Pixel retargeting',
-    'Juggling 3–4 disconnected freelancers every month',
-  ];
-
-  const smartRisePoints = [
-    'Scroll-stopping Reels & cohesive brand visuals',
-    'Fast, mobile-first website capturing orders 24/7',
-    'Tracked Meta ad funnels engineered for real ROI',
-    'One dedicated creative & marketing growth partner',
-  ];
-
+function ProcessSection() {
   return (
-    <section id="system" className="py-20 sm:py-24 bg-[#0B132B] text-white scroll-mt-16">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-2xl mx-auto mb-14">
-          <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-sky-300 bg-blue-950 border border-blue-800/80 px-3.5 py-1.5 rounded-full">
-            <Sparkles className="w-3.5 h-3.5" />
-            <span>Why SmartRise Studio</span>
-          </span>
-          <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight mt-4">
-            Posting Is Not Enough.{' '}
-            <span className="text-sky-400">You Need a Growth System.</span>
-          </h2>
-          <p className="mt-3 text-sm sm:text-base text-slate-300 leading-relaxed">
-            Most small businesses waste ad budget because their creatives, website, and ads don’t
-            work together. We fix the entire chain.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 max-w-5xl mx-auto">
-          {/* The Old Way */}
-          <div className="rounded-3xl bg-white/[0.04] border border-white/10 p-7 sm:p-9">
-            <p className="text-xs font-bold uppercase tracking-widest text-rose-300 mb-2">
-              The Old Way
-            </p>
-            <h3 className="text-xl font-bold text-white mb-6">Random Posting &amp; Boosting</h3>
-            <ul className="space-y-4">
-              {randomPoints.map((pt, i) => (
-                <li key={i} className="flex items-start gap-3 text-sm text-slate-300">
-                  <XCircle className="w-5 h-5 text-rose-400 shrink-0 mt-0.5" />
-                  <span>{pt}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* The SmartRise Way */}
-          <div className="rounded-3xl bg-gradient-to-br from-blue-600/25 to-blue-950/60 border border-blue-500/60 p-7 sm:p-9 shadow-xl">
-            <p className="text-xs font-bold uppercase tracking-widest text-sky-300 mb-2">
-              The SmartRise Way
-            </p>
-            <h3 className="text-xl font-bold text-white mb-6">Complete SmartRise System</h3>
-            <ul className="space-y-4">
-              {smartRisePoints.map((pt, i) => (
-                <li key={i} className="flex items-start gap-3 text-sm text-slate-100 font-medium">
-                  <CheckCircle2 className="w-5 h-5 text-sky-400 shrink-0 mt-0.5" />
-                  <span>{pt}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-// ============================================================================
-// SECTION 4: FROM IDEA TO MEASURABLE GROWTH (4-Step Cyber Architecture)
-// ============================================================================
-function ProcessAndTestimonials() {
-  const testimonials = [
-    {
-      quote:
-        'SmartRise redesigned our landing page and edited 10 product Reels. Within the first month our ad cost dropped and website inquiries doubled.',
-      name: 'Daniel Brooks',
-      role: 'Founder, Brooks Home Services (USA)',
-    },
-    {
-      quote:
-        'Finally an agency that understands both clean design and actual business conversions. Fast communication and zero fluff.',
-      name: 'Sarah Jenkins',
-      role: 'Director, UrbanThread Co. (UK)',
-    },
-    {
-      quote:
-        'আগে শুধু বুস্ট করেই টাকা নষ্ট হতো। স্মার্ট রাইজ স্টুডিও আমাদের ব্র্যান্ডিং, রিলস আর ওয়েবসাইট একসাথে সেটআপ করার পর অর্ডার অনেক বেড়েছে।',
-      name: 'Tanvir Ahmed',
-      role: 'Owner, Roast & Bean (Bangladesh)',
-    },
-  ];
-
-  return (
-    <>
-      {/* 🚀 CYBER DIAGRAM PROCESS SECTION MATCHING REFERENCE BLUEPRINT */}
-      <section id="process" className="py-20 sm:py-28 bg-[#070D1E] relative overflow-hidden text-white scroll-mt-16">
+    <section id="process" className="py-20 sm:py-28 bg-[#070D1E] relative overflow-hidden text-white scroll-mt-16">
         {/* Subtle Cyber Grid Pattern Background */}
         <div
           className="absolute inset-0 pointer-events-none opacity-40"
@@ -854,51 +757,11 @@ function ProcessAndTestimonials() {
           </div>
         </div>
       </section>
-
-      {/* 🌟 TESTIMONIALS SECTION */}
-      <section id="testimonials" className="py-20 sm:py-24 bg-[#FAF8F5] border-t border-[#E8E2D8]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-14">
-            <span className="text-xs font-bold text-blue-600 uppercase tracking-widest bg-blue-50 border border-blue-200/80 px-3.5 py-1.5 rounded-full">
-              Client Feedback
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-stone-900 tracking-tight mt-3">
-              Trusted by Growing Businesses
-            </h2>
-            <p className="mt-3 text-sm sm:text-base text-stone-600 leading-relaxed">
-              Real feedback from business owners across USA, UK, and Bangladesh who scaled with SmartRise Studio.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {testimonials.map((t, i) => (
-              <div
-                key={i}
-                className="bg-white rounded-3xl border border-[#E8E2D8] p-7 flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow"
-              >
-                <div>
-                  <div className="flex items-center gap-1 text-amber-400 mb-4">
-                    {[...Array(5)].map((_, s) => (
-                      <Star key={s} className="w-4 h-4 fill-amber-400" />
-                    ))}
-                  </div>
-                  <p className="text-sm text-stone-700 leading-relaxed">&ldquo;{t.quote}&rdquo;</p>
-                </div>
-                <div className="mt-6 pt-4 border-t border-[#E8E2D8]/70">
-                  <p className="text-sm font-bold text-stone-900">{t.name}</p>
-                  <p className="text-xs text-stone-500">{t.role}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-    </>
   );
 }
 
 // ============================================================================
-// SECTION 6: CONTACT & FREE AUDIT SECTION
+// SECTION 4: CONTACT & FREE AUDIT SECTION
 // ============================================================================
 function ContactSection() {
   const [name, setName] = useState('');
@@ -1144,8 +1007,7 @@ export default function Home() {
       <main className="flex-1">
         <HeroBannerSlider />
         <FeaturedWorksSection />
-        <WhySmartRiseSection />
-        <ProcessAndTestimonials />
+        <ProcessSection />
         <ContactSection />
       </main>
 
