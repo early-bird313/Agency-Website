@@ -10,6 +10,7 @@ import {
   Film,
   Globe,
   TrendingUp,
+  ArrowLeft,
   ArrowRight,
   Sparkles,
   Play,
@@ -86,347 +87,131 @@ function TrustStrip() {
 }
 
 // ============================================================================
-// SECTION 2: UPGRADED "FEATURED WORKS" (VISERX STACKED CARDS + REAL MEDIA)
+// SECTION 2: 3D COVER-FLOW "FEATURED WORKS" SHOWCASE (IMAGE / VIDEO / WEB MOCKUP)
 // ============================================================================
-interface FeaturedWorkItem {
+interface ShowcaseItem {
   id: string;
-  category: 'Graphic Design' | 'Video Editing' | 'Website Design' | 'Digital Marketing';
+  category: 'Graphic Design' | 'Video Editing' | 'Website Design';
   title: string;
-  client: string;
-  summary: string;
-  stats: { value: string; label: string }[];
-  deliverables: string[];
-  cardBg: string;
-  peekBg: string;
-  sampleType: 'image' | 'video' | 'website' | 'marketing';
-  sampleImage?: string;
-  sampleVideoUrl?: string;
-  sampleWebUrl?: string;
+  type: 'image' | 'video' | 'website';
+  image: string;
+  videoUrl?: string;
+  mockUrl?: string;
+  badge: string;
 }
 
-const FEATURED_WORKS: FeaturedWorkItem[] = [
+const SHOWCASE_ITEMS: ShowcaseItem[] = [
   {
-    id: 'work-graphic',
+    id: 'showcase-1',
     category: 'Graphic Design',
-    title: 'Roast & Bean Brand Identity & Social Kit',
-    client: 'Roast & Bean Cafe (BD)',
-    summary:
-      'From generic flyers to high-converting social media creatives and packaging visuals that build instant customer credibility and boost ad click-through rates.',
-    stats: [
-      { value: '+68%', label: 'Ad Click-Through' },
-      { value: '3.2x', label: 'Social Engagement' },
-    ],
-    deliverables: ['Brand Identity System', '15 Carousel & Ad Creatives', 'Packaging & Print Visuals'],
-    cardBg: 'bg-[#8FB8FA]',
-    peekBg: 'bg-[#A6C7FC]',
-    sampleType: 'image',
-    sampleImage: '/portfolio/post-1.jpg',
+    title: 'Brand Identity & Social Kit',
+    type: 'image',
+    image: '/portfolio/post-1.jpg',
+    badge: 'Graphic Design',
   },
   {
-    id: 'work-video',
+    id: 'showcase-2',
     category: 'Video Editing',
-    title: 'Apex High-Retention Reels & Shorts',
-    client: 'Apex Fitness Studio (USA)',
-    summary:
-      'Fast-paced 3-second visual hooks, kinetic typography, dynamic SFX, and color grading that turned raw smartphone footage into viral organic sales leads.',
-    stats: [
-      { value: '3.4x', label: 'Avg. Watch Time' },
-      { value: '180K+', label: 'Organic Views' },
-    ],
-    deliverables: ['12 Editorial Reels (9:16)', 'Custom Sound Design & SFX', 'Hook & Retention Pacing'],
-    cardBg: 'bg-[#84B1F9]',
-    peekBg: 'bg-[#9DC1FB]',
-    sampleType: 'video',
-    sampleImage: '/banners/banner-video.jpg',
-    sampleVideoUrl: 'https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?autoplay=1',
+    title: 'High-Retention Viral Reel',
+    type: 'video',
+    image: '/banners/banner-video.jpg',
+    videoUrl: 'https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?autoplay=1',
+    badge: 'Video Editing',
   },
   {
-    id: 'work-web',
+    id: 'showcase-3',
     category: 'Website Design',
-    title: 'UrbanThread Modern E-Commerce Storefront',
-    client: 'UrbanThread Co. (UK)',
-    summary:
-      'Redesigned a slow mobile store into a lightning-fast, high-converting Next.js website with streamlined checkout, mobile-first UX, and Meta Pixel tracking.',
-    stats: [
-      { value: '98/100', label: 'Google PageSpeed' },
-      { value: '+42%', label: 'Checkout Conversion' },
-    ],
-    deliverables: ['Custom Next.js Storefront', 'Mobile-First Checkout Flow', 'SEO & Analytics Integration'],
-    cardBg: 'bg-[#7BA9F8]',
-    peekBg: 'bg-[#94BBFA]',
-    sampleType: 'website',
-    sampleImage: '/portfolio/web-1.svg',
-    sampleWebUrl: 'https://example.com',
+    title: 'High-Converting Landing Page',
+    type: 'website',
+    image: '/banners/banner-web.jpg',
+    mockUrl: 'smartrise.studio/landing-page',
+    badge: 'Website Design',
   },
   {
-    id: 'work-marketing',
-    category: 'Digital Marketing',
-    title: 'PrimeCare Full-Funnel Growth System',
-    client: 'PrimeCare Dental Clinic (UK)',
-    summary:
-      'Connected high-converting ad creatives with a dedicated booking landing page and Pixel retargeting funnels to generate consistent, qualified appointments.',
-    stats: [
-      { value: '4.6x', label: 'Campaign ROAS' },
-      { value: '95+', label: 'Monthly Bookings' },
-    ],
-    deliverables: ['Meta Ads Management', 'Pixel Retargeting Setup', 'Conversion Landing Page'],
-    cardBg: 'bg-[#73A3F7]',
-    peekBg: 'bg-[#8DB6FA]',
-    sampleType: 'marketing',
-    sampleImage: '/banners/banner-main.jpg',
+    id: 'showcase-4',
+    category: 'Graphic Design',
+    title: 'Creative Social Media Ad',
+    type: 'image',
+    image: '/portfolio/post-2.jpg',
+    badge: 'Graphic Design',
+  },
+  {
+    id: 'showcase-5',
+    category: 'Video Editing',
+    title: 'Commercial Motion & SFX Reel',
+    type: 'video',
+    image: '/banners/banner-main.jpg',
+    videoUrl: 'https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?autoplay=1',
+    badge: 'Video Editing',
+  },
+  {
+    id: 'showcase-6',
+    category: 'Website Design',
+    title: 'UrbanThread E-Commerce Experience',
+    type: 'website',
+    image: '/portfolio/web-1.svg',
+    mockUrl: 'urbanthread-store.com',
+    badge: 'Website Design',
+  },
+  {
+    id: 'showcase-7',
+    category: 'Graphic Design',
+    title: 'Brand Solutions & Editorial Poster',
+    type: 'image',
+    image: '/banners/banner-graphic.jpg',
+    badge: 'Graphic Design',
   },
 ];
 
-function FeaturedWorkVisual({
-  work,
-  onPlayVideo,
-  onOpenImage,
-}: {
-  work: FeaturedWorkItem;
-  onPlayVideo: (url: string) => void;
-  onOpenImage: (url: string) => void;
-}) {
-  // 1. VIDEO EDITING SAMPLE WITH PLAY BUTTON
-  if (work.sampleType === 'video') {
-    return (
-      <div
-        onClick={() => {
-          if (work.sampleVideoUrl) onPlayVideo(work.sampleVideoUrl);
-        }}
-        className="relative w-full h-[270px] sm:h-[330px] rounded-2xl overflow-hidden shadow-2xl border-2 border-white/40 cursor-pointer group/vid select-none bg-stone-950"
-      >
-        {/* Real Video Thumbnail Image */}
-        <Image
-          src={work.sampleImage || '/banners/banner-video.jpg'}
-          alt={work.title}
-          fill
-          className="object-cover object-center group-hover/vid:scale-105 transition-transform duration-500"
-        />
-
-        {/* Ambient Overlay Gradients */}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-black/30 group-hover/vid:via-black/20 transition-colors" />
-
-        {/* Top Badges */}
-        <div className="absolute top-4 inset-x-4 flex items-center justify-between z-10">
-          <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-sky-200 bg-black/60 backdrop-blur-md px-3 py-1 rounded-full border border-white/20">
-            <span className="w-2 h-2 rounded-full bg-rose-500 animate-pulse" />
-            <span>9:16 Reel • 60 FPS</span>
-          </span>
-          <span className="text-[11px] font-bold text-white bg-blue-600/90 backdrop-blur-md px-2.5 py-1 rounded-full shadow-sm">
-            0:45 Video
-          </span>
-        </div>
-
-        {/* Center Prominent Play Button */}
-        <div className="absolute inset-0 flex flex-col items-center justify-center z-10">
-          <div className="relative flex items-center justify-center">
-            {/* Pulsing glow ring */}
-            <div className="absolute w-20 h-20 rounded-full bg-blue-500/30 animate-ping group-hover/vid:bg-blue-400/40" />
-            {/* Play Circle Button */}
-            <div className="w-16 h-16 sm:w-18 sm:h-18 rounded-full bg-blue-600 hover:bg-blue-500 text-white flex items-center justify-center shadow-2xl group-hover/vid:scale-110 transition-transform duration-300 border-2 border-white/80">
-              <Play className="w-7 h-7 fill-white ml-1" />
-            </div>
-          </div>
-          <span className="mt-3.5 text-xs font-bold uppercase tracking-widest text-white drop-shadow-md bg-black/50 px-3 py-1 rounded-full border border-white/15">
-            Click to Play Video
-          </span>
-        </div>
-
-        {/* Bottom Audio/Hook Scrubber Preview */}
-        <div className="absolute bottom-4 inset-x-4 z-10 bg-black/55 backdrop-blur-md rounded-xl p-2.5 border border-white/15">
-          <div className="flex items-center justify-between text-[10px] font-semibold text-slate-300 mb-1.5">
-            <span className="text-sky-300 font-bold">0:00 Visual Hook</span>
-            <span>Retention Peak 84%</span>
-          </div>
-          <div className="w-full h-1.5 bg-white/20 rounded-full overflow-hidden">
-            <div className="w-2/3 h-full bg-gradient-to-r from-sky-400 to-blue-500 rounded-full" />
-          </div>
-        </div>
-      </div>
-    );
-  }
-
-  // 2. GRAPHIC DESIGN SAMPLE WITH PHOTO SHOWCASE
-  if (work.sampleType === 'image') {
-    return (
-      <div
-        onClick={() => {
-          if (work.sampleImage) onOpenImage(work.sampleImage);
-        }}
-        className="relative w-full h-[270px] sm:h-[330px] rounded-2xl overflow-hidden shadow-2xl border-2 border-white/40 cursor-pointer group/img select-none bg-stone-900"
-      >
-        {/* Real Graphic Design Sample Artwork */}
-        <Image
-          src={work.sampleImage || '/portfolio/post-1.jpg'}
-          alt={work.title}
-          fill
-          className="object-cover object-top group-hover/img:scale-105 transition-transform duration-500"
-        />
-
-        {/* Ambient Edge Shadow */}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/30 group-hover/img:from-black/70 transition-colors" />
-
-        {/* Top Floating Badge */}
-        <div className="absolute top-4 inset-x-4 flex items-center justify-between z-10">
-          <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-sky-200 bg-black/60 backdrop-blur-md px-3 py-1 rounded-full border border-white/20">
-            <Palette className="w-3.5 h-3.5 text-sky-400" />
-            <span>Brand Creative Sample</span>
-          </span>
-          <span className="text-[11px] font-bold text-white bg-blue-600/90 backdrop-blur-md px-2.5 py-1 rounded-full">
-            HD Poster
-          </span>
-        </div>
-
-        {/* Center Hover Magnifier Hint */}
-        <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover/img:opacity-100 transition-opacity duration-300 z-10 pointer-events-none">
-          <div className="bg-black/70 backdrop-blur-md text-white px-4 py-2 rounded-full border border-white/20 text-xs font-bold flex items-center gap-2 shadow-lg">
-            <span>View Full Artwork</span>
-            <ExternalLink className="w-3.5 h-3.5 text-sky-300" />
-          </div>
-        </div>
-
-        {/* Bottom Deliverable Strip */}
-        <div className="absolute bottom-4 inset-x-4 z-10 bg-black/60 backdrop-blur-md rounded-xl p-3 border border-white/15 flex items-center justify-between">
-          <div>
-            <p className="text-xs font-bold text-white">Social Media Ad Creative</p>
-            <p className="text-[10px] text-slate-300">Custom Typography &amp; Brand Palette</p>
-          </div>
-          <div className="flex items-center gap-1.5">
-            <span className="w-3.5 h-3.5 rounded-full bg-blue-500 border border-white" />
-            <span className="w-3.5 h-3.5 rounded-full bg-stone-900 border border-white" />
-            <span className="w-3.5 h-3.5 rounded-full bg-white border border-stone-300" />
-          </div>
-        </div>
-      </div>
-    );
-  }
-
-  // 3. WEBSITE DESIGN SAMPLE WITH REALISTIC BROWSER MOCKUP
-  if (work.sampleType === 'website') {
-    return (
-      <div className="relative w-full h-[270px] sm:h-[330px] rounded-2xl overflow-hidden shadow-2xl border-2 border-white/40 bg-white flex flex-col justify-between group/web">
-        {/* Browser Chrome Header */}
-        <div className="bg-stone-100/90 backdrop-blur-sm border-b border-stone-200 px-4 py-2.5 flex items-center justify-between shrink-0">
-          <div className="flex items-center gap-1.5">
-            <span className="w-2.5 h-2.5 rounded-full bg-rose-500" />
-            <span className="w-2.5 h-2.5 rounded-full bg-amber-500" />
-            <span className="w-2.5 h-2.5 rounded-full bg-emerald-500" />
-          </div>
-          <div className="flex items-center gap-1.5 bg-white border border-stone-200 px-3 py-1 rounded-md text-[10px] font-medium text-stone-500 max-w-[180px] sm:max-w-xs truncate shadow-xs">
-            <Globe className="w-3 h-3 text-blue-600 shrink-0" />
-            <span className="truncate">urbanthread-store.com</span>
-          </div>
-          <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full">
-            Live
-          </span>
-        </div>
-
-        {/* Website Mockup Preview Body */}
-        <div className="relative flex-1 bg-stone-950 overflow-hidden">
-          <Image
-            src={work.sampleImage || '/portfolio/web-1.svg'}
-            alt={work.title}
-            fill
-            className="object-cover object-top group-hover/web:scale-105 transition-transform duration-500"
-          />
-          {/* Subtle gradient overlay on hover */}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
-
-          {/* Bottom quick features preview */}
-          <div className="absolute bottom-3 inset-x-3 bg-black/65 backdrop-blur-md rounded-xl p-2.5 border border-white/15 flex items-center justify-between text-white text-xs">
-            <div>
-              <p className="font-bold text-[11px]">Mobile-First Next.js Architecture</p>
-              <p className="text-[10px] text-slate-300">Fast 1-Click Checkout &amp; SEO</p>
-            </div>
-            <a
-              href="/our-works"
-              className="bg-blue-600 hover:bg-blue-500 text-white font-bold text-[10px] px-3 py-1.5 rounded-full shadow-xs"
-            >
-              Details →
-            </a>
-          </div>
-        </div>
-      </div>
-    );
-  }
-
-  // 4. DIGITAL MARKETING ANALYTICS DASHBOARD SAMPLE
-  return (
-    <div className="relative w-full h-[270px] sm:h-[330px] rounded-2xl overflow-hidden shadow-2xl border-2 border-white/40 bg-[#0B132B] p-5 flex flex-col justify-between text-white group/mkt">
-      {/* Header */}
-      <div className="flex items-center justify-between pb-3 border-b border-white/10">
-        <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-emerald-300 bg-emerald-500/15 border border-emerald-400/30 px-3 py-1 rounded-full">
-          <TrendingUp className="w-3.5 h-3.5 text-emerald-400" />
-          <span>Meta Ads Campaign Dashboard</span>
-        </span>
-        <span className="text-xs font-bold text-sky-300">Live ROI</span>
-      </div>
-
-      {/* Bar Chart Visualization */}
-      <div className="bg-white/5 border border-white/10 rounded-xl p-4 my-2">
-        <div className="flex items-end gap-2.5 h-24 sm:h-28">
-          {[28, 42, 38, 62, 78, 96].map((h, i) => (
-            <div
-              key={i}
-              style={{ height: `${h}%` }}
-              className={`flex-1 rounded-t-md transition-all duration-300 ${
-                i === 5
-                  ? 'bg-sky-400 shadow-[0_0_20px_rgba(56,189,248,0.5)]'
-                  : 'bg-blue-500/40 hover:bg-blue-400/60'
-              }`}
-            />
-          ))}
-        </div>
-      </div>
-
-      {/* Key Metric Highlights */}
-      <div className="grid grid-cols-2 gap-3 text-xs">
-        <div className="bg-white/10 rounded-xl p-3">
-          <p className="text-[10px] text-slate-300">Return on Ad Spend</p>
-          <p className="text-base font-extrabold text-sky-300">4.6x ROAS</p>
-        </div>
-        <div className="bg-white/10 rounded-xl p-3">
-          <p className="text-[10px] text-slate-300">Qualified Appointments</p>
-          <p className="text-base font-extrabold text-emerald-300">95+ / Month</p>
-        </div>
-      </div>
-    </div>
-  );
-}
+const CATEGORY_TABS = ['All', 'Graphic Design', 'Video Editing', 'Website Design'] as const;
 
 function FeaturedWorksSection() {
   const [activeIndex, setActiveIndex] = useState(0);
+  const [selectedCategory, setSelectedCategory] = useState<string>('All');
   const [isPaused, setIsPaused] = useState(false);
   const [playingVideoUrl, setPlayingVideoUrl] = useState<string | null>(null);
   const [previewImage, setPreviewImage] = useState<string | null>(null);
+  const [touchStartX, setTouchStartX] = useState<number | null>(null);
 
-  const total = FEATURED_WORKS.length;
+  const total = SHOWCASE_ITEMS.length;
 
-  // Auto-cycle stacked cards every 5s unless hovered or watching modal
+  // Auto-play every 4 seconds unless hovered or modal is active
   useEffect(() => {
     if (isPaused || playingVideoUrl || previewImage) return;
     const timer = setInterval(() => {
       setActiveIndex((prev) => (prev + 1) % total);
-    }, 5000);
+    }, 4000);
     return () => clearInterval(timer);
   }, [isPaused, playingVideoUrl, previewImage, total]);
 
-  // Listen to filter-portfolio event dispatched from the Hero Banner CTA buttons
+  // Listen to filter-portfolio event dispatched from Hero Banner CTA buttons
   useEffect(() => {
     const handleFilterEvent = (e: any) => {
       const cat = e.detail?.category;
       if (cat) {
-        if (cat === 'graphic-design') setActiveIndex(0);
-        else if (cat === 'video-editing') setActiveIndex(1);
-        else if (cat === 'web-development') setActiveIndex(2);
-        else if (cat === 'digital-marketing') setActiveIndex(3);
-        else setActiveIndex(0);
+        if (cat === 'graphic-design') {
+          const idx = SHOWCASE_ITEMS.findIndex((it) => it.category === 'Graphic Design');
+          if (idx !== -1) {
+            setActiveIndex(idx);
+            setSelectedCategory('Graphic Design');
+          }
+        } else if (cat === 'video-editing') {
+          const idx = SHOWCASE_ITEMS.findIndex((it) => it.category === 'Video Editing');
+          if (idx !== -1) {
+            setActiveIndex(idx);
+            setSelectedCategory('Video Editing');
+          }
+        } else if (cat === 'web-development') {
+          const idx = SHOWCASE_ITEMS.findIndex((it) => it.category === 'Website Design');
+          if (idx !== -1) {
+            setActiveIndex(idx);
+            setSelectedCategory('Website Design');
+          }
+        }
 
         setTimeout(() => {
           const el = document.getElementById('works') || document.getElementById('our-works');
-          if (el) {
-            el.scrollIntoView({ behavior: 'smooth' });
-          }
+          if (el) el.scrollIntoView({ behavior: 'smooth' });
         }, 50);
       }
     };
@@ -435,194 +220,290 @@ function FeaturedWorksSection() {
     return () => window.removeEventListener('filter-portfolio', handleFilterEvent);
   }, []);
 
-  const handlePrev = () => setActiveIndex((prev) => (prev - 1 + total) % total);
-  const handleNext = () => setActiveIndex((prev) => (prev + 1) % total);
+  const handlePrev = () => {
+    setActiveIndex((prev) => (prev - 1 + total) % total);
+  };
 
-  // Depth formula for ViserX stacked deck: 0 is active front, 1..3 peek above
-  const getDepth = (index: number) => (index - activeIndex + total) % total;
+  const handleNext = () => {
+    setActiveIndex((prev) => (prev + 1) % total);
+  };
+
+  const handleCategoryClick = (cat: string) => {
+    setSelectedCategory(cat);
+    if (cat === 'All') {
+      setActiveIndex(0);
+    } else {
+      const idx = SHOWCASE_ITEMS.findIndex((it) => it.category === cat);
+      if (idx !== -1) setActiveIndex(idx);
+    }
+  };
+
+  const onTouchStart = (e: React.TouchEvent) => {
+    setTouchStartX(e.touches[0].clientX);
+  };
+
+  const onTouchEnd = (e: React.TouchEvent) => {
+    if (touchStartX === null) return;
+    const diffX = e.changedTouches[0].clientX - touchStartX;
+    if (diffX > 50) handlePrev();
+    if (diffX < -50) handleNext();
+    setTouchStartX(null);
+  };
 
   return (
-    <section id="works" className="py-20 sm:py-24 bg-[#FAF8F5] overflow-hidden scroll-mt-16">
-      <div id="our-works" className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Centered Editorial Title & Subtitle */}
-        <div className="text-center max-w-2xl mx-auto mb-14 sm:mb-16">
-          <span className="text-xs font-bold text-blue-600 uppercase tracking-widest bg-blue-50 border border-blue-200/80 px-3.5 py-1.5 rounded-full">
-            Selected Samples
+    <section id="works" className="py-20 sm:py-24 bg-[#FAF8F5] overflow-hidden scroll-mt-16 select-none">
+      <div id="our-works" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Header (Top Label, Title, Subtitle matching visual diary reference) */}
+        <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
+          <span className="text-[11px] font-bold text-stone-500 uppercase tracking-widest">
+            GALLERY &amp; SHOWCASE
           </span>
-          <h2 className="text-3xl sm:text-5xl font-extrabold text-stone-900 tracking-tight mt-3.5">
+          <h2 className="text-3xl sm:text-5xl font-extrabold text-stone-900 tracking-tight mt-2.5">
             Explore Featured Works
           </h2>
-          <p className="mt-4 text-base sm:text-lg text-stone-600 leading-relaxed">
-            Real samples of our graphic design creatives, scroll-stopping video Reels with play previews,
-            responsive website mockups, and tracked marketing funnels.
+          <p className="mt-3 text-sm sm:text-base text-stone-600 leading-relaxed">
+            A visual showcase of what we create: high-converting graphic design, cinematic video reels, and responsive website mockups.
           </p>
+
+          {/* Filter Pills Row with "View More →" */}
+          <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5 mt-7">
+            {CATEGORY_TABS.map((cat) => (
+              <button
+                key={cat}
+                type="button"
+                onClick={() => handleCategoryClick(cat)}
+                className={`px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all ${
+                  selectedCategory === cat
+                    ? 'bg-[#0B132B] text-white shadow-md'
+                    : 'bg-white text-stone-700 border border-stone-200 hover:border-stone-400 hover:bg-stone-50'
+                }`}
+              >
+                {cat}
+              </button>
+            ))}
+
+            <Link
+              href="/our-works"
+              className="px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-stone-700 border border-stone-200 hover:border-blue-600 hover:text-blue-600 hover:bg-blue-50/50 transition-all inline-flex items-center gap-1.5"
+            >
+              <span>View More</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
         </div>
 
-        {/* Stacked Interactive Card Deck */}
+        {/* 3D Cover Flow Carousel Container */}
         <div
-          className="relative max-w-5xl mx-auto pt-[132px] sm:pt-[150px]"
+          className="relative w-full h-[410px] sm:h-[480px] md:h-[520px] lg:h-[550px] flex items-center justify-center my-6"
           onMouseEnter={() => setIsPaused(true)}
           onMouseLeave={() => setIsPaused(false)}
+          onTouchStart={onTouchStart}
+          onTouchEnd={onTouchEnd}
         >
-          {/* Deck Container */}
-          <div className="relative min-h-[760px] sm:min-h-[700px] lg:min-h-[530px]">
-            {FEATURED_WORKS.map((work, index) => {
-              const depth = getDepth(index);
-              const isFront = depth === 0;
+          {SHOWCASE_ITEMS.map((item, idx) => {
+            // Shortest circular offset from activeIndex (-3, -2, -1, 0, 1, 2, 3)
+            let offset = (idx - activeIndex + total) % total;
+            if (offset > total / 2) offset -= total;
 
-              const translateY = -depth * 44;
-              const scale = 1 - depth * 0.045;
-              const zIndex = total - depth;
-              const opacity = 1 - depth * 0.08;
+            const abs = Math.abs(offset);
+            const isCenter = offset === 0;
 
+            // Slides further than 2 steps away are hidden
+            if (abs > 2) {
               return (
-                <article
-                  key={work.id}
-                  onMouseEnter={() => {
-                    if (!isFront) setActiveIndex(index);
-                  }}
-                  onClick={() => {
-                    if (!isFront) setActiveIndex(index);
-                  }}
+                <div
+                  key={item.id}
                   style={{
-                    transform: `translateY(${translateY}px) scale(${scale})`,
-                    zIndex,
-                    opacity,
+                    transform: `translate(calc(-50% + ${offset > 0 ? 180 : -180}%), -50%) scale(0.6)`,
+                    opacity: 0,
+                    zIndex: 0,
+                    visibility: 'hidden',
                   }}
-                  className={`absolute inset-x-0 top-0 rounded-[28px] sm:rounded-[32px] border border-white/60 shadow-xl transition-all duration-500 ease-out ${
-                    isFront
-                      ? `${work.cardBg} cursor-default shadow-2xl`
-                      : `${work.peekBg} cursor-pointer hover:brightness-[1.03]`
-                  }`}
-                >
-                  <div className="p-6 sm:p-9 lg:p-10">
-                    {/* Top Category Strip (always visible when card peeks behind) */}
-                    <div className="flex items-center justify-between mb-4 sm:mb-6">
-                      <span className="text-sm sm:text-base font-bold text-[#0B132B]/90 tracking-tight">
-                        {work.category}
-                      </span>
-                      <span className="text-xs font-bold text-[#0B132B]/75 bg-white/45 px-3 py-1 rounded-full">
-                        Sample 0{index + 1} / 0{total}
+                  className="absolute left-1/2 top-1/2 pointer-events-none"
+                />
+              );
+            }
+
+            // Calculate horizontal offset percentage and scale for 3D depth
+            let xPercent = 0;
+            if (offset === 1) xPercent = 68;
+            else if (offset === -1) xPercent = -68;
+            else if (offset === 2) xPercent = 132;
+            else if (offset === -2) xPercent = -132;
+
+            const scale = isCenter ? 1 : abs === 1 ? 0.86 : 0.72;
+            const zIndex = 30 - abs * 10;
+            const opacity = isCenter ? 1 : abs === 1 ? 0.88 : 0.55;
+
+            return (
+              <div
+                key={item.id}
+                onClick={() => {
+                  if (!isCenter) {
+                    setActiveIndex(idx);
+                  } else {
+                    if (item.type === 'video' && item.videoUrl) {
+                      setPlayingVideoUrl(item.videoUrl);
+                    } else if (item.type === 'image') {
+                      setPreviewImage(item.image);
+                    }
+                  }
+                }}
+                style={{
+                  transform: `translate(calc(-50% + ${xPercent}%), -50%) scale(${scale})`,
+                  zIndex,
+                  opacity,
+                  transition: 'transform 500ms cubic-bezier(0.25, 1, 0.5, 1), opacity 500ms ease, box-shadow 500ms ease',
+                }}
+                className={`absolute left-1/2 top-1/2 w-[270px] sm:w-[320px] md:w-[350px] lg:w-[380px] h-[370px] sm:h-[440px] md:h-[480px] lg:h-[510px] rounded-[28px] sm:rounded-[32px] overflow-hidden cursor-pointer select-none border-2 transition-shadow duration-500 ${
+                  isCenter
+                    ? 'border-white shadow-[0_25px_60px_-15px_rgba(0,0,0,0.35)] ring-1 ring-black/5'
+                    : 'border-white/60 shadow-xl hover:opacity-100 hover:brightness-105'
+                }`}
+              >
+                {/* 1. VIDEO EDITING SLIDE */}
+                {item.type === 'video' && (
+                  <div className="relative w-full h-full bg-stone-950 flex items-center justify-center overflow-hidden group/vid">
+                    <Image
+                      src={item.image}
+                      alt={item.title}
+                      fill
+                      className="object-cover object-center group-hover/vid:scale-105 transition-transform duration-700"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-black/30" />
+
+                    {/* Top Tag */}
+                    <div className="absolute top-4 left-4 z-10">
+                      <span className="text-[11px] font-bold text-white bg-black/60 backdrop-blur-md px-3 py-1 rounded-full border border-white/20">
+                        {item.badge}
                       </span>
                     </div>
 
-                    {/* Main Split Layout: Left Details + Right Visual Sample */}
-                    <div
-                      className={`grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center transition-opacity duration-300 ${
-                        isFront ? 'opacity-100' : 'opacity-40 pointer-events-none select-none'
-                      }`}
-                    >
-                      {/* Left Column */}
-                      <div className="lg:col-span-6 flex flex-col justify-between">
-                        <div>
-                          <h3 className="text-2xl sm:text-3.5xl lg:text-3.5xl font-extrabold text-[#0B132B] tracking-tight leading-tight">
-                            {work.title}
-                          </h3>
-                          <p className="mt-2.5 text-sm sm:text-base text-[#0B132B]/85 leading-relaxed max-w-md">
-                            {work.summary}
-                          </p>
-                        </div>
-
-                        {/* Two Bold Metrics Badges */}
-                        <div className="grid grid-cols-2 gap-4 mt-5 mb-6">
-                          {work.stats.map((stat, sIdx) => (
-                            <div key={sIdx}>
-                              <p className="text-3xl sm:text-4xl font-black text-[#0B132B] tracking-tight">
-                                {stat.value}
-                              </p>
-                              <p className="text-xs sm:text-sm font-semibold text-[#0B132B]/75 mt-0.5">
-                                {stat.label}
-                              </p>
-                            </div>
-                          ))}
-                        </div>
-
-                        {/* Actions */}
-                        <div className="flex flex-wrap items-center gap-3">
-                          <Link
-                            href="/our-works"
-                            className="inline-flex items-center gap-2 bg-[#0B132B] hover:bg-stone-900 text-white font-semibold text-sm px-6 py-3 rounded-full transition-all active:scale-95 shadow-md"
-                          >
-                            <span>View Full Case Study</span>
-                            <ArrowRight className="w-4 h-4" />
-                          </Link>
-
-                          <a
-                            href={buildWhatsAppUrl(
-                              `Hi SmartRise! I saw your "${work.title}" (${work.category}) sample and want something similar.`
-                            )}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 bg-white/80 hover:bg-white text-stone-900 font-semibold text-xs sm:text-sm px-4 py-3 rounded-full border border-white/60 transition-all shadow-xs"
-                          >
-                            <MessageCircle className="w-4 h-4 text-blue-600" />
-                            <span>Discuss on WhatsApp</span>
-                          </a>
+                    {/* Circular Glassmorphic Play Button (Prominent & Pulsing) */}
+                    <div className="absolute inset-0 flex items-center justify-center z-20">
+                      <div className="relative flex items-center justify-center">
+                        <div className="absolute w-20 h-20 rounded-full bg-white/20 animate-ping" />
+                        <div className="w-16 h-16 sm:w-18 sm:h-18 rounded-full bg-white/90 hover:bg-white text-stone-900 flex items-center justify-center shadow-2xl transition-all duration-300 group-hover/vid:scale-110 border-2 border-white">
+                          <Play className="w-7 h-7 fill-stone-900 ml-1 text-stone-900" />
                         </div>
                       </div>
+                    </div>
 
-                      {/* Right Column: Real Visual Sample (Image / Video Play Button / Web Mockup) */}
-                      <div className="lg:col-span-6">
-                        <FeaturedWorkVisual
-                          work={work}
-                          onPlayVideo={(url) => setPlayingVideoUrl(url)}
-                          onOpenImage={(img) => setPreviewImage(img)}
-                        />
+                    {/* Bottom Title Bar */}
+                    <div className="absolute bottom-4 inset-x-4 z-10 flex items-center justify-between text-white text-xs">
+                      <span className="font-semibold text-xs tracking-wide drop-shadow-md truncate">
+                        {item.title}
+                      </span>
+                      <span className="bg-blue-600 text-[10px] font-bold px-2.5 py-0.5 rounded-full shrink-0">
+                        Reel • 0:45
+                      </span>
+                    </div>
+                  </div>
+                )}
+
+                {/* 2. WEBSITE DESIGN SLIDE (MAC BROWSER FRAME MOCKUP) */}
+                {item.type === 'website' && (
+                  <div className="relative w-full h-full bg-stone-900 flex flex-col overflow-hidden group/web">
+                    {/* Mac Browser Top Chrome */}
+                    <div className="bg-stone-900/90 backdrop-blur-sm border-b border-white/10 px-4 py-2.5 flex items-center justify-between shrink-0 z-20">
+                      <div className="flex items-center gap-1.5">
+                        <span className="w-2.5 h-2.5 rounded-full bg-[#FF5F56]" />
+                        <span className="w-2.5 h-2.5 rounded-full bg-[#FFBD2E]" />
+                        <span className="w-2.5 h-2.5 rounded-full bg-[#27C93F]" />
+                      </div>
+                      <div className="flex items-center gap-1.5 bg-black/40 border border-white/10 px-3 py-0.5 rounded-full text-[10px] font-mono text-stone-300 max-w-[170px] truncate shadow-inner">
+                        <Globe className="w-3 h-3 text-sky-400 shrink-0" />
+                        <span className="truncate">{item.mockUrl || 'smartrise.studio'}</span>
+                      </div>
+                      <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                    </div>
+
+                    {/* Mockup Image Preview */}
+                    <div className="relative flex-1 bg-stone-950 overflow-hidden">
+                      <Image
+                        src={item.image}
+                        alt={item.title}
+                        fill
+                        className="object-cover object-top group-hover/web:scale-105 transition-transform duration-700"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent" />
+
+                      {/* Top Tag */}
+                      <div className="absolute top-3 left-3 z-10">
+                        <span className="text-[11px] font-bold text-white bg-black/60 backdrop-blur-md px-3 py-1 rounded-full border border-white/20">
+                          {item.badge}
+                        </span>
+                      </div>
+
+                      {/* Bottom Title */}
+                      <div className="absolute bottom-4 inset-x-4 z-10 flex items-center justify-between text-white">
+                        <span className="font-semibold text-xs tracking-wide drop-shadow-md truncate">
+                          {item.title}
+                        </span>
+                        <span className="bg-emerald-600 text-[10px] font-bold px-2.5 py-0.5 rounded-full shrink-0">
+                          Live Demo
+                        </span>
                       </div>
                     </div>
                   </div>
-                </article>
-              );
-            })}
-          </div>
+                )}
 
-          {/* Bottom Deck Controls & Category Switcher */}
-          <div className="relative z-30 mt-10 sm:mt-12 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <div className="flex flex-wrap items-center justify-center gap-2">
-              {FEATURED_WORKS.map((work, idx) => (
-                <button
-                  key={work.id}
-                  type="button"
-                  onClick={() => setActiveIndex(idx)}
-                  className={`px-4 py-2 rounded-full text-xs font-bold transition-all ${
-                    idx === activeIndex
-                      ? 'bg-[#0B132B] text-white shadow-sm'
-                      : 'bg-white text-stone-600 border border-[#E8E2D8] hover:border-blue-400 hover:text-blue-600'
-                  }`}
-                >
-                  {work.category}
-                </button>
-              ))}
-            </div>
+                {/* 3. GRAPHIC DESIGN SLIDE (HD ARTWORK) */}
+                {item.type === 'image' && (
+                  <div className="relative w-full h-full bg-stone-950 flex items-center justify-center overflow-hidden group/img">
+                    <Image
+                      src={item.image}
+                      alt={item.title}
+                      fill
+                      className="object-cover object-center group-hover/img:scale-105 transition-transform duration-700"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/30" />
 
-            <div className="flex items-center gap-2.5">
-              <span className="text-xs font-medium text-stone-400 hidden sm:inline">
-                {isPaused ? 'Paused on hover' : 'Auto-playing'}
-              </span>
-              <button
-                type="button"
-                onClick={handlePrev}
-                aria-label="Previous work"
-                className="w-10 h-10 rounded-full bg-white border border-[#E8E2D8] hover:border-blue-500 text-stone-800 flex items-center justify-center transition shadow-xs"
-              >
-                <ChevronLeft className="w-4 h-4" />
-              </button>
-              <button
-                type="button"
-                onClick={handleNext}
-                aria-label="Next work"
-                className="w-10 h-10 rounded-full bg-[#0B132B] hover:bg-blue-600 text-white flex items-center justify-center transition shadow-xs"
-              >
-                <ChevronRight className="w-4 h-4" />
-              </button>
-            </div>
-          </div>
+                    {/* Top Tag */}
+                    <div className="absolute top-4 left-4 z-10">
+                      <span className="text-[11px] font-bold text-white bg-black/60 backdrop-blur-md px-3 py-1 rounded-full border border-white/20">
+                        {item.badge}
+                      </span>
+                    </div>
+
+                    {/* Bottom Title */}
+                    <div className="absolute bottom-4 inset-x-4 z-10 flex items-center justify-between text-white">
+                      <span className="font-semibold text-xs tracking-wide drop-shadow-md truncate">
+                        {item.title}
+                      </span>
+                      <span className="bg-stone-800/90 text-stone-200 text-[10px] font-bold px-2.5 py-0.5 rounded-full border border-white/10 shrink-0">
+                        Creative Art
+                      </span>
+                    </div>
+                  </div>
+                )}
+              </div>
+            );
+          })}
         </div>
 
-        {/* ============================================================== */}
-        {/* 🚀 PROMINENT "SEE ALL WORKS" BUTTON LEADING TO /our-works     */}
-        {/* ============================================================== */}
-        <div className="mt-16 sm:mt-20 text-center flex flex-col items-center">
+        {/* Circular Arrow Navigation Controls (Matching reference layout) */}
+        <div className="flex items-center justify-center gap-4 mt-8 sm:mt-10">
+          <button
+            type="button"
+            onClick={handlePrev}
+            aria-label="Previous work"
+            className="w-12 h-12 rounded-full border border-stone-300 hover:border-stone-900 bg-white hover:bg-stone-50 flex items-center justify-center text-stone-800 transition-all active:scale-90 shadow-sm"
+          >
+            <ArrowLeft className="w-5 h-5" />
+          </button>
+          <button
+            type="button"
+            onClick={handleNext}
+            aria-label="Next work"
+            className="w-12 h-12 rounded-full border border-stone-300 hover:border-stone-900 bg-white hover:bg-stone-50 flex items-center justify-center text-stone-800 transition-all active:scale-90 shadow-sm"
+          >
+            <ArrowRight className="w-5 h-5" />
+          </button>
+        </div>
+
+        {/* Prominent "See All Works" Button Leading to /our-works */}
+        <div className="mt-7 text-center flex flex-col items-center">
           <Link
             href="/our-works"
             className="inline-flex items-center gap-3 bg-[#0B132B] hover:bg-blue-600 text-white font-extrabold text-sm sm:text-base px-9 py-4 rounded-full transition-all duration-300 shadow-md hover:shadow-xl hover:-translate-y-0.5 active:scale-95 group"
@@ -630,9 +511,8 @@ function FeaturedWorksSection() {
             <span>See All Works</span>
             <ArrowRight className="w-5 h-5 group-hover:translate-x-1.5 transition-transform" />
           </Link>
-          <p className="text-xs sm:text-sm text-stone-500 mt-3.5 max-w-md">
-            Want to see the entire portfolio? Browse our complete archive of graphic design, video edits,
-            and live client websites with full case studies.
+          <p className="text-xs sm:text-sm text-stone-500 mt-3 max-w-md">
+            Click to visit our dedicated works gallery with full case studies, videos, and live websites.
           </p>
         </div>
       </div>
@@ -679,13 +559,13 @@ function FeaturedWorksSection() {
             <div className="relative flex-1 min-h-[450px]">
               <Image
                 src={previewImage}
-                alt="Graphic Design Artwork Preview"
+                alt="Artwork Preview"
                 fill
                 className="object-contain p-4"
               />
             </div>
             <div className="bg-stone-950 p-4 border-t border-white/10 flex items-center justify-between text-white text-xs">
-              <span className="font-bold">Roast &amp; Bean High-Resolution Creative</span>
+              <span className="font-bold">SmartRise High-Resolution Artwork Preview</span>
               <button
                 type="button"
                 onClick={() => setPreviewImage(null)}
