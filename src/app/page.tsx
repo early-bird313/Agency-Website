@@ -29,6 +29,8 @@ import {
   Layers,
   Send,
   ExternalLink,
+  Search,
+  Target,
 } from 'lucide-react';
 import { AGENCY_INFO } from '@/lib/constants';
 
@@ -570,32 +572,9 @@ function WhySmartRiseSection() {
 }
 
 // ============================================================================
-// SECTION 5: HOW WE WORK (4-Step Process) + CLIENT VOICES
+// SECTION 4: FROM IDEA TO MEASURABLE GROWTH (4-Step Cyber Architecture)
 // ============================================================================
 function ProcessAndTestimonials() {
-  const steps = [
-    {
-      num: '01',
-      title: 'Free 5-Min Audit',
-      desc: 'We review your current social page or website and identify quick wins.',
-    },
-    {
-      num: '02',
-      title: 'Tailored Strategy',
-      desc: 'Clear roadmap for your visuals, Reels, web pages, and ad campaigns.',
-    },
-    {
-      num: '03',
-      title: 'Fast Production',
-      desc: 'We design, edit, and develop your assets with transparent updates.',
-    },
-    {
-      num: '04',
-      title: 'Launch & Scale',
-      desc: 'Publish high-converting assets and optimize continuously for ROI.',
-    },
-  ];
-
   const testimonials = [
     {
       quote:
@@ -618,66 +597,303 @@ function ProcessAndTestimonials() {
   ];
 
   return (
-    <section id="process" className="py-20 sm:py-24 bg-[#FAF8F5] scroll-mt-16">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Process */}
-        <div className="text-center max-w-2xl mx-auto mb-12">
-          <span className="text-xs font-bold text-blue-600 uppercase tracking-widest">
-            Simple Process
-          </span>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-stone-900 tracking-tight mt-2">
-            From Idea to Measurable Growth
-          </h2>
-        </div>
+    <>
+      {/* 🚀 CYBER DIAGRAM PROCESS SECTION MATCHING REFERENCE BLUEPRINT */}
+      <section id="process" className="py-20 sm:py-28 bg-[#070D1E] relative overflow-hidden text-white scroll-mt-16">
+        {/* Subtle Cyber Grid Pattern Background */}
+        <div
+          className="absolute inset-0 pointer-events-none opacity-40"
+          style={{
+            backgroundImage: 'radial-gradient(rgba(56, 189, 248, 0.15) 1px, transparent 1px)',
+            backgroundSize: '32px 32px',
+          }}
+        />
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-24">
-          {steps.map((st) => (
-            <div
-              key={st.num}
-              className="bg-white rounded-2xl border border-[#E8E2D8] p-6 hover:border-blue-300 transition-all"
+        {/* Ambient Glow Orbs */}
+        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[600px] h-[350px] bg-blue-600/15 blur-[120px] rounded-full pointer-events-none" />
+        <div className="absolute bottom-10 left-10 w-72 h-72 bg-sky-500/10 blur-[90px] rounded-full pointer-events-none" />
+        <div className="absolute top-10 right-10 w-72 h-72 bg-indigo-600/10 blur-[90px] rounded-full pointer-events-none" />
+
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-20">
+          {/* Header */}
+          <div className="text-center max-w-2xl mx-auto mb-14 sm:mb-20">
+            <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-sky-400 bg-sky-950/80 border border-sky-400/30 px-4 py-1.5 rounded-full shadow-sm">
+              <Sparkles className="w-3.5 h-3.5" />
+              <span>Simple Process</span>
+            </span>
+            <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight mt-3.5">
+              From Idea to Measurable Growth
+            </h2>
+            <p className="mt-3.5 text-sm sm:text-base text-slate-300 leading-relaxed">
+              How we turn raw ideas into high-converting visuals, cinematic Reels, responsive websites, and scaled ad campaigns.
+            </p>
+          </div>
+
+          {/* Cyber Diagram (Desktop: 2 Columns + Center Core Hub; Mobile: Stacked with Core Hero) */}
+          <div className="relative">
+            {/* SVG Curved Connector Lines (Desktop Only) */}
+            <svg
+              className="hidden lg:block absolute inset-0 w-full h-full pointer-events-none z-10"
+              viewBox="0 0 1000 620"
+              preserveAspectRatio="none"
             >
-              <span className="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-[#0B132B] text-white font-extrabold text-sm mb-4">
-                {st.num}
-              </span>
-              <h3 className="text-base font-bold text-stone-900 mb-1.5">{st.title}</h3>
-              <p className="text-sm text-stone-600 leading-relaxed">{st.desc}</p>
-            </div>
-          ))}
-        </div>
+              <defs>
+                <linearGradient id="lineGlowLeft" x1="1" y1="0.5" x2="0" y2="0.5">
+                  <stop offset="0%" stopColor="#38bdf8" stopOpacity="0.8" />
+                  <stop offset="100%" stopColor="#38bdf8" stopOpacity="0.2" />
+                </linearGradient>
+                <linearGradient id="lineGlowRight" x1="0" y1="0.5" x2="1" y2="0.5">
+                  <stop offset="0%" stopColor="#38bdf8" stopOpacity="0.8" />
+                  <stop offset="100%" stopColor="#38bdf8" stopOpacity="0.2" />
+                </linearGradient>
+              </defs>
 
-        {/* Testimonials */}
-        <div className="text-center max-w-2xl mx-auto mb-12">
-          <span className="text-xs font-bold text-blue-600 uppercase tracking-widest">
-            Client Feedback
-          </span>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-stone-900 tracking-tight mt-2">
-            Trusted by Growing Businesses
-          </h2>
-        </div>
+              {/* Line to Step 01 (Top Left) */}
+              <path
+                d="M 440 310 C 370 310, 390 145, 330 145"
+                fill="none"
+                stroke="url(#lineGlowLeft)"
+                strokeWidth="2"
+                strokeDasharray="6 4"
+              />
+              <circle cx="380" cy="225" r="3.5" fill="#38bdf8" className="animate-ping" />
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {testimonials.map((t, i) => (
-            <div
-              key={i}
-              className="bg-white rounded-3xl border border-[#E8E2D8] p-7 flex flex-col justify-between shadow-sm"
-            >
-              <div>
-                <div className="flex items-center gap-1 text-amber-400 mb-4">
-                  {[...Array(5)].map((_, s) => (
-                    <Star key={s} className="w-4 h-4 fill-amber-400" />
-                  ))}
+              {/* Line to Step 03 (Bottom Left) */}
+              <path
+                d="M 440 310 C 370 310, 390 475, 330 475"
+                fill="none"
+                stroke="url(#lineGlowLeft)"
+                strokeWidth="2"
+                strokeDasharray="6 4"
+              />
+              <circle cx="380" cy="395" r="3.5" fill="#38bdf8" className="animate-ping" />
+
+              {/* Line to Step 02 (Top Right) */}
+              <path
+                d="M 560 310 C 630 310, 610 145, 670 145"
+                fill="none"
+                stroke="url(#lineGlowRight)"
+                strokeWidth="2"
+                strokeDasharray="6 4"
+              />
+              <circle cx="620" cy="225" r="3.5" fill="#38bdf8" className="animate-ping" />
+
+              {/* Line to Step 04 (Bottom Right) */}
+              <path
+                d="M 560 310 C 630 310, 610 475, 670 475"
+                fill="none"
+                stroke="url(#lineGlowRight)"
+                strokeWidth="2"
+                strokeDasharray="6 4"
+              />
+              <circle cx="620" cy="395" r="3.5" fill="#38bdf8" className="animate-ping" />
+            </svg>
+
+            {/* 3-Column Cyber Layout */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 sm:gap-8 items-center relative z-20">
+              {/* Left Column: Step 01 & Step 03 */}
+              <div className="lg:col-span-5 flex flex-col gap-6 sm:gap-7">
+                {/* Step 01 */}
+                <div className="group rounded-[26px] p-6 sm:p-7 border border-white/10 bg-[#0E172E]/90 hover:border-sky-500/40 transition-all duration-300 shadow-[0_15px_35px_rgba(0,0,0,0.4)] backdrop-blur-md relative overflow-hidden">
+                  <div className="flex items-center justify-between mb-3">
+                    <span className="inline-flex items-center gap-1.5 text-xs font-bold text-sky-300 bg-sky-950/80 border border-sky-400/25 px-3 py-1 rounded-full">
+                      Step - 01
+                    </span>
+                    <span className="text-[11px] font-semibold text-slate-400">Discovery</span>
+                  </div>
+                  <h3 className="text-lg sm:text-xl font-extrabold text-white tracking-tight leading-snug">
+                    Understanding Client Requirements &amp; Goals
+                  </h3>
+                  <p className="text-xs sm:text-sm text-slate-300 mt-2 leading-relaxed">
+                    We review your current social presence, branding, and website to identify quick conversion wins and gaps.
+                  </p>
+
+                  {/* Graphic Mockup Box */}
+                  <div className="mt-5 p-4 rounded-2xl bg-black/45 border border-white/5 relative overflow-hidden">
+                    <div className="inline-flex items-center gap-2.5 bg-gradient-to-r from-blue-600 to-sky-500 text-white font-bold text-xs px-4 py-2.5 rounded-xl shadow-[0_0_20px_rgba(56,189,248,0.4)] border border-sky-300/30">
+                      <Search className="w-3.5 h-3.5 text-sky-100" />
+                      <span>Identifying Brand &amp; Gaps</span>
+                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-300 ml-1" />
+                    </div>
+                  </div>
                 </div>
-                <p className="text-sm text-stone-700 leading-relaxed">&ldquo;{t.quote}&rdquo;</p>
+
+                {/* Step 03 */}
+                <div className="group rounded-[26px] p-6 sm:p-7 border border-white/10 bg-[#0E172E]/90 hover:border-sky-500/40 transition-all duration-300 shadow-[0_15px_35px_rgba(0,0,0,0.4)] backdrop-blur-md relative overflow-hidden">
+                  <div className="flex items-center justify-between mb-3">
+                    <span className="inline-flex items-center gap-1.5 text-xs font-bold text-sky-300 bg-sky-950/80 border border-sky-400/25 px-3 py-1 rounded-full">
+                      Step - 03
+                    </span>
+                    <span className="text-[11px] font-semibold text-slate-400">Production</span>
+                  </div>
+                  <h3 className="text-lg sm:text-xl font-extrabold text-white tracking-tight leading-snug">
+                    Campaign Setup &amp; Content Creation
+                  </h3>
+                  <p className="text-xs sm:text-sm text-slate-300 mt-2 leading-relaxed">
+                    Designing scroll-stopping visuals, editing 9:16 Reels with dynamic hooks, and developing high-speed web pages.
+                  </p>
+
+                  {/* Graphic Mockup Box */}
+                  <div className="mt-5 p-4 rounded-2xl bg-black/45 border border-white/5 relative overflow-hidden flex flex-col gap-2">
+                    <div className="inline-flex items-center gap-2.5 bg-gradient-to-r from-blue-600 to-sky-500 text-white font-bold text-xs px-4 py-2.5 rounded-xl shadow-[0_0_20px_rgba(56,189,248,0.4)] border border-sky-300/30 w-fit">
+                      <Sparkles className="w-3.5 h-3.5 text-sky-100" />
+                      <span>Captivating Visuals &amp; Reels</span>
+                    </div>
+                    <div className="inline-flex items-center gap-2 bg-white/10 text-slate-300 text-[11px] font-medium px-3 py-1.5 rounded-lg border border-white/5 w-fit">
+                      <Film className="w-3.5 h-3.5 text-sky-400" />
+                      <span>High-Converting Copy &amp; 60FPS Delivery</span>
+                    </div>
+                  </div>
+                </div>
               </div>
-              <div className="mt-6 pt-4 border-t border-[#E8E2D8]/70">
-                <p className="text-sm font-bold text-stone-900">{t.name}</p>
-                <p className="text-xs text-stone-500">{t.role}</p>
+
+              {/* Center Column: Futuristic Glowing Hub */}
+              <div className="lg:col-span-2 flex flex-col items-center justify-center py-4 lg:py-0">
+                <div className="relative flex items-center justify-center">
+                  {/* Pulsing Ambient Halo */}
+                  <div className="absolute w-36 h-36 sm:w-44 sm:h-44 rounded-full bg-sky-500/20 blur-xl animate-pulse" />
+
+                  {/* Outer Concentric Ring */}
+                  <div className="relative w-32 h-32 sm:w-36 sm:h-36 rounded-full border-2 border-sky-500/30 bg-[#0B132B]/90 backdrop-blur-md flex items-center justify-center shadow-[0_0_40px_rgba(56,189,248,0.3)]">
+                    {/* 4 Cyan Pill Connectors on Cardinal Points */}
+                    <span className="absolute -top-1.5 left-1/2 -translate-x-1/2 w-4 h-1.5 rounded-full bg-cyan-400 shadow-[0_0_10px_#22d3ee]" />
+                    <span className="absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-4 h-1.5 rounded-full bg-cyan-400 shadow-[0_0_10px_#22d3ee]" />
+                    <span className="absolute top-1/2 -left-1.5 -translate-y-1/2 h-4 w-1.5 rounded-full bg-cyan-400 shadow-[0_0_10px_#22d3ee]" />
+                    <span className="absolute top-1/2 -right-1.5 -translate-y-1/2 h-4 w-1.5 rounded-full bg-cyan-400 shadow-[0_0_10px_#22d3ee]" />
+
+                    {/* Middle Ring */}
+                    <div className="w-22 h-22 sm:w-26 sm:h-26 rounded-full border border-blue-400/40 bg-gradient-to-b from-blue-900/60 to-[#070D1E] flex items-center justify-center">
+                      {/* Glowing Core Sphere */}
+                      <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-gradient-to-tr from-blue-600 to-sky-400 flex items-center justify-center shadow-[0_0_25px_rgba(56,189,248,0.9)] border-2 border-white/60">
+                        <Zap className="w-7 h-7 text-white fill-white drop-shadow" />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <span className="mt-3 text-[10px] font-mono uppercase tracking-widest text-sky-300/80 bg-sky-950/60 border border-sky-500/20 px-3 py-1 rounded-full">
+                  SmartRise Engine
+                </span>
+              </div>
+
+              {/* Right Column: Step 02 & Step 04 */}
+              <div className="lg:col-span-5 flex flex-col gap-6 sm:gap-7">
+                {/* Step 02 */}
+                <div className="group rounded-[26px] p-6 sm:p-7 border border-white/10 bg-[#0E172E]/90 hover:border-sky-500/40 transition-all duration-300 shadow-[0_15px_35px_rgba(0,0,0,0.4)] backdrop-blur-md relative overflow-hidden">
+                  <div className="flex items-center justify-between mb-3">
+                    <span className="inline-flex items-center gap-1.5 text-xs font-bold text-sky-300 bg-sky-950/80 border border-sky-400/25 px-3 py-1 rounded-full">
+                      Step - 02
+                    </span>
+                    <span className="text-[11px] font-semibold text-slate-400">Strategy</span>
+                  </div>
+                  <h3 className="text-lg sm:text-xl font-extrabold text-white tracking-tight leading-snug">
+                    Conducting Market Research &amp; Planning Strategy
+                  </h3>
+                  <p className="text-xs sm:text-sm text-slate-300 mt-2 leading-relaxed">
+                    Clear conversion roadmap for your visuals, Reels, web pages, and targeted ad campaigns.
+                  </p>
+
+                  {/* Graphic Mockup Box with Mini Chart */}
+                  <div className="mt-5 p-4 rounded-2xl bg-black/45 border border-white/5 relative overflow-hidden flex items-center justify-between gap-3">
+                    <div className="flex flex-col gap-1.5">
+                      <span className="inline-flex items-center gap-1 text-[11px] font-mono font-bold text-sky-300 bg-sky-500/20 border border-sky-400/30 px-2.5 py-0.5 rounded-full w-fit">
+                        <Target className="w-3 h-3 text-sky-300" />
+                        <span>$3,500+ Target ROI</span>
+                      </span>
+                      <div className="inline-flex items-center gap-2 bg-gradient-to-r from-blue-600/80 to-blue-500/80 text-white font-bold text-xs px-3.5 py-2 rounded-xl border border-white/10">
+                        <TrendingUp className="w-3.5 h-3.5 text-sky-300" />
+                        <span>Roadmap &amp; Strategy</span>
+                      </div>
+                    </div>
+
+                    {/* Mini Visual Bar Chart */}
+                    <div className="flex items-end gap-1.5 h-10 px-2 border-l border-white/10">
+                      {[35, 55, 45, 80, 65, 100].map((h, i) => (
+                        <div
+                          key={i}
+                          style={{ height: `${h}%` }}
+                          className={`w-2.5 rounded-t-sm ${
+                            i === 5
+                              ? 'bg-sky-400 shadow-[0_0_10px_#38bdf8]'
+                              : 'bg-blue-500/40'
+                          }`}
+                        />
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+                {/* Step 04 */}
+                <div className="group rounded-[26px] p-6 sm:p-7 border border-white/10 bg-[#0E172E]/90 hover:border-sky-500/40 transition-all duration-300 shadow-[0_15px_35px_rgba(0,0,0,0.4)] backdrop-blur-md relative overflow-hidden">
+                  <div className="flex items-center justify-between mb-3">
+                    <span className="inline-flex items-center gap-1.5 text-xs font-bold text-sky-300 bg-sky-950/80 border border-sky-400/25 px-3 py-1 rounded-full">
+                      Step - 04
+                    </span>
+                    <span className="text-[11px] font-semibold text-slate-400">Scale</span>
+                  </div>
+                  <h3 className="text-lg sm:text-xl font-extrabold text-white tracking-tight leading-snug">
+                    Executing Campaigns, Optimization &amp; Scaling
+                  </h3>
+                  <p className="text-xs sm:text-sm text-slate-300 mt-2 leading-relaxed">
+                    Publish high-converting assets, setup Pixel retargeting, and optimize continuously for ROI.
+                  </p>
+
+                  {/* Graphic Mockup Box */}
+                  <div className="mt-5 p-4 rounded-2xl bg-black/45 border border-white/5 relative overflow-hidden flex flex-col gap-2">
+                    <div className="inline-flex items-center gap-2 bg-gradient-to-r from-blue-600 to-sky-500 text-white font-bold text-xs px-3.5 py-2 rounded-xl shadow-[0_0_15px_rgba(56,189,248,0.3)] border border-sky-300/30 w-fit">
+                      <Globe className="w-3.5 h-3.5 text-sky-200" />
+                      <span>Performance Driven SEO &amp; Ads</span>
+                    </div>
+                    <div className="inline-flex items-center gap-2 bg-gradient-to-r from-sky-500 to-blue-600 text-white font-bold text-xs px-3.5 py-2 rounded-xl shadow-[0_0_15px_rgba(56,189,248,0.3)] border border-sky-300/30 w-fit">
+                      <TrendingUp className="w-3.5 h-3.5 text-emerald-300" />
+                      <span>Unstoppable Growth (4.6x ROI)</span>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
-          ))}
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+
+      {/* 🌟 TESTIMONIALS SECTION */}
+      <section id="testimonials" className="py-20 sm:py-24 bg-[#FAF8F5] border-t border-[#E8E2D8]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-2xl mx-auto mb-14">
+            <span className="text-xs font-bold text-blue-600 uppercase tracking-widest bg-blue-50 border border-blue-200/80 px-3.5 py-1.5 rounded-full">
+              Client Feedback
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-stone-900 tracking-tight mt-3">
+              Trusted by Growing Businesses
+            </h2>
+            <p className="mt-3 text-sm sm:text-base text-stone-600 leading-relaxed">
+              Real feedback from business owners across USA, UK, and Bangladesh who scaled with SmartRise Studio.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {testimonials.map((t, i) => (
+              <div
+                key={i}
+                className="bg-white rounded-3xl border border-[#E8E2D8] p-7 flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow"
+              >
+                <div>
+                  <div className="flex items-center gap-1 text-amber-400 mb-4">
+                    {[...Array(5)].map((_, s) => (
+                      <Star key={s} className="w-4 h-4 fill-amber-400" />
+                    ))}
+                  </div>
+                  <p className="text-sm text-stone-700 leading-relaxed">&ldquo;{t.quote}&rdquo;</p>
+                </div>
+                <div className="mt-6 pt-4 border-t border-[#E8E2D8]/70">
+                  <p className="text-sm font-bold text-stone-900">{t.name}</p>
+                  <p className="text-xs text-stone-500">{t.role}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    </>
   );
 }
 
