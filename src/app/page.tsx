@@ -5,6 +5,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import Navbar from '@/components/Navbar';
 import HeroBannerSlider from '@/components/HeroBannerSlider';
+import Footer from '@/components/Footer';
 import {
   Palette,
   Film,
@@ -761,19 +762,23 @@ function ProcessSection() {
 }
 
 // ============================================================================
-// SECTION 4: CONTACT & FREE AUDIT SECTION
+// SECTION 4: SHAPE 1 - PURPLE FREE AUDIT CTA + FORM (Educax Style Shape)
 // ============================================================================
 function ContactSection() {
   const [name, setName] = useState('');
-  const [service, setService] = useState('All-in-One Growth Package');
-  const [link, setLink] = useState('');
+  const [email, setEmail] = useState('');
+  const [auditType, setAuditType] = useState('Social Media Branding & Graphics');
+  const [message, setMessage] = useState('');
   const [submitted, setSubmitted] = useState(false);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    const msg = `Hi! My name is ${name || 'a business owner'}. I'm interested in ${service}.${
-      link ? ` Here is my page/website: ${link}` : ''
-    }`;
+    const msg = `Hi SmartRise Studio! I'm requesting a Free Audit.
+• Name: ${name || 'N/A'}
+• Email: ${email || 'N/A'}
+• What to Audit: ${auditType}
+• Message / Link: ${message || 'No additional message'}`;
+
     setSubmitted(true);
     if (typeof window !== 'undefined') {
       window.open(buildWhatsAppUrl(msg), '_blank', 'noopener,noreferrer');
@@ -781,217 +786,233 @@ function ContactSection() {
   };
 
   return (
-    <section id="contact" className="py-20 bg-white border-t border-[#E8E2D8] scroll-mt-16">
+    <section id="contact" className="py-14 sm:py-20 bg-[#FAF8F5] scroll-mt-16">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="bg-[#FAF8F5] rounded-3xl border border-[#E8E2D8] p-8 sm:p-12 lg:p-14 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-          {/* Left Info */}
-          <div className="lg:col-span-6">
-            <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-blue-700 bg-blue-50 border border-blue-200/70 px-3.5 py-1.5 rounded-full">
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>Free 5-Minute Brand Audit</span>
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-stone-900 tracking-tight mt-4 leading-tight">
-              Ready to Upgrade Your Brand Online?
-            </h2>
-            <p className="mt-3 text-sm sm:text-base text-stone-600 leading-relaxed">
-              Share your Facebook page or website link and we’ll send you 3 actionable ways to
-              improve your visuals, retention, and sales—completely free.
-            </p>
-
-            <div className="mt-8 space-y-4">
-              <a
-                href={buildWhatsAppUrl('Hello! I would like to discuss my business growth.')}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-3.5 text-sm font-semibold text-stone-800 hover:text-blue-600 transition-colors"
-              >
-                <span className="w-10 h-10 rounded-xl bg-white border border-[#E8E2D8] flex items-center justify-center text-blue-600">
-                  <Phone className="w-4 h-4" />
-                </span>
-                <span>WhatsApp / Call: {AGENCY.displayPhone}</span>
-              </a>
-
-              <a
-                href={`mailto:${AGENCY.email}`}
-                className="flex items-center gap-3.5 text-sm font-semibold text-stone-800 hover:text-blue-600 transition-colors"
-              >
-                <span className="w-10 h-10 rounded-xl bg-white border border-[#E8E2D8] flex items-center justify-center text-blue-600">
-                  <Mail className="w-4 h-4" />
-                </span>
-                <span>{AGENCY.email}</span>
-              </a>
-
-              <div className="flex items-center gap-3.5 text-sm font-semibold text-stone-600">
-                <span className="w-10 h-10 rounded-xl bg-white border border-[#E8E2D8] flex items-center justify-center text-blue-600">
-                  <MapPin className="w-4 h-4" />
-                </span>
-                <span>{AGENCY.location}</span>
-              </div>
-            </div>
+        {/* Shape 1: Rounded Purple Card with Organic Topographical Contour Curves */}
+        <div className="relative rounded-[28px] sm:rounded-[36px] bg-gradient-to-br from-[#7C3AED] via-[#6D28D9] to-[#581C87] text-white p-7 sm:p-11 lg:p-14 shadow-2xl shadow-purple-950/20 overflow-hidden">
+          {/* Topographical Contour Wave Lines Background (Educax style) */}
+          <div className="absolute inset-0 pointer-events-none opacity-20 overflow-hidden" aria-hidden="true">
+            <svg
+              className="w-full h-full object-cover"
+              viewBox="0 0 1000 600"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              preserveAspectRatio="none"
+            >
+              <path
+                d="M-50 120 C 200 40, 350 240, 600 150 C 850 60, 950 200, 1050 140"
+                stroke="white"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+              />
+              <path
+                d="M-50 200 C 180 120, 320 320, 580 230 C 820 140, 920 300, 1050 220"
+                stroke="white"
+                strokeWidth="2"
+                strokeLinecap="round"
+              />
+              <path
+                d="M-50 280 C 150 190, 360 400, 620 310 C 850 220, 940 380, 1050 300"
+                stroke="white"
+                strokeWidth="2"
+                strokeLinecap="round"
+              />
+              <path
+                d="M-50 360 C 220 280, 380 480, 650 390 C 880 300, 930 460, 1050 390"
+                stroke="white"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+              />
+              <path
+                d="M-50 440 C 200 360, 420 540, 680 470 C 890 390, 950 520, 1050 480"
+                stroke="white"
+                strokeWidth="2"
+                strokeLinecap="round"
+              />
+              {/* Concentric topo contours */}
+              <ellipse cx="500" cy="300" rx="420" ry="240" stroke="white" strokeWidth="1.5" strokeDasharray="6 6" opacity="0.6" />
+              <ellipse cx="500" cy="300" rx="280" ry="160" stroke="white" strokeWidth="1.5" opacity="0.5" />
+              <ellipse cx="500" cy="300" rx="140" ry="80" stroke="white" strokeWidth="1.5" opacity="0.4" />
+            </svg>
           </div>
 
-          {/* Right Quick Form */}
-          <div className="lg:col-span-6 bg-white rounded-2xl border border-[#E8E2D8] p-6 sm:p-8 shadow-sm">
-            <h3 className="text-lg font-extrabold text-stone-900 mb-1">
-              Request Your Free Audit
-            </h3>
-            <p className="text-xs text-stone-500 mb-5">
-              Takes 30 seconds — opens directly in WhatsApp for a fast reply.
-            </p>
+          {/* Glowing Ambient Highlights */}
+          <div className="absolute -top-24 -right-24 w-80 h-80 rounded-full bg-fuchsia-400/20 blur-3xl pointer-events-none" />
+          <div className="absolute -bottom-24 -left-24 w-80 h-80 rounded-full bg-indigo-500/25 blur-3xl pointer-events-none" />
 
-            <form onSubmit={handleSubmit} className="space-y-4">
+          {/* Two-Column Grid: Left (Audit Value Proposition) & Right (Audit Request Form) */}
+          <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            {/* Left Column: Headline & Value Proposition */}
+            <div className="lg:col-span-5 flex flex-col justify-between">
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-1.5">
-                  Your Name
-                </label>
-                <input
-                  type="text"
-                  required
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  placeholder="e.g., Alex Morgan"
-                  className="w-full rounded-xl border border-[#E8E2D8] bg-[#FAF8F5] px-4 py-3 text-sm text-stone-900 focus:outline-none focus:border-blue-500"
-                />
-              </div>
+                <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 backdrop-blur-md text-emerald-200 text-xs font-bold uppercase tracking-wider mb-4 border border-white/20 shadow-sm">
+                  <Sparkles className="w-3.5 h-3.5 text-[#4ADE80]" />
+                  <span>Free 360° Growth Audit</span>
+                </span>
 
-              <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-1.5">
-                  Service Needed
-                </label>
-                <select
-                  value={service}
-                  onChange={(e) => setService(e.target.value)}
-                  className="w-full rounded-xl border border-[#E8E2D8] bg-[#FAF8F5] px-4 py-3 text-sm text-stone-900 focus:outline-none focus:border-blue-500"
-                >
-                  <option>All-in-One Growth Package</option>
-                  <option>Graphic Design Solutions</option>
-                  <option>Video Editing &amp; Reels</option>
-                  <option>Website Design &amp; Development</option>
-                  <option>Digital Marketing &amp; Ads</option>
-                </select>
-              </div>
+                <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white leading-[1.15]">
+                  Request Free Audit
+                </h2>
 
-              <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-1.5">
-                  Facebook Page or Website Link (Optional)
-                </label>
-                <input
-                  type="text"
-                  value={link}
-                  onChange={(e) => setLink(e.target.value)}
-                  placeholder="https://..."
-                  className="w-full rounded-xl border border-[#E8E2D8] bg-[#FAF8F5] px-4 py-3 text-sm text-stone-900 focus:outline-none focus:border-blue-500"
-                />
-              </div>
-
-              <button
-                type="submit"
-                className="w-full inline-flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm py-3.5 rounded-full transition-all active:scale-95 shadow-sm"
-              >
-                <Send className="w-4 h-4" />
-                <span>Send &amp; Chat on WhatsApp</span>
-              </button>
-
-              {submitted && (
-                <p className="text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-xl px-3.5 py-2.5 text-center">
-                  WhatsApp chat opened! We typically reply within 15 minutes.
+                <p className="mt-4 text-sm sm:text-base text-purple-100/90 leading-relaxed font-normal">
+                  Want to know why your ads or posts aren’t converting? Let our senior team inspect your branding visuals, video retention hooks, and website UX. We will deliver 3 high-impact action points — 100% free with zero pushy sales talk.
                 </p>
-              )}
-            </form>
+              </div>
+
+              {/* Key Highlights */}
+              <div className="mt-8 space-y-3.5">
+                <div className="flex items-center gap-3 text-xs sm:text-sm text-purple-100">
+                  <span className="w-6 h-6 rounded-full bg-[#4ADE80]/20 border border-[#4ADE80]/40 flex items-center justify-center shrink-0">
+                    <CheckCircle2 className="w-4 h-4 text-[#4ADE80]" />
+                  </span>
+                  <span className="font-medium">360° Visual &amp; Retention Performance Review</span>
+                </div>
+
+                <div className="flex items-center gap-3 text-xs sm:text-sm text-purple-100">
+                  <span className="w-6 h-6 rounded-full bg-[#4ADE80]/20 border border-[#4ADE80]/40 flex items-center justify-center shrink-0">
+                    <CheckCircle2 className="w-4 h-4 text-[#4ADE80]" />
+                  </span>
+                  <span className="font-medium">Actionable 3-Step Growth &amp; Conversion Roadmap</span>
+                </div>
+
+                <div className="flex items-center gap-3 text-xs sm:text-sm text-purple-100">
+                  <span className="w-6 h-6 rounded-full bg-[#4ADE80]/20 border border-[#4ADE80]/40 flex items-center justify-center shrink-0">
+                    <CheckCircle2 className="w-4 h-4 text-[#4ADE80]" />
+                  </span>
+                  <span className="font-medium">Fast 15-Minute Turnaround via WhatsApp</span>
+                </div>
+              </div>
+
+              {/* Direct Reach */}
+              <div className="mt-8 pt-6 border-t border-white/15 flex flex-wrap items-center gap-4 text-xs text-purple-200">
+                <div className="flex items-center gap-2">
+                  <Phone className="w-3.5 h-3.5 text-[#4ADE80]" />
+                  <span>{AGENCY.displayPhone}</span>
+                </div>
+                <span>•</span>
+                <div className="flex items-center gap-2">
+                  <Mail className="w-3.5 h-3.5 text-[#4ADE80]" />
+                  <span>{AGENCY.email}</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Right Column: Form Card */}
+            <div className="lg:col-span-7">
+              <div className="bg-white rounded-2xl sm:rounded-3xl p-6 sm:p-8 lg:p-9 text-stone-900 shadow-xl border border-stone-100">
+                <div className="mb-6">
+                  <h3 className="text-xl sm:text-2xl font-extrabold text-stone-900 tracking-tight">
+                    Tell Us What to Audit
+                  </h3>
+                  <p className="text-xs sm:text-sm text-stone-500 mt-1">
+                    Takes 30 seconds — we’ll review your assets and reply directly on WhatsApp.
+                  </p>
+                </div>
+
+                <form onSubmit={handleSubmit} className="space-y-4">
+                  {/* Name & Email Row */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label className="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-1.5">
+                        Your Name <span className="text-purple-600">*</span>
+                      </label>
+                      <input
+                        type="text"
+                        required
+                        value={name}
+                        onChange={(e) => setName(e.target.value)}
+                        placeholder="e.g. Alex Morgan"
+                        className="w-full rounded-xl border border-stone-200 bg-[#FAF8F5] px-4 py-3 text-sm text-stone-900 placeholder-stone-400 focus:outline-none focus:border-purple-600 focus:bg-white transition-colors"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-1.5">
+                        Your Email <span className="text-purple-600">*</span>
+                      </label>
+                      <input
+                        type="email"
+                        required
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
+                        placeholder="alex@example.com"
+                        className="w-full rounded-xl border border-stone-200 bg-[#FAF8F5] px-4 py-3 text-sm text-stone-900 placeholder-stone-400 focus:outline-none focus:border-purple-600 focus:bg-white transition-colors"
+                      />
+                    </div>
+                  </div>
+
+                  {/* What to Audit (কী অডিট করবে) */}
+                  <div>
+                    <label className="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-1.5">
+                      কী অডিট করবে (What to Audit) <span className="text-purple-600">*</span>
+                    </label>
+                    <div className="relative">
+                      <select
+                        value={auditType}
+                        onChange={(e) => setAuditType(e.target.value)}
+                        className="w-full rounded-xl border border-stone-200 bg-[#FAF8F5] px-4 py-3 text-sm text-stone-900 appearance-none focus:outline-none focus:border-purple-600 focus:bg-white transition-colors cursor-pointer font-medium"
+                      >
+                        <option value="Social Media Branding & Graphics">
+                          🎨 Social Media Branding &amp; Graphics
+                        </option>
+                        <option value="Video Editing & Reels Retention">
+                          🎬 Video Editing &amp; Reels Retention
+                        </option>
+                        <option value="Website Design, UI/UX & Mockup">
+                          💻 Website Design, UI/UX &amp; Mockup
+                        </option>
+                        <option value="Complete 360° Growth Audit (All-in-One)">
+                          🚀 Complete 360° Growth Audit (All-in-One)
+                        </option>
+                      </select>
+                      <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-stone-500">
+                        <ChevronRight className="w-4 h-4 rotate-90" />
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Facebook Page / Website Link / Message */}
+                  <div>
+                    <label className="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-1.5">
+                      Facebook Page / Website Link / Message
+                    </label>
+                    <textarea
+                      rows={3}
+                      value={message}
+                      onChange={(e) => setMessage(e.target.value)}
+                      placeholder="Share your Facebook page, website URL, or any specific challenges you're facing..."
+                      className="w-full rounded-xl border border-stone-200 bg-[#FAF8F5] px-4 py-3 text-sm text-stone-900 placeholder-stone-400 focus:outline-none focus:border-purple-600 focus:bg-white transition-colors resize-none"
+                    />
+                  </div>
+
+                  {/* Mint Green Pill Submit Button (Educax "Join with Us" Style) */}
+                  <div className="pt-2">
+                    <button
+                      type="submit"
+                      className="w-full inline-flex items-center justify-center gap-2.5 bg-[#4ADE80] hover:bg-[#22c55e] text-stone-950 font-black text-sm sm:text-base py-3.5 sm:py-4 px-8 rounded-full shadow-lg shadow-emerald-500/25 transition-all duration-200 active:scale-95 group"
+                    >
+                      <span>Request Free Audit Now</span>
+                      <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                    </button>
+                  </div>
+
+                  {submitted && (
+                    <div className="p-3 bg-emerald-50 border border-emerald-200 rounded-xl flex items-center gap-2.5 text-xs text-emerald-800 font-medium">
+                      <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                      <span>Opening WhatsApp with your audit details! We usually respond within 15 minutes.</span>
+                    </div>
+                  )}
+
+                  <p className="text-[11px] text-stone-400 text-center pt-1">
+                    🔒 Zero spam guarantee. We respect your privacy.
+                  </p>
+                </form>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </section>
-  );
-}
-
-// ============================================================================
-// SECTION 7: PROFESSIONAL AGENCY FOOTER (Midnight Navy Brand Contrast)
-// ============================================================================
-function Footer() {
-  return (
-    <footer className="bg-[#0B132B] text-slate-300 border-t border-blue-950">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-10 border-b border-white/10">
-          {/* Brand Bio */}
-          <div className="lg:col-span-5">
-            <div className="flex items-center gap-2.5">
-              <span className="w-9 h-9 rounded-xl bg-blue-600 text-white font-extrabold text-sm flex items-center justify-center">
-                SR
-              </span>
-              <span className="font-extrabold text-lg text-white tracking-tight">
-                {AGENCY.name}
-              </span>
-            </div>
-            <p className="mt-4 text-sm text-slate-400 leading-relaxed max-w-sm">
-              Helping small and medium businesses grow online with high-converting graphic design,
-              scroll-stopping video Reels, fast websites, and targeted digital marketing.
-            </p>
-            <p className="mt-4 text-xs font-bold tracking-[0.2em] text-sky-400">
-              {AGENCY.tagline}
-            </p>
-          </div>
-
-          {/* Quick Links */}
-          <div className="lg:col-span-3">
-            <h4 className="text-xs font-bold uppercase tracking-widest text-white mb-4">
-              Quick Links
-            </h4>
-            <ul className="space-y-2.5 text-sm">
-              <li>
-                <Link href="/our-works" className="hover:text-sky-400 transition-colors">
-                  Our Works
-                </Link>
-              </li>
-              <li>
-                <Link href="/services" className="hover:text-sky-400 transition-colors">
-                  Services
-                </Link>
-              </li>
-              <li>
-                <Link href="/about" className="hover:text-sky-400 transition-colors">
-                  About Us
-                </Link>
-              </li>
-              <li>
-                <Link href="/contact" className="hover:text-sky-400 transition-colors">
-                  Free Brand Audit
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* Contact */}
-          <div className="lg:col-span-4">
-            <h4 className="text-xs font-bold uppercase tracking-widest text-white mb-4">
-              Direct Contact
-            </h4>
-            <ul className="space-y-2.5 text-sm text-slate-400">
-              <li>WhatsApp: {AGENCY.displayPhone}</li>
-              <li>Email: {AGENCY.email}</li>
-              <li>
-                <a
-                  href={AGENCY.facebookUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-sky-400 hover:text-sky-300 font-semibold mt-1"
-                >
-                  <span>Visit Facebook Page</span>
-                  <ExternalLink className="w-3.5 h-3.5" />
-                </a>
-              </li>
-            </ul>
-          </div>
-        </div>
-
-        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
-          <p>
-            © {new Date().getFullYear()} {AGENCY.name}. All rights reserved.
-          </p>
-          <p>Your Growth, Our Mission.</p>
-        </div>
-      </div>
-    </footer>
   );
 }
 
