@@ -52,42 +52,7 @@ function buildWhatsAppUrl(message: string) {
 }
 
 // ============================================================================
-// SECTION 1: TRUST & CAPABILITIES STRIP
-// ============================================================================
-function TrustStrip() {
-  const pillars = [
-    { icon: Layers, title: 'One-Stop Studio', desc: 'Design, video, web & ads aligned' },
-    { icon: Zap, title: '3-Second Hooks', desc: 'Built for scroll-stopping retention' },
-    { icon: ShieldCheck, title: 'Conversion Focused', desc: 'Engineered for measurable ROI' },
-    { icon: Globe, title: 'Global & Local', desc: 'Serving USA, UK & BD businesses' },
-  ];
-
-  return (
-    <section className="bg-white border-b border-[#E8E2D8]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {pillars.map((item, idx) => {
-            const Icon = item.icon;
-            return (
-              <div key={idx} className="flex items-center gap-3.5">
-                <div className="w-10 h-10 rounded-xl bg-blue-50 border border-blue-100 text-blue-600 flex items-center justify-center shrink-0">
-                  <Icon className="w-5 h-5" />
-                </div>
-                <div>
-                  <p className="text-sm font-bold text-stone-900">{item.title}</p>
-                  <p className="text-xs text-stone-500">{item.desc}</p>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-// ============================================================================
-// SECTION 2: 3D COVER-FLOW "FEATURED WORKS" SHOWCASE (IMAGE / VIDEO / WEB MOCKUP)
+// SECTION 1: 3D COVER-FLOW "FEATURED WORKS" SHOWCASE (IMAGE / VIDEO / WEB MOCKUP)
 // ============================================================================
 interface ShowcaseItem {
   id: string;
@@ -163,11 +128,8 @@ const SHOWCASE_ITEMS: ShowcaseItem[] = [
   },
 ];
 
-const CATEGORY_TABS = ['All', 'Graphic Design', 'Video Editing', 'Website Design'] as const;
-
 function FeaturedWorksSection() {
   const [activeIndex, setActiveIndex] = useState(0);
-  const [selectedCategory, setSelectedCategory] = useState<string>('All');
   const [isPaused, setIsPaused] = useState(false);
   const [playingVideoUrl, setPlayingVideoUrl] = useState<string | null>(null);
   const [previewImage, setPreviewImage] = useState<string | null>(null);
@@ -191,22 +153,13 @@ function FeaturedWorksSection() {
       if (cat) {
         if (cat === 'graphic-design') {
           const idx = SHOWCASE_ITEMS.findIndex((it) => it.category === 'Graphic Design');
-          if (idx !== -1) {
-            setActiveIndex(idx);
-            setSelectedCategory('Graphic Design');
-          }
+          if (idx !== -1) setActiveIndex(idx);
         } else if (cat === 'video-editing') {
           const idx = SHOWCASE_ITEMS.findIndex((it) => it.category === 'Video Editing');
-          if (idx !== -1) {
-            setActiveIndex(idx);
-            setSelectedCategory('Video Editing');
-          }
+          if (idx !== -1) setActiveIndex(idx);
         } else if (cat === 'web-development') {
           const idx = SHOWCASE_ITEMS.findIndex((it) => it.category === 'Website Design');
-          if (idx !== -1) {
-            setActiveIndex(idx);
-            setSelectedCategory('Website Design');
-          }
+          if (idx !== -1) setActiveIndex(idx);
         }
 
         setTimeout(() => {
@@ -228,16 +181,6 @@ function FeaturedWorksSection() {
     setActiveIndex((prev) => (prev + 1) % total);
   };
 
-  const handleCategoryClick = (cat: string) => {
-    setSelectedCategory(cat);
-    if (cat === 'All') {
-      setActiveIndex(0);
-    } else {
-      const idx = SHOWCASE_ITEMS.findIndex((it) => it.category === cat);
-      if (idx !== -1) setActiveIndex(idx);
-    }
-  };
-
   const onTouchStart = (e: React.TouchEvent) => {
     setTouchStartX(e.touches[0].clientX);
   };
@@ -253,43 +196,14 @@ function FeaturedWorksSection() {
   return (
     <section id="works" className="py-20 sm:py-24 bg-[#FAF8F5] overflow-hidden scroll-mt-16 select-none">
       <div id="our-works" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header (Top Label, Title, Subtitle matching visual diary reference) */}
-        <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
-          <span className="text-[11px] font-bold text-stone-500 uppercase tracking-widest">
-            GALLERY &amp; SHOWCASE
-          </span>
-          <h2 className="text-3xl sm:text-5xl font-extrabold text-stone-900 tracking-tight mt-2.5">
+        {/* Header (Clean Title and Subtitle only) */}
+        <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-14">
+          <h2 className="text-3xl sm:text-5xl font-extrabold text-stone-900 tracking-tight">
             Explore Featured Works
           </h2>
-          <p className="mt-3 text-sm sm:text-base text-stone-600 leading-relaxed">
+          <p className="mt-3.5 text-sm sm:text-base text-stone-600 leading-relaxed">
             A visual showcase of what we create: high-converting graphic design, cinematic video reels, and responsive website mockups.
           </p>
-
-          {/* Filter Pills Row with "View More →" */}
-          <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5 mt-7">
-            {CATEGORY_TABS.map((cat) => (
-              <button
-                key={cat}
-                type="button"
-                onClick={() => handleCategoryClick(cat)}
-                className={`px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all ${
-                  selectedCategory === cat
-                    ? 'bg-[#0B132B] text-white shadow-md'
-                    : 'bg-white text-stone-700 border border-stone-200 hover:border-stone-400 hover:bg-stone-50'
-                }`}
-              >
-                {cat}
-              </button>
-            ))}
-
-            <Link
-              href="/our-works"
-              className="px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-stone-700 border border-stone-200 hover:border-blue-600 hover:text-blue-600 hover:bg-blue-50/50 transition-all inline-flex items-center gap-1.5"
-            >
-              <span>View More</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
-          </div>
         </div>
 
         {/* 3D Cover Flow Carousel Container */}
@@ -582,88 +496,7 @@ function FeaturedWorksSection() {
 }
 
 // ============================================================================
-// SECTION 3: CORE SERVICES OVERVIEW (Clean 4-Card Grid)
-// ============================================================================
-function ServicesOverview() {
-  const services = [
-    {
-      icon: Palette,
-      title: 'Graphic Design',
-      desc: 'Brand identities, social media carousels, and high-converting ad creatives that build instant trust.',
-      href: '/services#graphic-design',
-    },
-    {
-      icon: Film,
-      title: 'Video Editing',
-      desc: 'Fast-paced Reels, Shorts, and motion graphics engineered with 3-second hooks to stop the scroll.',
-      href: '/services#video-editing',
-    },
-    {
-      icon: Globe,
-      title: 'Website Design',
-      desc: 'Mobile-first, lightning-fast business websites and landing pages built to capture 24/7 sales.',
-      href: '/services#web-development',
-    },
-    {
-      icon: TrendingUp,
-      title: 'Digital Marketing',
-      desc: 'Data-driven Meta ad campaigns, Pixel retargeting, and full-funnel strategies focused on real ROI.',
-      href: '/services#digital-marketing',
-    },
-  ];
-
-  return (
-    <section id="services" className="py-20 bg-white border-y border-[#E8E2D8] scroll-mt-16">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
-          <div className="max-w-xl">
-            <span className="text-xs font-bold text-blue-600 uppercase tracking-widest">
-              What We Do
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-stone-900 tracking-tight mt-2">
-              All Your Digital Needs Under One Roof
-            </h2>
-          </div>
-          <Link
-            href="/services"
-            className="inline-flex items-center gap-1.5 text-sm font-bold text-blue-600 hover:text-blue-700"
-          >
-            <span>Explore All Services</span>
-            <ArrowRight className="w-4 h-4" />
-          </Link>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {services.map((svc, idx) => {
-            const Icon = svc.icon;
-            return (
-              <div
-                key={idx}
-                className="group bg-[#FAF8F5] hover:bg-white rounded-3xl p-7 border border-[#E8E2D8] hover:border-blue-300 hover:shadow-lg transition-all duration-300 flex flex-col"
-              >
-                <div className="w-12 h-12 rounded-2xl bg-white border border-[#E8E2D8] group-hover:bg-blue-600 group-hover:text-white group-hover:border-blue-600 text-blue-600 flex items-center justify-center transition-colors mb-6">
-                  <Icon className="w-6 h-6" />
-                </div>
-                <h3 className="text-lg font-extrabold text-stone-900 mb-2">{svc.title}</h3>
-                <p className="text-sm text-stone-600 leading-relaxed mb-6 flex-1">{svc.desc}</p>
-                <Link
-                  href={svc.href}
-                  className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-stone-800 group-hover:text-blue-600 transition-colors"
-                >
-                  <span>Learn More</span>
-                  <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
-                </Link>
-              </div>
-            );
-          })}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-// ============================================================================
-// SECTION 4: THE SMARTRISE SYSTEM (Midnight Navy Brand Contrast)
+// SECTION 3: THE SMARTRISE SYSTEM (Midnight Navy Brand Contrast)
 // ============================================================================
 function WhySmartRiseSection() {
   const randomPoints = [
@@ -1094,11 +927,7 @@ export default function Home() {
 
       <main className="flex-1">
         <HeroBannerSlider />
-
-        {/* Upgraded Agency Homepage Flow Below Banner */}
-        <TrustStrip />
         <FeaturedWorksSection />
-        <ServicesOverview />
         <WhySmartRiseSection />
         <ProcessAndTestimonials />
         <ContactSection />

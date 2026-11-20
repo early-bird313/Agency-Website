@@ -5,7 +5,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { AGENCY_INFO } from '@/lib/constants';
-import { MessageSquare, Menu, X, ArrowUpRight, Shield } from 'lucide-react';
+import { MessageSquare, Menu, X, ArrowUpRight } from 'lucide-react';
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -30,17 +30,17 @@ export default function Navbar() {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 h-16 sm:h-18 flex items-center ${
         scrolled
-          ? 'bg-[#FAF8F5]/95 backdrop-blur-md shadow-xs border-b border-[#E8E2D8] py-3.5'
-          : 'bg-[#FAF8F5]/85 backdrop-blur-sm border-b border-[#E8E2D8]/50 py-4.5'
+          ? 'bg-[#FAF8F5]/95 backdrop-blur-md shadow-xs border-b border-[#E8E2D8]'
+          : 'bg-[#FAF8F5]/90 backdrop-blur-sm border-b border-[#E8E2D8]/60'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between">
-          {/* Left: Logo + "SmartRise Studio" */}
-          <Link href="/" className="flex items-center gap-3 group">
-            <div className="relative w-10 h-10 rounded-xl overflow-hidden shadow-xs border border-[#E8E2D8] bg-white flex items-center justify-center group-hover:scale-105 transition-transform">
+          {/* Left: Logo + "SmartRise Studio" (side by side, no subtitle) */}
+          <Link href="/" className="flex items-center gap-3 sm:gap-3.5 group">
+            <div className="relative w-11 h-11 sm:w-12 sm:h-12 rounded-xl overflow-hidden shadow-xs border border-[#E8E2D8] bg-white flex items-center justify-center group-hover:scale-105 transition-transform shrink-0">
               <Image
                 src={AGENCY_INFO.logo}
                 alt={AGENCY_INFO.name}
@@ -49,14 +49,9 @@ export default function Navbar() {
                 priority
               />
             </div>
-            <div className="flex flex-col">
-              <span className="font-bold text-lg sm:text-xl tracking-tight text-stone-900 group-hover:text-blue-600 transition-colors">
-                SmartRise Studio
-              </span>
-              <span className="text-[10px] uppercase tracking-wider font-semibold text-stone-400 -mt-1 hidden sm:block">
-                Digital Agency
-              </span>
-            </div>
+            <span className="font-extrabold text-xl sm:text-2xl tracking-tight text-stone-900 group-hover:text-blue-600 transition-colors">
+              SmartRise Studio
+            </span>
           </Link>
 
           {/* Center: 5 Navigation Links (Home, Services, Our Works, About Us, Contact Us) */}
@@ -80,15 +75,7 @@ export default function Navbar() {
           </nav>
 
           {/* Right: "Let's Talk" Button */}
-          <div className="hidden sm:flex items-center gap-3 md:gap-4">
-            <Link
-              href="/admin"
-              className="text-xs text-stone-400 hover:text-stone-700 transition-colors flex items-center gap-1 px-2 py-1 rounded-md"
-              title="Admin Portal"
-            >
-              <Shield className="w-3.5 h-3.5" />
-            </Link>
-
+          <div className="hidden sm:flex items-center">
             <a
               href={AGENCY_INFO.whatsappLink}
               target="_blank"
@@ -139,22 +126,15 @@ export default function Navbar() {
                 {item.label}
               </Link>
             ))}
-            <div className="pt-3 border-t border-[#E8E2D8] flex items-center justify-between px-2">
-              <Link
-                href="/admin"
-                onClick={() => setMobileMenuOpen(false)}
-                className="text-xs text-stone-500 hover:text-stone-900 flex items-center gap-1.5"
-              >
-                <Shield className="w-3.5 h-3.5" />
-                <span>Admin Login</span>
-              </Link>
+            <div className="pt-3 border-t border-[#E8E2D8] flex items-center justify-end px-2">
               <a
                 href={AGENCY_INFO.whatsappLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-xs font-semibold text-white bg-blue-600 px-3.5 py-1.5 rounded-full"
+                className="text-xs font-semibold text-white bg-blue-600 px-4 py-2 rounded-full inline-flex items-center gap-1.5"
               >
-                Let&apos;s Talk
+                <MessageSquare className="w-3.5 h-3.5" />
+                <span>Let&apos;s Talk</span>
               </a>
             </div>
           </div>

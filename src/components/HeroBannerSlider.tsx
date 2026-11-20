@@ -29,10 +29,10 @@ const BANNERS: BannerSlide[] = [
     targetCategory: 'all',
     categoryLabel: 'All Services',
     btnCoords: {
-      left: '5.47%',
-      top: '65.67%',
-      width: '21.29%',
-      height: '11.06%',
+      left: '5.43%',
+      top: '65.48%',
+      width: '21.46%',
+      height: '11.31%',
     },
   },
   {
@@ -43,10 +43,10 @@ const BANNERS: BannerSlide[] = [
     targetCategory: 'graphic-design',
     categoryLabel: 'Graphic Design',
     btnCoords: {
-      left: '7.03%',
-      top: '64.75%',
-      width: '17.97%',
-      height: '9.91%',
+      left: '6.94%',
+      top: '64.58%',
+      width: '18.06%',
+      height: '10.12%',
     },
   },
   {
@@ -57,10 +57,10 @@ const BANNERS: BannerSlide[] = [
     targetCategory: 'video-editing',
     categoryLabel: 'Video Editing',
     btnCoords: {
-      left: '7.23%',
-      top: '66.13%',
-      width: '19.04%',
-      height: '11.52%',
+      left: '7.32%',
+      top: '66.07%',
+      width: '19.07%',
+      height: '11.61%',
     },
   },
   {
@@ -71,10 +71,10 @@ const BANNERS: BannerSlide[] = [
     targetCategory: 'web-development',
     categoryLabel: 'Website Design',
     btnCoords: {
-      left: '7.91%',
-      top: '67.28%',
-      width: '18.16%',
-      height: '9.91%',
+      left: '7.89%',
+      top: '67.11%',
+      width: '18.24%',
+      height: '10.27%',
     },
   },
 ];
@@ -121,13 +121,17 @@ export default function HeroBannerSlider() {
   };
 
   return (
-    <section className="relative w-full pt-16 md:pt-20 bg-[#FAF8F5] overflow-hidden">
+    <section className="relative w-full pt-16 sm:pt-18 bg-[#FAF8F5] overflow-hidden">
       {/* ============================================================== */}
-      {/* 🚀 FULL-WIDTH EDGE-TO-EDGE BANNER FRAME (No rounded corners)   */}
-      {/* Aspect Ratio 1024 / 434 (~2.36)                               */}
+      {/* 🚀 FULL-WIDTH EDGE-TO-EDGE BANNER FRAME                        */}
+      {/* Aspect Ratio 3168 / 1344 (Exact 3K Master Resolution)          */}
       {/* ============================================================== */}
       <div
-        className="relative w-full aspect-[1024/434] bg-stone-950 overflow-hidden group select-none shadow-sm"
+        className="relative w-full bg-stone-950 overflow-hidden group select-none shadow-sm"
+        style={{
+          aspectRatio: '3168 / 1344',
+          width: '100%',
+        }}
         onMouseEnter={() => setIsPaused(true)}
         onMouseLeave={() => setIsPaused(false)}
       >
@@ -147,8 +151,10 @@ export default function HeroBannerSlider() {
                 src={banner.image}
                 alt={banner.title}
                 fill
-                priority={index === 0}
-                className="object-cover object-center w-full h-full"
+                priority={index <= 1}
+                quality={100}
+                unoptimized
+                className="object-cover object-center w-full h-full select-none"
                 sizes="100vw"
               />
 
