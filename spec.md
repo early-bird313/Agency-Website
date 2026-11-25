@@ -34,11 +34,14 @@ The primary goal of this web application is to act as a **high-converting visual
   * Mint Green (`#4ADE80` / `emerald-400`): High-converting action items & checkmarks.
   * Cyan Accent (`#38BDF8` / `sky-400`): Tech stack badges & process indicators.
 
-### 2.2 Typography Hierarchy
-* **Display Headers:** System Sans / Inter / Plus Jakarta Sans — Extra Bold to Black (`font-extrabold` / `font-black`).
+### 2.2 Typography Hierarchy & Font Pairing
+* **Font Pairing:** Exclusively powered by **Geist** and **Inter** across the entire platform (except header banners, which are standalone 3K artwork):
+  * **Headings & Display Typography (`Geist`):** `h1, h2, h3, h4, h5, h6, .font-heading, .font-geist` use Vercel's precision geometric font `Geist` (`font-black` / `font-extrabold`, letter-spacing: `-0.025em`).
+  * **Body Copy & UI Elements (`Inter`):** All paragraphs, body descriptions, form inputs, labels, navigation items, badges, and buttons use `Inter` for optimal readability and micro-typography.
+* **Display Scale:**
   * Giant CTA words: `text-5xl sm:text-6xl md:text-7xl xl:text-8xl font-black tracking-tight leading-[1.02]`.
 * **Section Headers:** `text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight`.
-* **Body Text:** `text-sm sm:text-base text-stone-600 leading-relaxed`.
+* **Body Text:** `text-sm sm:text-base text-stone-600 leading-relaxed font-normal`.
 * **Micro-copy & Badges:** `text-xs font-bold uppercase tracking-wider`.
 
 ### 2.3 Visual Rhythm & Spacing
