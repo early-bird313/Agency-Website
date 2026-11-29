@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1450" width="800" height="1450">
+  <rect width="800" height="1450" fill="#FFFFFF" />
+
+  <!-- Top Header -->
+  <rect width="800" height="72" fill="#FFFFFF" stroke="#E2E8F0" />
+  <circle cx="54" cy="36" r="14" fill="#0EA5E9" />
+  <text x="78" y="41" fill="#0F172A" font-family="system-ui, sans-serif" font-size="17" font-weight="800">Apex Dental Care</text>
+  <text x="340" y="41" fill="#475569" font-family="system-ui, sans-serif" font-size="12" font-weight="600">Treatments</text>
+  <text x="435" y="41" fill="#475569" font-family="system-ui, sans-serif" font-size="12" font-weight="600">Our Doctors</text>
+  <text x="530" y="41" fill="#475569" font-family="system-ui, sans-serif" font-size="12" font-weight="600">Reviews</text>
+  <rect x="626" y="18" width="134" height="36" rx="18" fill="#0EA5E9" />
+  <text x="693" y="40" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle">Book Appointment</text>
+
+  <!-- Hero Section -->
+  <rect y="72" width="800" height="380" fill="#F0F9FF" />
+  <text x="60" y="140" fill="#0284C7" font-family="system-ui, sans-serif" font-size="12" font-weight="800" letter-spacing="1.5">PATIENT-FIRST DENTISTRY • RATED 4.9/5</text>
+  <text x="60" y="190" fill="#0F172A" font-family="system-ui, sans-serif" font-size="38" font-weight="900">Precision Dentistry</text>
+  <text x="60" y="236" fill="#0284C7" font-family="system-ui, sans-serif" font-size="38" font-weight="900">With Zero Anxiety.</text>
+  <text x="60" y="276" fill="#475569" font-family="system-ui, sans-serif" font-size="14">Digital 3D scanning, painless treatments, and instant</text>
+  <text x="60" y="298" fill="#475569" font-family="system-ui, sans-serif" font-size="14">online scheduling built for busy families.</text>
+  <rect x="60" y="330" width="185" height="46" rx="23" fill="#0F172A" />
+  <text x="152" y="358" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle">Reserve Your Visit →</text>
+
+  <!-- Interactive Booking Card -->
+  <rect x="446" y="114" width="302" height="295" rx="22" fill="#0B132B" />
+  <text x="474" y="154" fill="#38BDF8" font-family="system-ui, sans-serif" font-size="11" font-weight="800">QUICK BOOKING WIDGET</text>
+  <text x="474" y="182" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="18" font-weight="800">Select Time Slot</text>
+  <rect x="474" y="204" width="246" height="40" rx="10" fill="#1E293B" />
+  <text x="490" y="229" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="12">Service: New Patient Checkup</text>
+  <rect x="474" y="256" width="118" height="38" rx="10" fill="#0EA5E9" />
+  <text x="533" y="280" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle">10:30 AM</text>
+  <rect x="602" y="256" width="118" height="38" rx="10" fill="#1E293B" />
+  <text x="661" y="280" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="12" font-weight="600" text-anchor="middle">2:15 PM</text>
+  <rect x="474" y="314" width="246" height="44" rx="12" fill="#2563EB" />
+  <text x="597" y="341" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="13" font-weight="800" text-anchor="middle">Confirm Appointment</text>
+
+  <!-- Treatments Section -->
+  <text x="400" y="514" fill="#0F172A" font-family="system-ui, sans-serif" font-size="26" font-weight="900" text-anchor="middle">Comprehensive Care Under One Roof</text>
+  <rect x="60" y="550" width="212" height="190" rx="16" fill="#FAF8F5" stroke="#E8E2D8" />
+  <text x="84" y="596" fill="#0EA5E9" font-family="system-ui, sans-serif" font-size="22" font-weight="900">01</text>
+  <text x="84" y="632" fill="#0F172A" font-family="system-ui, sans-serif" font-size="16" font-weight="800">Preventive Exams</text>
+  <text x="84" y="658" fill="#57534E" font-family="system-ui, sans-serif" font-size="12">Low-radiation imaging &amp;</text>
+  <text x="84" y="676" fill="#57534E" font-family="system-ui, sans-serif" font-size="12">ultrasonic cleanings.</text>
+
+  <rect x="294" y="550" width="212" height="190" rx="16" fill="#FAF8F5" stroke="#E8E2D8" />
+  <text x="318" y="596" fill="#0EA5E9" font-family="system-ui, sans-serif" font-size="22" font-weight="900">02</text>
+  <text x="318" y="632" fill="#0F172A" font-family="system-ui, sans-serif" font-size="16" font-weight="800">Cosmetic Smile Design</text>
+  <text x="318" y="658" fill="#57534E" font-family="system-ui, sans-serif" font-size="12">Porcelain veneers &amp;</text>
+  <text x="318" y="676" fill="#57534E" font-family="system-ui, sans-serif" font-size="12">laser whitening.</text>
+
+  <rect x="528" y="550" width="212" height="190" rx="16" fill="#FAF8F5" stroke="#E8E2D8" />
+  <text x="552" y="596" fill="#0EA5E9" font-family="system-ui, sans-serif" font-size="22" font-weight="900">03</text>
+  <text x="552" y="632" fill="#0F172A" font-family="system-ui, sans-serif" font-size="16" font-weight="800">Clear Aligners</text>
+  <text x="552" y="658" fill="#57534E" font-family="system-ui, sans-serif" font-size="12">Custom Invisalign plans</text>
+  <text x="552" y="676" fill="#57534E" font-family="system-ui, sans-serif" font-size="12">with 3D previews.</text>
+
+  <!-- Doctors & Credentials -->
+  <rect y="782" width="800" height="290" fill="#F8FAFC" />
+  <text x="400" y="832" fill="#0F172A" font-family="system-ui, sans-serif" font-size="24" font-weight="800" text-anchor="middle">Meet Our Lead Specialists</text>
+  <rect x="80" y="864" width="300" height="168" rx="16" fill="#FFFFFF" stroke="#E2E8F0" />
+  <circle cx="132" cy="924" r="30" fill="#DBEAFE" />
+  <text x="178" y="916" fill="#0F172A" font-family="system-ui, sans-serif" font-size="16" font-weight="800">Dr. Sarah Lin, DDS</text>
+  <text x="178" y="938" fill="#0EA5E9" font-family="system-ui, sans-serif" font-size="12" font-weight="600">Cosmetic &amp; Restorative Lead</text>
+  <text x="104" y="990" fill="#64748B" font-family="system-ui, sans-serif" font-size="12">14+ years experience • Harvard Dental</text>
+
+  <rect x="420" y="864" width="300" height="168" rx="16" fill="#FFFFFF" stroke="#E2E8F0" />
+  <circle cx="472" cy="924" r="30" fill="#E0F2FE" />
+  <text x="518" y="916" fill="#0F172A" font-family="system-ui, sans-serif" font-size="16" font-weight="800">Dr. James Patel, DMD</text>
+  <text x="518" y="938" fill="#0EA5E9" font-family="system-ui, sans-serif" font-size="12" font-weight="600">Orthodontics &amp; Implants</text>
+  <text x="444" y="990" fill="#64748B" font-family="system-ui, sans-serif" font-size="12">Board Certified • 2,800+ Cases</text>
+
+  <!-- Patient Results Metrics -->
+  <rect x="60" y="1115" width="680" height="175" rx="22" fill="#0B132B" />
+  <text x="175" y="1192" fill="#38BDF8" font-family="system-ui, sans-serif" font-size="34" font-weight="900" text-anchor="middle">99.2%</text>
+  <text x="175" y="1222" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="12" text-anchor="middle">Patient Satisfaction</text>
+  <text x="400" y="1192" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="34" font-weight="900" text-anchor="middle">2.8x</text>
+  <text x="400" y="1222" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="12" text-anchor="middle">Online Booking Rate</text>
+  <text x="625" y="1192" fill="#4ADE80" font-family="system-ui, sans-serif" font-size="34" font-weight="900" text-anchor="middle">&lt; 60s</text>
+  <text x="625" y="1222" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="12" text-anchor="middle">Appointment Flow</text>
+
+  <text x="400" y="1386" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="12" text-anchor="middle">Apex Dental Care Web Platform • Engineered by SmartRise Studio</text>
+</svg>

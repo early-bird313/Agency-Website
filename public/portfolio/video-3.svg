@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <linearGradient id="vid3Bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B132B" />
+      <stop offset="100%" stop-color="#1E1B4B" />
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#vid3Bg)" />
+  <!-- Vertical 9:16 Reel Phone Mockup -->
+  <rect x="265" y="42" width="270" height="516" rx="34" fill="#09090B" stroke="#38BDF8" stroke-opacity="0.5" stroke-width="3" />
+  <rect x="281" y="60" width="238" height="480" rx="24" fill="#172554" />
+  <!-- Kinetic Caption Pill -->
+  <rect x="306" y="348" width="188" height="44" rx="12" fill="#2563EB" />
+  <text x="400" y="376" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="16" font-weight="900" text-anchor="middle">3-SECOND HOOK</text>
+  <rect x="322" y="404" width="156" height="30" rx="10" fill="#FACC15" />
+  <text x="400" y="424" fill="#09090B" font-family="system-ui, sans-serif" font-size="13" font-weight="900" text-anchor="middle">SCROLL STOPPED!</text>
+  <!-- Play Button -->
+  <circle cx="400" cy="240" r="44" fill="#FFFFFF" fill-opacity="0.95" />
+  <polygon points="388,220 420,240 388,260" fill="#2563EB" />
+  <!-- Left & Right Editing Callouts -->
+  <rect x="44" y="130" width="185" height="68" rx="14" fill="#0F172A" stroke="#334155" />
+  <text x="64" y="158" fill="#38BDF8" font-family="system-ui, sans-serif" font-size="11" font-weight="800">RETENTION</text>
+  <text x="64" y="182" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="18" font-weight="800">84% Hook Rate</text>
+
+  <rect x="571" y="390" width="185" height="68" rx="14" fill="#0F172A" stroke="#334155" />
+  <text x="591" y="418" fill="#4ADE80" font-family="system-ui, sans-serif" font-size="11" font-weight="800">FORMAT</text>
+  <text x="591" y="442" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="18" font-weight="800">9:16 60FPS Reel</text>
+</svg>

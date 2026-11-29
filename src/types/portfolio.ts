@@ -6,6 +6,7 @@ export interface PortfolioItem {
   category: 'graphic-design' | 'video-editing' | 'web-development';
   description: string;
   imageUrl: string;
+  fullScreenshotUrl?: string;
   videoUrl?: string;
   liveDemoUrl?: string;
   tags: string[];

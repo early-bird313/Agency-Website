@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <rect width="800" height="600" fill="#070D1E" />
+  <rect x="65" y="45" width="670" height="510" rx="18" fill="#0E172E" stroke="#1E293B" stroke-width="2" />
+  <rect x="65" y="45" width="670" height="44" rx="18" fill="#0A1128" />
+  <rect x="65" y="72" width="670" height="18" fill="#0A1128" />
+  <circle cx="96" cy="67" r="5" fill="#EF4444" />
+  <circle cx="114" cy="67" r="5" fill="#F59E0B" />
+  <circle cx="132" cy="67" r="5" fill="#10B981" />
+  <rect x="190" y="55" width="420" height="24" rx="12" fill="#1E293B" />
+  <text x="400" y="71" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="11" text-anchor="middle">https://cloudmetrics.ai</text>
+
+  <text x="400" y="148" fill="#38BDF8" font-family="system-ui, sans-serif" font-size="11" font-weight="800" text-anchor="middle" letter-spacing="2">AI REVENUE TELEMETRY</text>
+  <text x="400" y="188" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="30" font-weight="900" text-anchor="middle">Turn Product Events Into</text>
+  <text x="400" y="224" fill="#38BDF8" font-family="system-ui, sans-serif" font-size="30" font-weight="900" text-anchor="middle">Predictable Growth</text>
+
+  <rect x="275" y="248" width="120" height="36" rx="18" fill="#2563EB" />
+  <text x="335" y="271" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle">Start Free</text>
+  <rect x="408" y="248" width="118" height="36" rx="18" fill="#1E293B" stroke="#334155" />
+  <text x="467" y="271" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="12" font-weight="600" text-anchor="middle">Live Sandbox</text>
+
+  <rect x="108" y="314" width="584" height="206" rx="16" fill="#070D1E" stroke="#1E3A8A" />
+  <rect x="132" y="336" width="166" height="68" rx="10" fill="#111C38" />
+  <text x="148" y="360" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="11">MRR Growth</text>
+  <text x="148" y="388" fill="#4ADE80" font-family="system-ui, sans-serif" font-size="22" font-weight="800">+128%</text>
+
+  <rect x="316" y="336" width="166" height="68" rx="10" fill="#111C38" />
+  <text x="332" y="360" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="11">Active Teams</text>
+  <text x="332" y="388" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="22" font-weight="800">4,820</text>
+
+  <rect x="500" y="336" width="168" height="68" rx="10" fill="#111C38" />
+  <text x="516" y="360" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="11">Query Latency</text>
+  <text x="516" y="388" fill="#38BDF8" font-family="system-ui, sans-serif" font-size="22" font-weight="800">18 ms</text>
+
+  <rect x="132" y="422" width="536" height="74" rx="10" fill="#111C38" />
+  <polyline points="154,480 220,466 290,472 360,446 435,452 510,434 590,438 646,428" fill="none" stroke="#38BDF8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <rect width="800" height="600" fill="#FAF8F5" />
+  <rect x="64" y="54" width="672" height="492" rx="28" fill="#0A1128" />
+
+  <!-- Top Offer Badge -->
+  <rect x="104" y="96" width="176" height="32" rx="16" fill="#2563EB" />
+  <text x="192" y="117" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="12" font-weight="800" text-anchor="middle">PERFORMANCE AD KIT</text>
+
+  <!-- Main Display Copy -->
+  <text x="104" y="190" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="40" font-weight="900">STOP LOSING</text>
+  <text x="104" y="238" fill="#38BDF8" font-family="system-ui, sans-serif" font-size="40" font-weight="900">AD BUDGET.</text>
+  <text x="104" y="282" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="15">High-CTR social creatives built to lower CPA by 38%.</text>
+
+  <!-- 3 KPI Chips -->
+  <rect x="104" y="324" width="168" height="84" rx="16" fill="#111C38" stroke="#1E3A8A" />
+  <text x="124" y="362" fill="#4ADE80" font-family="system-ui, sans-serif" font-size="24" font-weight="900">3.8x</text>
+  <text x="124" y="388" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="12">Average ROAS</text>
+
+  <rect x="290" y="324" width="168" height="84" rx="16" fill="#111C38" stroke="#1E3A8A" />
+  <text x="310" y="362" fill="#38BDF8" font-family="system-ui, sans-serif" font-size="24" font-weight="900">+62%</text>
+  <text x="310" y="388" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="12">Click-Through Rate</text>
+
+  <!-- CTA Strip -->
+  <rect x="104" y="440" width="230" height="50" rx="25" fill="#FFFFFF" />
+  <text x="219" y="470" fill="#0A1128" font-family="system-ui, sans-serif" font-size="14" font-weight="900" text-anchor="middle">CLAIM FREE AUDIT →</text>
+
+  <!-- Floating Visual Card Right -->
+  <rect x="498" y="106" width="196" height="384" rx="22" fill="#1D4ED8" />
+  <circle cx="596" cy="212" r="54" fill="#FFFFFF" fill-opacity="0.16" />
+  <text x="596" y="222" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="32" font-weight="900" text-anchor="middle">AD</text>
+  <rect x="524" y="298" width="144" height="14" rx="7" fill="#FFFFFF" fill-opacity="0.85" />
+  <rect x="538" y="326" width="116" height="10" rx="5" fill="#BFDBFE" fill-opacity="0.7" />
+  <rect x="526" y="396" width="140" height="40" rx="20" fill="#0A1128" />
+  <text x="596" y="421" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="12" font-weight="800" text-anchor="middle">SHOP OFFER</text>
+</svg>

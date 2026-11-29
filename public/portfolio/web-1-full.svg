@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1450" width="800" height="1450">
+  <defs>
+    <linearGradient id="npHeroGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0A1128" />
+      <stop offset="100%" stop-color="#1E3A8A" />
+    </linearGradient>
+    <linearGradient id="npBlueBtn" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2563EB" />
+      <stop offset="100%" stop-color="#38BDF8" />
+    </linearGradient>
+  </defs>
+
+  <!-- Page Canvas -->
+  <rect width="800" height="1450" fill="#FFFFFF" />
+
+  <!-- Top Navbar -->
+  <rect width="800" height="68" fill="#0A1128" />
+  <circle cx="48" cy="34" r="14" fill="#2563EB" />
+  <text x="48" y="39" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="13" font-weight="800" text-anchor="middle">N</text>
+  <text x="72" y="39" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="16" font-weight="700">NovaPay</text>
+  <text x="270" y="38" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="12" font-weight="500">Product</text>
+  <text x="345" y="38" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="12" font-weight="500">Solutions</text>
+  <text x="428" y="38" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="12" font-weight="500">Pricing</text>
+  <text x="498" y="38" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="12" font-weight="500">Docs</text>
+  <rect x="646" y="18" width="118" height="32" rx="16" fill="url(#npBlueBtn)" />
+  <text x="705" y="38" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle">Start Free</text>
+
+  <!-- Hero Section -->
+  <rect y="68" width="800" height="410" fill="url(#npHeroGrad)" />
+  <rect x="280" y="102" width="240" height="26" rx="13" fill="#1D4ED8" stroke="#60A5FA" stroke-opacity="0.4" />
+  <text x="400" y="119" fill="#BAE6FD" font-family="system-ui, sans-serif" font-size="11" font-weight="700" text-anchor="middle">NEXT-GEN TREASURY PLATFORM</text>
+  <text x="400" y="172" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="34" font-weight="900" text-anchor="middle">Modern Business Banking</text>
+  <text x="400" y="212" fill="#38BDF8" font-family="system-ui, sans-serif" font-size="34" font-weight="900" text-anchor="middle">Built for Global Teams</text>
+  <text x="400" y="248" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="13" text-anchor="middle">Accept multi-currency payouts, automate invoicing, and track cash flow in real time.</text>
+  <rect x="255" y="274" width="140" height="40" rx="20" fill="#2563EB" />
+  <text x="325" y="299" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle">Open Account</text>
+  <rect x="408" y="274" width="136" height="40" rx="20" fill="#FFFFFF" fill-opacity="0.1" stroke="#FFFFFF" stroke-opacity="0.25" />
+  <text x="476" y="299" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="13" font-weight="600" text-anchor="middle">Book Demo</text>
+
+  <!-- Dashboard Preview Card Overlapping Hero -->
+  <rect x="90" y="340" width="620" height="190" rx="18" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2" />
+  <rect x="114" y="362" width="180" height="72" rx="12" fill="#EFF6FF" />
+  <text x="130" y="388" fill="#64748B" font-family="system-ui, sans-serif" font-size="11" font-weight="600">Monthly Volume</text>
+  <text x="130" y="418" fill="#0F172A" font-family="system-ui, sans-serif" font-size="22" font-weight="800">$248,920</text>
+  <rect x="310" y="362" width="180" height="72" rx="12" fill="#F0FDF4" />
+  <text x="326" y="388" fill="#64748B" font-family="system-ui, sans-serif" font-size="11" font-weight="600">Conversion Lift</text>
+  <text x="326" y="418" fill="#15803D" font-family="system-ui, sans-serif" font-size="22" font-weight="800">+42.8%</text>
+  <rect x="506" y="362" width="180" height="72" rx="12" fill="#F8FAFC" />
+  <text x="522" y="388" fill="#64748B" font-family="system-ui, sans-serif" font-size="11" font-weight="600">Settlement Speed</text>
+  <text x="522" y="418" fill="#2563EB" font-family="system-ui, sans-serif" font-size="22" font-weight="800">1.2s</text>
+  <!-- Sparkline bars -->
+  <rect x="114" y="454" width="572" height="54" rx="10" fill="#F8FAFC" />
+  <rect x="134" y="482" width="28" height="18" rx="4" fill="#BFDBFE" />
+  <rect x="176" y="474" width="28" height="26" rx="4" fill="#93C5FD" />
+  <rect x="218" y="468" width="28" height="32" rx="4" fill="#60A5FA" />
+  <rect x="260" y="476" width="28" height="24" rx="4" fill="#93C5FD" />
+  <rect x="302" y="462" width="28" height="38" rx="4" fill="#2563EB" />
+  <rect x="344" y="466" width="28" height="34" rx="4" fill="#3B82F6" />
+  <rect x="386" y="458" width="28" height="42" rx="4" fill="#1D4ED8" />
+  <text x="540" y="486" fill="#0F172A" font-family="system-ui, sans-serif" font-size="12" font-weight="700">Live Cashflow Telemetry</text>
+
+  <!-- Section 2: Features Grid -->
+  <text x="400" y="592" fill="#2563EB" font-family="system-ui, sans-serif" font-size="11" font-weight="800" text-anchor="middle">CAPABILITIES</text>
+  <text x="400" y="622" fill="#0F172A" font-family="system-ui, sans-serif" font-size="26" font-weight="800" text-anchor="middle">Everything You Need to Scale Globally</text>
+
+  <rect x="64" y="655" width="210" height="190" rx="16" fill="#FAF8F5" stroke="#E8E2D8" />
+  <rect x="84" y="677" width="38" height="38" rx="10" fill="#DBEAFE" />
+  <text x="103" y="701" fill="#2563EB" font-family="system-ui, sans-serif" font-size="16" font-weight="800" text-anchor="middle">$</text>
+  <text x="84" y="742" fill="#0F172A" font-family="system-ui, sans-serif" font-size="15" font-weight="700">Global Payouts</text>
+  <text x="84" y="766" fill="#57534E" font-family="system-ui, sans-serif" font-size="12">Send instant transfers in 45+</text>
+  <text x="84" y="784" fill="#57534E" font-family="system-ui, sans-serif" font-size="12">currencies with zero hidden fees.</text>
+  <text x="84" y="818" fill="#2563EB" font-family="system-ui, sans-serif" font-size="12" font-weight="700">Explore Payouts →</text>
+
+  <rect x="295" y="655" width="210" height="190" rx="16" fill="#FAF8F5" stroke="#E8E2D8" />
+  <rect x="315" y="677" width="38" height="38" rx="10" fill="#DCFCE7" />
+  <text x="334" y="701" fill="#15803D" font-family="system-ui, sans-serif" font-size="16" font-weight="800" text-anchor="middle">⚡</text>
+  <text x="315" y="742" fill="#0F172A" font-family="system-ui, sans-serif" font-size="15" font-weight="700">Automated Billing</text>
+  <text x="315" y="766" fill="#57534E" font-family="system-ui, sans-serif" font-size="12">Smart recurring invoices and</text>
+  <text x="315" y="784" fill="#57534E" font-family="system-ui, sans-serif" font-size="12">instant reconciliation logs.</text>
+  <text x="315" y="818" fill="#2563EB" font-family="system-ui, sans-serif" font-size="12" font-weight="700">View Automation →</text>
+
+  <rect x="526" y="655" width="210" height="190" rx="16" fill="#FAF8F5" stroke="#E8E2D8" />
+  <rect x="546" y="677" width="38" height="38" rx="10" fill="#F3E8FF" />
+  <text x="565" y="701" fill="#7E22CE" font-family="system-ui, sans-serif" font-size="16" font-weight="800" text-anchor="middle">✓</text>
+  <text x="546" y="742" fill="#0F172A" font-family="system-ui, sans-serif" font-size="15" font-weight="700">Bank-Grade Security</text>
+  <text x="546" y="766" fill="#57534E" font-family="system-ui, sans-serif" font-size="12">SOC2 compliant vaulting and</text>
+  <text x="546" y="784" fill="#57534E" font-family="system-ui, sans-serif" font-size="12">role-based team controls.</text>
+  <text x="546" y="818" fill="#2563EB" font-family="system-ui, sans-serif" font-size="12" font-weight="700">Security Whitepaper →</text>
+
+  <!-- Section 3: Pricing Tiers -->
+  <rect y="885" width="800" height="320" fill="#F8FAFC" />
+  <text x="400" y="932" fill="#0F172A" font-family="system-ui, sans-serif" font-size="24" font-weight="800" text-anchor="middle">Transparent Growth Plans</text>
+
+  <rect x="90" y="960" width="295" height="205" rx="18" fill="#FFFFFF" stroke="#E2E8F0" />
+  <text x="116" y="994" fill="#64748B" font-family="system-ui, sans-serif" font-size="12" font-weight="700">STARTER</text>
+  <text x="116" y="1032" fill="#0F172A" font-family="system-ui, sans-serif" font-size="30" font-weight="900">$0 / mo</text>
+  <text x="116" y="1064" fill="#475569" font-family="system-ui, sans-serif" font-size="12">• Up to 5 team cards</text>
+  <text x="116" y="1086" fill="#475569" font-family="system-ui, sans-serif" font-size="12">• Real-time expense tracking</text>
+  <rect x="116" y="1108" width="243" height="36" rx="10" fill="#EFF6FF" />
+  <text x="237" y="1131" fill="#2563EB" font-family="system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle">Get Started Free</text>
+
+  <rect x="415" y="960" width="295" height="205" rx="18" fill="#0A1128" stroke="#2563EB" stroke-width="2" />
+  <text x="441" y="994" fill="#38BDF8" font-family="system-ui, sans-serif" font-size="12" font-weight="700">SCALE PRO</text>
+  <text x="441" y="1032" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="30" font-weight="900">$49 / mo</text>
+  <text x="441" y="1064" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="12">• Unlimited multi-currency accounts</text>
+  <text x="441" y="1086" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="12">• Dedicated onboarding &amp; API access</text>
+  <rect x="441" y="1108" width="243" height="36" rx="10" fill="#2563EB" />
+  <text x="562" y="1131" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle">Upgrade to Scale Pro</text>
+
+  <!-- Section 4: Footer CTA -->
+  <rect x="64" y="1238" width="672" height="148" rx="22" fill="#1D4ED8" />
+  <text x="104" y="1294" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="24" font-weight="800">Ready to modernize your finance stack?</text>
+  <text x="104" y="1324" fill="#DBEAFE" font-family="system-ui, sans-serif" font-size="13">Launch in under 5 minutes with zero setup fees.</text>
+  <rect x="556" y="1286" width="146" height="44" rx="22" fill="#FFFFFF" />
+  <text x="629" y="1313" fill="#1D4ED8" font-family="system-ui, sans-serif" font-size="13" font-weight="800" text-anchor="middle">Launch Now →</text>
+
+  <text x="400" y="1426" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="11" text-anchor="middle">© 2026 NovaPay Financial Technologies • Designed &amp; Developed by SmartRise Studio</text>
+</svg>

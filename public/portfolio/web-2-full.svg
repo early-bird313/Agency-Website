@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1450" width="800" height="1450">
+  <rect width="800" height="1450" fill="#FAF8F5" />
+
+  <!-- Top Announcement + Nav -->
+  <rect width="800" height="32" fill="#18181B" />
+  <text x="400" y="20" fill="#F4F4F5" font-family="system-ui, sans-serif" font-size="11" font-weight="600" text-anchor="middle">FREE EXPRESS SHIPPING ON ORDERS OVER $120 • NEW AUTUMN DROP LIVE</text>
+  <rect y="32" width="800" height="64" fill="#FFFFFF" stroke="#E4E4E7" />
+  <text x="48" y="70" fill="#18181B" font-family="system-ui, sans-serif" font-size="18" font-weight="900" letter-spacing="2">URBANTHREAD</text>
+  <text x="310" y="69" fill="#52525B" font-family="system-ui, sans-serif" font-size="12" font-weight="600">New Arrivals</text>
+  <text x="405" y="69" fill="#52525B" font-family="system-ui, sans-serif" font-size="12" font-weight="600">Outerwear</text>
+  <text x="490" y="69" fill="#52525B" font-family="system-ui, sans-serif" font-size="12" font-weight="600">Lookbook</text>
+  <rect x="664" y="48" width="96" height="32" rx="16" fill="#18181B" />
+  <text x="712" y="68" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle">Bag (2)</text>
+
+  <!-- Editorial Hero -->
+  <rect x="36" y="120" width="728" height="340" rx="24" fill="#18181B" />
+  <rect x="420" y="148" width="316" height="284" rx="18" fill="#27272A" />
+  <circle cx="578" cy="260" r="76" fill="#3F3F46" />
+  <rect x="528" y="348" width="100" height="36" rx="18" fill="#2563EB" />
+  <text x="578" y="370" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle">Limited Edition</text>
+
+  <text x="72" y="186" fill="#38BDF8" font-family="system-ui, sans-serif" font-size="11" font-weight="800" letter-spacing="2">AUTUMN / WINTER COLLECTION</text>
+  <text x="72" y="236" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="36" font-weight="900">Minimal Craft.</text>
+  <text x="72" y="278" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="36" font-weight="900">Elevated Form.</text>
+  <text x="72" y="316" fill="#A1A1AA" font-family="system-ui, sans-serif" font-size="13">Heavyweight organic cotton &amp; tailored silhouettes</text>
+  <text x="72" y="336" fill="#A1A1AA" font-family="system-ui, sans-serif" font-size="13">designed for effortless everyday wear.</text>
+  <rect x="72" y="366" width="154" height="44" rx="22" fill="#FFFFFF" />
+  <text x="149" y="393" fill="#18181B" font-family="system-ui, sans-serif" font-size="13" font-weight="800" text-anchor="middle">Shop Collection →</text>
+
+  <!-- Featured Catalog Grid -->
+  <text x="48" y="514" fill="#18181B" font-family="system-ui, sans-serif" font-size="22" font-weight="800">Trending Essentials</text>
+  <text x="752" y="514" fill="#2563EB" font-family="system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="end">View All 48 Items →</text>
+
+  <!-- Product Cards Row 1 -->
+  <rect x="48" y="540" width="220" height="290" rx="16" fill="#FFFFFF" stroke="#E4E4E7" />
+  <rect x="62" y="554" width="192" height="175" rx="12" fill="#F4F4F5" />
+  <rect x="118" y="582" width="80" height="118" rx="10" fill="#18181B" />
+  <text x="64" y="756" fill="#18181B" font-family="system-ui, sans-serif" font-size="14" font-weight="700">Boxy Heavy Hoodie</text>
+  <text x="64" y="778" fill="#71717A" font-family="system-ui, sans-serif" font-size="12">480 GSM Organic Cotton</text>
+  <text x="64" y="808" fill="#2563EB" font-family="system-ui, sans-serif" font-size="15" font-weight="800">$89.00</text>
+  <rect x="184" y="788" width="68" height="28" rx="8" fill="#18181B" />
+  <text x="218" y="806" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="11" font-weight="700" text-anchor="middle">+ Add</text>
+
+  <rect x="290" y="540" width="220" height="290" rx="16" fill="#FFFFFF" stroke="#E4E4E7" />
+  <rect x="304" y="554" width="192" height="175" rx="12" fill="#EFF6FF" />
+  <rect x="360" y="582" width="80" height="118" rx="10" fill="#1E3A8A" />
+  <text x="306" y="756" fill="#18181B" font-family="system-ui, sans-serif" font-size="14" font-weight="700">Tailored Wool Coat</text>
+  <text x="306" y="778" fill="#71717A" font-family="system-ui, sans-serif" font-size="12">Midnight Navy Finish</text>
+  <text x="306" y="808" fill="#2563EB" font-family="system-ui, sans-serif" font-size="15" font-weight="800">$195.00</text>
+  <rect x="426" y="788" width="68" height="28" rx="8" fill="#18181B" />
+  <text x="460" y="806" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="11" font-weight="700" text-anchor="middle">+ Add</text>
+
+  <rect x="532" y="540" width="220" height="290" rx="16" fill="#FFFFFF" stroke="#E4E4E7" />
+  <rect x="546" y="554" width="192" height="175" rx="12" fill="#F4F4F5" />
+  <rect x="602" y="582" width="80" height="118" rx="10" fill="#52525B" />
+  <text x="548" y="756" fill="#18181B" font-family="system-ui, sans-serif" font-size="14" font-weight="700">Pleated Wide Trouser</text>
+  <text x="548" y="778" fill="#71717A" font-family="system-ui, sans-serif" font-size="12">Relaxed Tailored Fit</text>
+  <text x="548" y="808" fill="#2563EB" font-family="system-ui, sans-serif" font-size="15" font-weight="800">$118.00</text>
+  <rect x="668" y="788" width="68" height="28" rx="8" fill="#18181B" />
+  <text x="702" y="806" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="11" font-weight="700" text-anchor="middle">+ Add</text>
+
+  <!-- Checkout & Trust Strip -->
+  <rect x="48" y="868" width="704" height="180" rx="20" fill="#FFFFFF" stroke="#E4E4E7" />
+  <text x="80" y="914" fill="#18181B" font-family="system-ui, sans-serif" font-size="20" font-weight="800">1-Tap Express Checkout &amp; Smart Size Guide</text>
+  <text x="80" y="942" fill="#52525B" font-family="system-ui, sans-serif" font-size="13">Engineered to reduce cart abandonment by 34% across mobile shoppers.</text>
+  <rect x="80" y="968" width="195" height="50" rx="12" fill="#FAF8F5" stroke="#E4E4E7" />
+  <text x="177" y="998" fill="#18181B" font-family="system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle">Apple Pay / Stripe</text>
+  <rect x="295" y="968" width="195" height="50" rx="12" fill="#FAF8F5" stroke="#E4E4E7" />
+  <text x="392" y="998" fill="#18181B" font-family="system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle">30-Day Free Returns</text>
+  <rect x="510" y="968" width="210" height="50" rx="12" fill="#2563EB" />
+  <text x="615" y="998" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle">Checkout Now ($284)</text>
+
+  <!-- Customer Reviews -->
+  <text x="400" y="1104" fill="#18181B" font-family="system-ui, sans-serif" font-size="22" font-weight="800" text-anchor="middle">4.9 ★ Rated by 12,400+ Customers</text>
+  <rect x="48" y="1132" width="340" height="145" rx="16" fill="#FFFFFF" stroke="#E4E4E7" />
+  <text x="72" y="1166" fill="#F59E0B" font-family="system-ui, sans-serif" font-size="14">★★★★★</text>
+  <text x="72" y="1194" fill="#18181B" font-family="system-ui, sans-serif" font-size="13" font-weight="600">&quot;Checkout took 15 seconds on mobile and the</text>
+  <text x="72" y="1214" fill="#18181B" font-family="system-ui, sans-serif" font-size="13" font-weight="600">fabric quality exceeded expectations.&quot;</text>
+  <text x="72" y="1250" fill="#71717A" font-family="system-ui, sans-serif" font-size="12">— Hannah R., London UK</text>
+
+  <rect x="412" y="1132" width="340" height="145" rx="16" fill="#FFFFFF" stroke="#E4E4E7" />
+  <text x="436" y="1166" fill="#F59E0B" font-family="system-ui, sans-serif" font-size="14">★★★★★</text>
+  <text x="436" y="1194" fill="#18181B" font-family="system-ui, sans-serif" font-size="13" font-weight="600">&quot;Cleanest clothing store UX I&apos;ve shopped on.</text>
+  <text x="436" y="1214" fill="#18181B" font-family="system-ui, sans-serif" font-size="13" font-weight="600">Size fit recommendation was spot on.&quot;</text>
+  <text x="436" y="1250" fill="#71717A" font-family="system-ui, sans-serif" font-size="12">— Daniel M., Austin TX</text>
+
+  <!-- Store Footer -->
+  <rect y="1315" width="800" height="135" fill="#18181B" />
+  <text x="400" y="1372" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="18" font-weight="900" text-anchor="middle">URBANTHREAD STUDIO</text>
+  <text x="400" y="1406" fill="#A1A1AA" font-family="system-ui, sans-serif" font-size="12" text-anchor="middle">E-Commerce Storefront Built by SmartRise Studio</text>
+</svg>

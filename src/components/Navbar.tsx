@@ -30,7 +30,7 @@ export default function Navbar() {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 h-16 sm:h-18 flex items-center ${
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 h-16 sm:h-[72px] flex items-center ${
         scrolled
           ? 'bg-[#FAF8F5]/95 backdrop-blur-md shadow-xs border-b border-[#E8E2D8]'
           : 'bg-[#FAF8F5]/90 backdrop-blur-sm border-b border-[#E8E2D8]/60'
@@ -38,20 +38,20 @@ export default function Navbar() {
     >
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between">
-          {/* Left: Logo + "SmartRise Studio" (side by side, no subtitle) */}
-          <Link href="/" className="flex items-center gap-3 sm:gap-3.5 group">
-            <div className="relative w-11 h-11 sm:w-12 sm:h-12 rounded-xl overflow-hidden shadow-xs border border-[#E8E2D8] bg-white flex items-center justify-center group-hover:scale-105 transition-transform shrink-0">
-              <Image
-                src={AGENCY_INFO.logo}
-                alt={AGENCY_INFO.name}
-                fill
-                className="object-contain p-0.5"
-                priority
-              />
-            </div>
-            <span className="font-extrabold text-xl sm:text-2xl tracking-tight text-stone-900 group-hover:text-blue-600 transition-colors">
-              SmartRise Studio
-            </span>
+          {/* Left: Logo only (no background shape, no text) */}
+          <Link
+            href="/"
+            className="flex items-center group shrink-0"
+            aria-label={AGENCY_INFO.name}
+          >
+            <Image
+              src="/images/logo-mark.png"
+              alt={AGENCY_INFO.name}
+              width={279}
+              height={248}
+              className="h-11 sm:h-14 w-auto object-contain group-hover:scale-105 transition-transform"
+              priority
+            />
           </Link>
 
           {/* Center: 5 Navigation Links (Home, Services, Our Works, About Us, Contact Us) */}

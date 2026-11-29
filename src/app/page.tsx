@@ -199,14 +199,14 @@ function FeaturedWorksSection() {
   return (
     <section id="works" className="py-20 sm:py-24 bg-[#FAF8F5] overflow-hidden scroll-mt-16 select-none">
       <div id="our-works" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header (Clean Title and Subtitle only) */}
-        <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-14">
-          <h2 className="text-3xl sm:text-5xl font-extrabold text-stone-900 tracking-tight">
-            Explore Featured Works
+        {/* Header (Large Uppercase Inter Title, no subtitle) */}
+        <div className="text-center max-w-6xl mx-auto mb-10 sm:mb-14">
+          <h2
+            style={{ fontFamily: 'var(--font-inter), Inter, sans-serif' }}
+            className="font-inter text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black uppercase text-stone-900 tracking-tight leading-[1.05]"
+          >
+            EXPLORE FEATURED WORKS
           </h2>
-          <p className="mt-3.5 text-sm sm:text-base text-stone-600 leading-relaxed">
-            A visual showcase of what we create: high-converting graphic design, cinematic video reels, and responsive website mockups.
-          </p>
         </div>
 
         {/* 3D Cover Flow Carousel Container */}
@@ -397,30 +397,30 @@ function FeaturedWorksSection() {
               </div>
             );
           })}
-        </div>
 
-        {/* Circular Arrow Navigation Controls (Matching reference layout) */}
-        <div className="flex items-center justify-center gap-4 mt-8 sm:mt-10">
+          {/* Left Slider Control */}
           <button
             type="button"
             onClick={handlePrev}
             aria-label="Previous work"
-            className="w-12 h-12 rounded-full border border-stone-300 hover:border-stone-900 bg-white hover:bg-stone-50 flex items-center justify-center text-stone-800 transition-all active:scale-90 shadow-sm"
+            className="absolute left-0 sm:left-2 lg:left-4 top-1/2 -translate-y-1/2 z-40 w-11 h-11 sm:w-12 sm:h-12 md:w-14 md:h-14 rounded-full border border-stone-300 hover:border-stone-900 bg-white/95 backdrop-blur-sm hover:bg-white flex items-center justify-center text-stone-800 transition-all active:scale-90 shadow-lg hover:shadow-xl"
           >
-            <ArrowLeft className="w-5 h-5" />
+            <ArrowLeft className="w-5 h-5 sm:w-6 sm:h-6" />
           </button>
+
+          {/* Right Slider Control */}
           <button
             type="button"
             onClick={handleNext}
             aria-label="Next work"
-            className="w-12 h-12 rounded-full border border-stone-300 hover:border-stone-900 bg-white hover:bg-stone-50 flex items-center justify-center text-stone-800 transition-all active:scale-90 shadow-sm"
+            className="absolute right-0 sm:right-2 lg:right-4 top-1/2 -translate-y-1/2 z-40 w-11 h-11 sm:w-12 sm:h-12 md:w-14 md:h-14 rounded-full border border-stone-300 hover:border-stone-900 bg-white/95 backdrop-blur-sm hover:bg-white flex items-center justify-center text-stone-800 transition-all active:scale-90 shadow-lg hover:shadow-xl"
           >
-            <ArrowRight className="w-5 h-5" />
+            <ArrowRight className="w-5 h-5 sm:w-6 sm:h-6" />
           </button>
         </div>
 
         {/* Prominent "See All Works" Button Leading to /our-works */}
-        <div className="mt-7 text-center flex flex-col items-center">
+        <div className="mt-8 sm:mt-10 text-center flex flex-col items-center">
           <Link
             href="/our-works"
             className="inline-flex items-center gap-3 bg-[#0B132B] hover:bg-blue-600 text-white font-extrabold text-sm sm:text-base px-9 py-4 rounded-full transition-all duration-300 shadow-md hover:shadow-xl hover:-translate-y-0.5 active:scale-95 group"
@@ -428,9 +428,6 @@ function FeaturedWorksSection() {
             <span>See All Works</span>
             <ArrowRight className="w-5 h-5 group-hover:translate-x-1.5 transition-transform" />
           </Link>
-          <p className="text-xs sm:text-sm text-stone-500 mt-3 max-w-md">
-            Click to visit our dedicated works gallery with full case studies, videos, and live websites.
-          </p>
         </div>
       </div>
 
