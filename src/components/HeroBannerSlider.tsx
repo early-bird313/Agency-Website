@@ -8,6 +8,7 @@ import { PortfolioCategory } from '@/types/portfolio';
 interface BannerSlide {
   id: string;
   image: string;
+  bgColor: string;
   title: string;
   headlineTop: string;
   headlineAccent: string;
@@ -26,6 +27,7 @@ const BANNERS: BannerSlide[] = [
   {
     id: 'main',
     image: '/banners/banner-main.jpg',
+    bgColor: '#0A1529',
     title: 'Digital Marketing & Creative Growth',
     headlineTop: 'DIGITAL MARKETING',
     headlineAccent: '& CREATIVE GROWTH',
@@ -42,6 +44,7 @@ const BANNERS: BannerSlide[] = [
   {
     id: 'graphic',
     image: '/banners/banner-graphic.jpg',
+    bgColor: '#0D1530',
     title: 'Graphic Design Solutions',
     headlineTop: 'GRAPHIC DESIGN',
     headlineAccent: 'SOLUTIONS',
@@ -58,6 +61,7 @@ const BANNERS: BannerSlide[] = [
   {
     id: 'video',
     image: '/banners/banner-video.jpg',
+    bgColor: '#0A1229',
     title: 'Video Editing Services',
     headlineTop: 'VIDEO EDITING',
     headlineAccent: 'SERVICES',
@@ -74,6 +78,7 @@ const BANNERS: BannerSlide[] = [
   {
     id: 'web',
     image: '/banners/banner-web.jpg',
+    bgColor: '#0D132C',
     title: 'Outstanding Website Design',
     headlineTop: 'OUTSTANDING',
     headlineAccent: 'WEBSITE DESIGN',
@@ -143,97 +148,110 @@ export default function HeroBannerSlider() {
     }
   };
 
+  const activeBanner = BANNERS[currentIdx];
+
   return (
-    <section className="relative w-full pt-[74px] sm:pt-[86px] pb-2 sm:pb-4 bg-[#FAF8F5] overflow-hidden">
-      {/* Container aligned with page max-width so zoom in/out scales proportionally */}
-      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* ============================================================== */}
-        {/* 📱 MOBILE HERO SLIDER (< 640px): Bold, Readable & Tall Card    */}
-        {/* ============================================================== */}
-        <div
-          className="sm:hidden relative w-full max-w-[440px] mx-auto rounded-[24px] bg-[#060E21] border border-stone-200/20 overflow-hidden shadow-[0_20px_45px_-12px_rgba(10,17,40,0.32)] select-none"
-          onTouchStart={onTouchStart}
-          onTouchEnd={onTouchEnd}
-        >
-          <div className="relative min-h-[505px]">
-            {BANNERS.map((banner, index) => {
-              const isActive = index === currentIdx;
-              return (
-                <div
-                  key={banner.id}
-                  className={`transition-opacity duration-500 ease-in-out ${
-                    isActive
-                      ? 'relative opacity-100 z-10'
-                      : 'absolute inset-0 opacity-0 z-0 pointer-events-none'
-                  }`}
-                >
-                  {/* Top Native Typography & Interactive CTA */}
-                  <div className="px-5 pt-6 pb-4 text-left relative z-20">
-                    <span className="block text-[11px] font-bold uppercase tracking-[0.18em] text-[#38BDF8] mb-2">
-                      SMARTRISE STUDIO
-                    </span>
-                    <h1 className="text-[28px] font-black uppercase tracking-tight leading-[1.06] text-white">
-                      <span className="block">{banner.headlineTop}</span>
-                      <span className="block text-[#38BDF8]">{banner.headlineAccent}</span>
-                    </h1>
-                    <button
-                      type="button"
-                      onClick={() => handleCtaClick(banner.targetCategory, `${banner.id}-mobile`)}
-                      className="mt-4 inline-flex items-center gap-2 bg-[#0052FF] hover:bg-blue-600 text-white font-bold text-xs uppercase tracking-wider px-5 py-2.5 rounded-full shadow-[0_8px_20px_rgba(0,82,255,0.4)] active:scale-95 transition-all"
-                    >
-                      <span>{banner.ctaText}</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
-                    </button>
-                  </div>
-
-                  {/* Bottom Right-Half 3D Artwork Showcase (no cropped left text) */}
-                  <div className="relative w-full aspect-[10/9] overflow-hidden bg-[#060E21]">
-                    <div className="absolute inset-x-0 top-0 h-8 bg-gradient-to-b from-[#060E21] to-transparent z-10 pointer-events-none" />
-                    <Image
-                      src={banner.image}
-                      alt={banner.title}
-                      width={3168}
-                      height={1344}
-                      quality={100}
-                      unoptimized
-                      priority={index <= 1}
-                      className="absolute right-0 top-0 h-full w-auto max-w-none select-none"
-                    />
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-
-          {/* Mobile Controls & Dots */}
-          <div className="absolute bottom-3 left-1/2 -translate-x-1/2 z-30 flex items-center gap-2 bg-stone-950/75 backdrop-blur-md px-3 py-1.5 rounded-full border border-white/15">
-            {BANNERS.map((banner, idx) => (
-              <button
+    <section className="relative w-full pt-[74px] sm:pt-[86px] bg-[#FAF8F5] overflow-hidden">
+      {/* ============================================================== */}
+      {/* 📱 MOBILE HERO SLIDER (< 640px): Full-Width Edge-to-Edge       */}
+      {/* ============================================================== */}
+      <div
+        className="sm:hidden relative w-full rounded-none overflow-hidden select-none transition-colors duration-500"
+        style={{ backgroundColor: activeBanner.bgColor }}
+        onTouchStart={onTouchStart}
+        onTouchEnd={onTouchEnd}
+      >
+        <div className="relative min-h-[505px]">
+          {BANNERS.map((banner, index) => {
+            const isActive = index === currentIdx;
+            return (
+              <div
                 key={banner.id}
-                type="button"
-                onClick={() => setCurrentIdx(idx)}
-                className={`transition-all duration-300 rounded-full cursor-pointer ${
-                  idx === currentIdx
-                    ? 'w-6 h-1.5 bg-blue-500'
-                    : 'w-1.5 h-1.5 bg-white/40 hover:bg-white/80'
+                className={`transition-opacity duration-500 ease-in-out ${
+                  isActive
+                    ? 'relative opacity-100 z-10'
+                    : 'absolute inset-0 opacity-0 z-0 pointer-events-none'
                 }`}
-                aria-label={`Go to slide ${idx + 1}: ${banner.title}`}
-              />
-            ))}
-          </div>
+              >
+                {/* Top Native Typography & Interactive CTA */}
+                <div className="px-5 pt-7 pb-4 text-left relative z-20">
+                  <span className="block text-[11px] font-bold uppercase tracking-[0.18em] text-[#38BDF8] mb-2">
+                    SMARTRISE STUDIO
+                  </span>
+                  <h1 className="text-[28px] font-black uppercase tracking-tight leading-[1.06] text-white">
+                    <span className="block">{banner.headlineTop}</span>
+                    <span className="block text-[#38BDF8]">{banner.headlineAccent}</span>
+                  </h1>
+                  <button
+                    type="button"
+                    onClick={() => handleCtaClick(banner.targetCategory, `${banner.id}-mobile`)}
+                    className="mt-4 inline-flex items-center gap-2 bg-[#0052FF] hover:bg-blue-600 text-white font-bold text-xs uppercase tracking-wider px-5 py-2.5 rounded-full shadow-[0_8px_20px_rgba(0,82,255,0.4)] active:scale-95 transition-all"
+                  >
+                    <span>{banner.ctaText}</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+
+                {/* Bottom Right-Half 3D Artwork Showcase (no cropped left text) */}
+                <div
+                  className="relative w-full aspect-[10/9] overflow-hidden"
+                  style={{ backgroundColor: banner.bgColor }}
+                >
+                  <div
+                    className="absolute inset-x-0 top-0 h-8 z-10 pointer-events-none"
+                    style={{
+                      background: `linear-gradient(to bottom, ${banner.bgColor}, transparent)`,
+                    }}
+                  />
+                  <Image
+                    src={banner.image}
+                    alt={banner.title}
+                    width={3168}
+                    height={1344}
+                    quality={100}
+                    unoptimized
+                    priority={index <= 1}
+                    className="absolute right-0 top-0 h-full w-auto max-w-none select-none"
+                  />
+                </div>
+              </div>
+            );
+          })}
         </div>
 
-        {/* ============================================================== */}
-        {/* 🖥️ TABLET & DESKTOP 3K MASTER BANNER FRAME (>= 640px)           */}
-        {/* Aspect Ratio 3168 / 1344 inside max-w-7xl (scales on zoom)     */}
-        {/* ============================================================== */}
+        {/* Mobile Dots */}
+        <div className="absolute bottom-3 left-1/2 -translate-x-1/2 z-30 flex items-center gap-2 bg-stone-950/75 backdrop-blur-md px-3 py-1.5 rounded-full border border-white/15">
+          {BANNERS.map((banner, idx) => (
+            <button
+              key={banner.id}
+              type="button"
+              onClick={() => setCurrentIdx(idx)}
+              className={`transition-all duration-300 rounded-full cursor-pointer ${
+                idx === currentIdx
+                  ? 'w-6 h-1.5 bg-blue-500'
+                  : 'w-1.5 h-1.5 bg-white/40 hover:bg-white/80'
+              }`}
+              aria-label={`Go to slide ${idx + 1}: ${banner.title}`}
+            />
+          ))}
+        </div>
+      </div>
+
+      {/* ============================================================== */}
+      {/* 🖥️ TABLET & DESKTOP FULL-BLEED 3K MASTER BANNER (>= 640px)     */}
+      {/* Full screen dark backdrop (no rounded corners) + zoom-scaling  */}
+      {/* ============================================================== */}
+      <div
+        className="hidden sm:block relative w-full rounded-none overflow-hidden group select-none transition-colors duration-700"
+        style={{ backgroundColor: activeBanner.bgColor }}
+        onMouseEnter={() => setIsPaused(true)}
+        onMouseLeave={() => setIsPaused(false)}
+      >
         <div
-          className="hidden sm:block relative w-full rounded-[24px] lg:rounded-[32px] bg-stone-950 border border-stone-200/80 overflow-hidden group select-none shadow-[0_20px_50px_-15px_rgba(10,17,40,0.2)]"
+          className="relative w-full max-w-[1440px] mx-auto overflow-hidden"
           style={{
             aspectRatio: '3168 / 1344',
           }}
-          onMouseEnter={() => setIsPaused(true)}
-          onMouseLeave={() => setIsPaused(false)}
         >
           {/* Banner Images */}
           {BANNERS.map((banner, index) => {
@@ -255,7 +273,21 @@ export default function HeroBannerSlider() {
                   quality={100}
                   unoptimized
                   className="object-cover object-center w-full h-full select-none"
-                  sizes="(min-width: 1280px) 1216px, 95vw"
+                  sizes="(min-width: 1440px) 1440px, 100vw"
+                />
+
+                {/* Soft edge blend into outer full-bleed dark canvas on wide/zoomed-out screens */}
+                <div
+                  className="hidden 2xl:block absolute inset-y-0 left-0 w-12 pointer-events-none z-20"
+                  style={{
+                    background: `linear-gradient(to right, ${banner.bgColor}, transparent)`,
+                  }}
+                />
+                <div
+                  className="hidden 2xl:block absolute inset-y-0 right-0 w-12 pointer-events-none z-20"
+                  style={{
+                    background: `linear-gradient(to left, ${banner.bgColor}, transparent)`,
+                  }}
                 />
 
                 {/* ============================================================== */}
@@ -308,43 +340,43 @@ export default function HeroBannerSlider() {
               </div>
             );
           })}
+        </div>
 
-          {/* Previous Button Arrow */}
-          <button
-            type="button"
-            onClick={handlePrev}
-            aria-label="Previous banner"
-            className="absolute left-4 top-1/2 -translate-y-1/2 z-20 w-9 h-9 md:w-11 md:h-11 rounded-full bg-stone-950/60 hover:bg-blue-600 text-white/90 hover:text-white backdrop-blur-md border border-white/20 flex items-center justify-center transition-all opacity-0 group-hover:opacity-100 hover:scale-110 shadow-lg cursor-pointer"
-          >
-            <ChevronLeft className="w-5 h-5" />
-          </button>
+        {/* Previous Button Arrow */}
+        <button
+          type="button"
+          onClick={handlePrev}
+          aria-label="Previous banner"
+          className="absolute left-4 top-1/2 -translate-y-1/2 z-20 w-9 h-9 md:w-11 md:h-11 rounded-full bg-stone-950/60 hover:bg-blue-600 text-white/90 hover:text-white backdrop-blur-md border border-white/20 flex items-center justify-center transition-all opacity-0 group-hover:opacity-100 hover:scale-110 shadow-lg cursor-pointer"
+        >
+          <ChevronLeft className="w-5 h-5" />
+        </button>
 
-          {/* Next Button Arrow */}
-          <button
-            type="button"
-            onClick={handleNext}
-            aria-label="Next banner"
-            className="absolute right-4 top-1/2 -translate-y-1/2 z-20 w-9 h-9 md:w-11 md:h-11 rounded-full bg-stone-950/60 hover:bg-blue-600 text-white/90 hover:text-white backdrop-blur-md border border-white/20 flex items-center justify-center transition-all opacity-0 group-hover:opacity-100 hover:scale-110 shadow-lg cursor-pointer"
-          >
-            <ChevronRight className="w-5 h-5" />
-          </button>
+        {/* Next Button Arrow */}
+        <button
+          type="button"
+          onClick={handleNext}
+          aria-label="Next banner"
+          className="absolute right-4 top-1/2 -translate-y-1/2 z-20 w-9 h-9 md:w-11 md:h-11 rounded-full bg-stone-950/60 hover:bg-blue-600 text-white/90 hover:text-white backdrop-blur-md border border-white/20 flex items-center justify-center transition-all opacity-0 group-hover:opacity-100 hover:scale-110 shadow-lg cursor-pointer"
+        >
+          <ChevronRight className="w-5 h-5" />
+        </button>
 
-          {/* Dots Indicators at bottom */}
-          <div className="absolute bottom-3.5 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2.5 bg-stone-950/60 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-white/15">
-            {BANNERS.map((banner, idx) => (
-              <button
-                key={banner.id}
-                type="button"
-                onClick={() => setCurrentIdx(idx)}
-                className={`transition-all duration-300 rounded-full cursor-pointer ${
-                  idx === currentIdx
-                    ? 'w-7 h-2 bg-blue-500 shadow-sm'
-                    : 'w-2 h-2 bg-white/40 hover:bg-white/80'
-                }`}
-                aria-label={`Go to slide ${idx + 1}: ${banner.title}`}
-              />
-            ))}
-          </div>
+        {/* Dots Indicators at bottom */}
+        <div className="absolute bottom-3.5 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2.5 bg-stone-950/60 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-white/15">
+          {BANNERS.map((banner, idx) => (
+            <button
+              key={banner.id}
+              type="button"
+              onClick={() => setCurrentIdx(idx)}
+              className={`transition-all duration-300 rounded-full cursor-pointer ${
+                idx === currentIdx
+                  ? 'w-7 h-2 bg-blue-500 shadow-sm'
+                  : 'w-2 h-2 bg-white/40 hover:bg-white/80'
+              }`}
+              aria-label={`Go to slide ${idx + 1}: ${banner.title}`}
+            />
+          ))}
         </div>
       </div>
     </section>
