@@ -5,20 +5,15 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { AGENCY_INFO } from '@/lib/constants';
-import { MessageSquare, Menu, X, ArrowUpRight } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 
 export default function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const pathname = usePathname();
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 15);
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+    setMobileMenuOpen(false);
+  }, [pathname]);
 
   const navLinks = [
     { label: 'Home', href: '/' },
@@ -28,20 +23,20 @@ export default function Navbar() {
     { label: 'Contact Us', href: '/contact' },
   ];
 
+  const isLinkActive = (href: string) => {
+    if (href === '/') return pathname === '/';
+    return pathname === href || pathname?.startsWith(`${href}/`);
+  };
+
   return (
-    <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 h-16 sm:h-[72px] flex items-center ${
-        scrolled
-          ? 'bg-[#FAF8F5]/95 backdrop-blur-md shadow-xs border-b border-[#E8E2D8]'
-          : 'bg-[#FAF8F5]/90 backdrop-blur-sm border-b border-[#E8E2D8]/60'
-      }`}
-    >
-      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between">
-          {/* Left: Logo only (no background shape, no text) */}
+    <header className="fixed top-3 sm:top-4 left-0 right-0 z-50 px-3 sm:px-6 pointer-events-none">
+      <div className="mx-auto flex flex-col items-center">
+        {/* Always-on Centered Floating White Pill Navbar Box */}
+        <div className="pointer-events-auto w-full max-w-md md:w-auto md:max-w-none bg-white/95 backdrop-blur-xl border border-stone-200/95 rounded-full p-1.5 pl-4 md:pl-6 shadow-[0_12px_34px_-8px_rgba(10,17,40,0.15),0_2px_8px_-2px_rgba(10,17,40,0.06)] flex items-center justify-between md:justify-start gap-4 md:gap-7 lg:gap-10">
+          {/* 1. Left: Logo */}
           <Link
             href="/"
-            className="flex items-center group shrink-0"
+            className="flex items-center shrink-0 group py-0.5"
             aria-label={AGENCY_INFO.name}
           >
             <Image
@@ -49,23 +44,27 @@ export default function Navbar() {
               alt={AGENCY_INFO.name}
               width={279}
               height={248}
-              className="h-11 sm:h-14 w-auto object-contain group-hover:scale-105 transition-transform"
+              className="h-8 sm:h-9 w-auto object-contain group-hover:scale-105 transition-transform duration-200"
               priority
             />
           </Link>
 
-          {/* Center: 5 Navigation Links (Home, Services, Our Works, About Us, Contact Us) */}
-          <nav className="hidden sm:flex items-center gap-5 md:gap-7 text-xs sm:text-sm font-medium text-stone-600">
+          {/* 2. Middle: Five Navigation Options */}
+          <nav
+            aria-label="Primary Navigation"
+            className="hidden md:flex items-center gap-5 lg:gap-7 text-[13px] lg:text-sm"
+          >
             {navLinks.map((item) => {
-              const isActive = pathname === item.href;
+              const active = isLinkActive(item.href);
               return (
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`transition-colors py-1 relative ${
-                    isActive
-                      ? 'text-blue-600 font-semibold after:w-full after:h-0.5 after:bg-blue-600 after:absolute after:bottom-0 after:left-0'
-                      : 'hover:text-stone-900 hover:after:w-full after:w-0 after:h-0.5 after:bg-stone-400 after:absolute after:bottom-0 after:left-0 after:transition-all'
+                  aria-current={active ? 'page' : undefined}
+                  className={`whitespace-nowrap transition-colors duration-200 py-1 relative ${
+                    active
+                      ? 'text-blue-600 font-semibold'
+                      : 'text-stone-700 hover:text-stone-950 font-medium'
                   }`}
                 >
                   {item.label}
@@ -74,70 +73,63 @@ export default function Navbar() {
             })}
           </nav>
 
-          {/* Right: "Let's Talk" Button */}
-          <div className="hidden sm:flex items-center">
-            <a
-              href={AGENCY_INFO.whatsappLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-medium text-xs sm:text-sm px-4 sm:px-5 py-2 sm:py-2.5 rounded-full shadow-xs hover:shadow-md transition-all active:scale-95"
-            >
-              <MessageSquare className="w-4 h-4 fill-white/20" />
-              <span>Let&apos;s Talk</span>
-              <ArrowUpRight className="w-4 h-4" />
-            </a>
-          </div>
+          {/* 3. Right: "Let's Talk" Pill Button (Desktop) */}
+          <a
+            href={AGENCY_INFO.whatsappLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hidden md:inline-flex items-center justify-center shrink-0 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs tracking-wider uppercase px-5 lg:px-6 h-10 rounded-full transition-all duration-200 shadow-xs hover:shadow-md active:scale-95 whitespace-nowrap"
+          >
+            Let&apos;s Talk
+          </a>
 
-          {/* Mobile Hamburger Button */}
-          <div className="flex sm:hidden items-center gap-2">
+          {/* Mobile Controls Inside White Pill (< md) */}
+          <div className="flex md:hidden items-center gap-1.5 shrink-0">
             <a
               href={AGENCY_INFO.whatsappLink}
               target="_blank"
               rel="noopener noreferrer"
-              className="p-2 text-white bg-blue-600 rounded-full"
-              aria-label="WhatsApp"
+              className="inline-flex items-center justify-center bg-blue-600 hover:bg-blue-700 text-white font-bold text-[11px] tracking-wider uppercase px-4 h-9 rounded-full transition-all active:scale-95 whitespace-nowrap"
             >
-              <MessageSquare className="w-4 h-4" />
+              Let&apos;s Talk
             </a>
             <button
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 text-stone-700 hover:text-stone-950 focus:outline-none"
-              aria-label="Toggle menu"
+              type="button"
+              onClick={() => setMobileMenuOpen((prev) => !prev)}
+              className="w-9 h-9 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-800 flex items-center justify-center transition-colors focus:outline-none"
+              aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
+              aria-expanded={mobileMenuOpen}
             >
-              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+              {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
             </button>
           </div>
         </div>
 
-        {/* Mobile Dropdown Menu */}
+        {/* Mobile Floating White Dropdown Card */}
         {mobileMenuOpen && (
-          <div className="sm:hidden mt-3 pt-3 pb-4 border-t border-[#E8E2D8] flex flex-col gap-2">
-            {navLinks.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                onClick={() => setMobileMenuOpen(false)}
-                className={`text-base font-medium px-3 py-2 rounded-xl transition-colors ${
-                  pathname === item.href
-                    ? 'text-blue-600 bg-blue-50/80 font-semibold'
-                    : 'text-stone-700 hover:bg-stone-100/70'
-                }`}
-              >
-                {item.label}
-              </Link>
-            ))}
-            <div className="pt-3 border-t border-[#E8E2D8] flex items-center justify-end px-2">
-              <a
-                href={AGENCY_INFO.whatsappLink}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-xs font-semibold text-white bg-blue-600 px-4 py-2 rounded-full inline-flex items-center gap-1.5"
-              >
-                <MessageSquare className="w-3.5 h-3.5" />
-                <span>Let&apos;s Talk</span>
-              </a>
-            </div>
-          </div>
+          <nav
+            aria-label="Mobile Navigation"
+            className="pointer-events-auto md:hidden mt-2.5 w-full max-w-md bg-white/95 backdrop-blur-xl border border-stone-200/95 rounded-3xl p-3 shadow-[0_18px_40px_-10px_rgba(10,17,40,0.18)] flex flex-col gap-1"
+          >
+            {navLinks.map((item) => {
+              const active = isLinkActive(item.href);
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  aria-current={active ? 'page' : undefined}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className={`text-sm font-medium px-4 py-2.5 rounded-2xl transition-colors ${
+                    active
+                      ? 'bg-blue-50 text-blue-600 font-semibold border border-blue-200/80'
+                      : 'text-stone-700 hover:bg-stone-100 hover:text-stone-950'
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
+          </nav>
         )}
       </div>
     </header>

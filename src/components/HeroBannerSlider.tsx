@@ -121,7 +121,7 @@ export default function HeroBannerSlider() {
   };
 
   return (
-    <section className="relative w-full pt-16 sm:pt-18 bg-[#FAF8F5] overflow-hidden">
+    <section className="relative w-full pt-[74px] sm:pt-[86px] bg-[#FAF8F5] overflow-hidden">
       {/* ============================================================== */}
       {/* 🚀 FULL-WIDTH EDGE-TO-EDGE BANNER FRAME                        */}
       {/* Aspect Ratio 3168 / 1344 (Exact 3K Master Resolution)          */}
