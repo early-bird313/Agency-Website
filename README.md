@@ -168,9 +168,9 @@ This project is optimized for **100% free forever** deployment on **Cloudflare P
    * Go to **Workers & Pages** > **Create application** > **Pages** > **Connect to Git**.
    * Select your repository.
 3. Build Configuration:
-   * **Framework preset:** `Next.js`
+   * **Framework preset:** `Next.js (Static HTML Export)`
    * **Build command:** `npm run build`
-   * **Build output directory:** `.next`
+   * **Build output directory:** `out`
 4. Set Environment Variables (`NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`).
 5. Click **Save and Deploy**.
 

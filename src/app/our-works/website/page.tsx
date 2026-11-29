@@ -1,9 +1,9 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { Suspense, useEffect, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { useParams } from 'next/navigation';
+import { useSearchParams } from 'next/navigation';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import { PortfolioItem } from '@/types/portfolio';
@@ -28,9 +28,9 @@ import {
   Tag,
 } from 'lucide-react';
 
-export default function WebsiteShowcasePage() {
-  const params = useParams<{ id: string }>();
-  const projectId = params?.id ?? '';
+function WebsiteShowcaseContent() {
+  const searchParams = useSearchParams();
+  const projectId = searchParams.get('id') ?? '';
 
   const [project, setProject] = useState<PortfolioItem | null>(null);
   const [otherWebsites, setOtherWebsites] = useState<PortfolioItem[]>([]);
@@ -373,7 +373,7 @@ export default function WebsiteShowcasePage() {
                     {otherWebsites.slice(0, 3).map((item) => (
                       <Link
                         key={item.id}
-                        href={`/our-works/website/${encodeURIComponent(item.id)}`}
+                        href={`/our-works/website?id=${encodeURIComponent(item.id)}`}
                         className="group bg-white rounded-2xl overflow-hidden border border-[#E8E2D8] shadow-xs hover:shadow-lg hover:border-blue-400 transition-all flex flex-col"
                       >
                         <div className="relative w-full aspect-[4/3] bg-stone-100 overflow-hidden">
@@ -411,5 +411,30 @@ export default function WebsiteShowcasePage() {
 
       <Footer />
     </div>
+  );
+}
+
+export default function WebsiteShowcasePage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="flex min-h-screen flex-col bg-[#FAF8F5] text-stone-900">
+          <Navbar />
+          <main className="flex-1 pt-24 sm:pt-28 pb-20">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div className="bg-white rounded-3xl border border-[#E8E2D8] p-12 text-center shadow-xs">
+                <div className="w-10 h-10 rounded-full border-2 border-blue-600 border-t-transparent animate-spin mx-auto mb-4" />
+                <p className="text-sm text-stone-500 font-medium">
+                  Loading website showcase...
+                </p>
+              </div>
+            </div>
+          </main>
+          <Footer />
+        </div>
+      }
+    >
+      <WebsiteShowcaseContent />
+    </Suspense>
   );
 }

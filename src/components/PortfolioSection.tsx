@@ -94,7 +94,7 @@ export default function PortfolioSection() {
             renderCard={(project, isDuplicate, idx) => (
               <Link
                 key={`web-${project.id}-${isDuplicate ? 'dup' : 'main'}-${idx}`}
-                href={`/our-works/website/${encodeURIComponent(project.id)}`}
+                href={`/our-works/website?id=${encodeURIComponent(project.id)}`}
                 tabIndex={isDuplicate ? -1 : undefined}
                 className="group w-[300px] sm:w-[360px] lg:w-[400px] shrink-0 bg-white rounded-3xl overflow-hidden border border-[#E8E2D8] shadow-xs hover:shadow-xl hover:border-blue-400 transition-all duration-300 flex flex-col"
               >
