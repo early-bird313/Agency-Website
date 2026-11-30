@@ -197,21 +197,18 @@ function FeaturedWorksSection() {
   };
 
   return (
-    <section id="works" className="py-20 sm:py-24 bg-[#FAF8F5] overflow-hidden scroll-mt-16 select-none">
+    <section id="works" className="py-16 sm:py-24 bg-[#FAF8F5] overflow-hidden scroll-mt-16 select-none">
       <div id="our-works" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header (Large Uppercase Inter Title, no subtitle) */}
-        <div className="text-center max-w-6xl mx-auto mb-10 sm:mb-14">
-          <h2
-            style={{ fontFamily: 'var(--font-inter), Inter, sans-serif' }}
-            className="font-inter text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black uppercase text-stone-900 tracking-tight leading-[1.05]"
-          >
-            EXPLORE FEATURED WORKS
+        {/* Header (Geist display font, balanced section size, black + blue accent) */}
+        <div className="text-center max-w-4xl mx-auto mb-10 sm:mb-14">
+          <h2 className="font-geist text-3xl sm:text-4xl lg:text-5xl font-extrabold text-stone-950 tracking-tight leading-tight">
+            Explore Featured <span className="text-blue-600">Works!</span>
           </h2>
         </div>
 
-        {/* 3D Cover Flow Carousel Container */}
+        {/* 3D Cover Flow Carousel Container (Unified 1:1 Square Cards on Mobile & Desktop) */}
         <div
-          className="relative w-full h-[410px] sm:h-[480px] md:h-[520px] lg:h-[550px] flex items-center justify-center my-6"
+          className="relative w-full h-[290px] sm:h-[360px] md:h-[400px] lg:h-[450px] flex items-center justify-center my-4 sm:my-6"
           onMouseEnter={() => setIsPaused(true)}
           onMouseLeave={() => setIsPaused(false)}
           onTouchStart={onTouchStart}
@@ -243,14 +240,14 @@ function FeaturedWorksSection() {
 
             // Calculate horizontal offset percentage and scale for 3D depth
             let xPercent = 0;
-            if (offset === 1) xPercent = 68;
-            else if (offset === -1) xPercent = -68;
-            else if (offset === 2) xPercent = 132;
-            else if (offset === -2) xPercent = -132;
+            if (offset === 1) xPercent = 66;
+            else if (offset === -1) xPercent = -66;
+            else if (offset === 2) xPercent = 126;
+            else if (offset === -2) xPercent = -126;
 
             const scale = isCenter ? 1 : abs === 1 ? 0.86 : 0.72;
             const zIndex = 30 - abs * 10;
-            const opacity = isCenter ? 1 : abs === 1 ? 0.88 : 0.55;
+            const opacity = isCenter ? 1 : abs === 1 ? 0.9 : 0.58;
 
             return (
               <div
@@ -261,7 +258,7 @@ function FeaturedWorksSection() {
                   } else {
                     if (item.type === 'video' && item.videoUrl) {
                       setPlayingVideoUrl(item.videoUrl);
-                    } else if (item.type === 'image') {
+                    } else {
                       setPreviewImage(item.image);
                     }
                   }
@@ -272,128 +269,21 @@ function FeaturedWorksSection() {
                   opacity,
                   transition: 'transform 500ms cubic-bezier(0.25, 1, 0.5, 1), opacity 500ms ease, box-shadow 500ms ease',
                 }}
-                className={`absolute left-1/2 top-1/2 w-[270px] sm:w-[320px] md:w-[350px] lg:w-[380px] h-[370px] sm:h-[440px] md:h-[480px] lg:h-[510px] rounded-[28px] sm:rounded-[32px] overflow-hidden cursor-pointer select-none border-2 transition-shadow duration-500 ${
+                className={`absolute left-1/2 top-1/2 w-[260px] h-[260px] sm:w-[320px] sm:h-[320px] md:w-[360px] md:h-[360px] lg:w-[410px] lg:h-[410px] rounded-[24px] sm:rounded-[28px] overflow-hidden cursor-pointer select-none border-2 bg-[#0A1529] transition-shadow duration-500 ${
                   isCenter
                     ? 'border-white shadow-[0_25px_60px_-15px_rgba(0,0,0,0.35)] ring-1 ring-black/5'
-                    : 'border-white/60 shadow-xl hover:opacity-100 hover:brightness-105'
+                    : 'border-white/70 shadow-xl hover:opacity-100 hover:brightness-105'
                 }`}
               >
-                {/* 1. VIDEO EDITING SLIDE */}
-                {item.type === 'video' && (
-                  <div className="relative w-full h-full bg-stone-950 flex items-center justify-center overflow-hidden group/vid">
-                    <Image
-                      src={item.image}
-                      alt={item.title}
-                      fill
-                      className="object-cover object-center group-hover/vid:scale-105 transition-transform duration-700"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-black/30" />
-
-                    {/* Top Tag */}
-                    <div className="absolute top-4 left-4 z-10">
-                      <span className="text-[11px] font-bold text-white bg-black/60 backdrop-blur-md px-3 py-1 rounded-full border border-white/20">
-                        {item.badge}
-                      </span>
-                    </div>
-
-                    {/* Circular Glassmorphic Play Button (Prominent & Pulsing) */}
-                    <div className="absolute inset-0 flex items-center justify-center z-20">
-                      <div className="relative flex items-center justify-center">
-                        <div className="absolute w-20 h-20 rounded-full bg-white/20 animate-ping" />
-                        <div className="w-16 h-16 sm:w-18 sm:h-18 rounded-full bg-white/90 hover:bg-white text-stone-900 flex items-center justify-center shadow-2xl transition-all duration-300 group-hover/vid:scale-110 border-2 border-white">
-                          <Play className="w-7 h-7 fill-stone-900 ml-1 text-stone-900" />
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* Bottom Title Bar */}
-                    <div className="absolute bottom-4 inset-x-4 z-10 flex items-center justify-between text-white text-xs">
-                      <span className="font-semibold text-xs tracking-wide drop-shadow-md truncate">
-                        {item.title}
-                      </span>
-                      <span className="bg-blue-600 text-[10px] font-bold px-2.5 py-0.5 rounded-full shrink-0">
-                        Reel • 0:45
-                      </span>
-                    </div>
-                  </div>
-                )}
-
-                {/* 2. WEBSITE DESIGN SLIDE (MAC BROWSER FRAME MOCKUP) */}
-                {item.type === 'website' && (
-                  <div className="relative w-full h-full bg-stone-900 flex flex-col overflow-hidden group/web">
-                    {/* Mac Browser Top Chrome */}
-                    <div className="bg-stone-900/90 backdrop-blur-sm border-b border-white/10 px-4 py-2.5 flex items-center justify-between shrink-0 z-20">
-                      <div className="flex items-center gap-1.5">
-                        <span className="w-2.5 h-2.5 rounded-full bg-[#FF5F56]" />
-                        <span className="w-2.5 h-2.5 rounded-full bg-[#FFBD2E]" />
-                        <span className="w-2.5 h-2.5 rounded-full bg-[#27C93F]" />
-                      </div>
-                      <div className="flex items-center gap-1.5 bg-black/40 border border-white/10 px-3 py-0.5 rounded-full text-[10px] font-mono text-stone-300 max-w-[170px] truncate shadow-inner">
-                        <Globe className="w-3 h-3 text-sky-400 shrink-0" />
-                        <span className="truncate">{item.mockUrl || 'smartrise.studio'}</span>
-                      </div>
-                      <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                    </div>
-
-                    {/* Mockup Image Preview */}
-                    <div className="relative flex-1 bg-stone-950 overflow-hidden">
-                      <Image
-                        src={item.image}
-                        alt={item.title}
-                        fill
-                        className="object-cover object-top group-hover/web:scale-105 transition-transform duration-700"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent" />
-
-                      {/* Top Tag */}
-                      <div className="absolute top-3 left-3 z-10">
-                        <span className="text-[11px] font-bold text-white bg-black/60 backdrop-blur-md px-3 py-1 rounded-full border border-white/20">
-                          {item.badge}
-                        </span>
-                      </div>
-
-                      {/* Bottom Title */}
-                      <div className="absolute bottom-4 inset-x-4 z-10 flex items-center justify-between text-white">
-                        <span className="font-semibold text-xs tracking-wide drop-shadow-md truncate">
-                          {item.title}
-                        </span>
-                        <span className="bg-emerald-600 text-[10px] font-bold px-2.5 py-0.5 rounded-full shrink-0">
-                          Live Demo
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-                )}
-
-                {/* 3. GRAPHIC DESIGN SLIDE (HD ARTWORK) */}
-                {item.type === 'image' && (
-                  <div className="relative w-full h-full bg-stone-950 flex items-center justify-center overflow-hidden group/img">
-                    <Image
-                      src={item.image}
-                      alt={item.title}
-                      fill
-                      className="object-cover object-center group-hover/img:scale-105 transition-transform duration-700"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/30" />
-
-                    {/* Top Tag */}
-                    <div className="absolute top-4 left-4 z-10">
-                      <span className="text-[11px] font-bold text-white bg-black/60 backdrop-blur-md px-3 py-1 rounded-full border border-white/20">
-                        {item.badge}
-                      </span>
-                    </div>
-
-                    {/* Bottom Title */}
-                    <div className="absolute bottom-4 inset-x-4 z-10 flex items-center justify-between text-white">
-                      <span className="font-semibold text-xs tracking-wide drop-shadow-md truncate">
-                        {item.title}
-                      </span>
-                      <span className="bg-stone-800/90 text-stone-200 text-[10px] font-bold px-2.5 py-0.5 rounded-full border border-white/10 shrink-0">
-                        Creative Art
-                      </span>
-                    </div>
-                  </div>
-                )}
+                {/* Pure Thumbnail Image Only (No badges, text, frames, or overlays) */}
+                <div className="relative w-full h-full bg-[#0A1529] overflow-hidden">
+                  <Image
+                    src={item.image}
+                    alt={item.title}
+                    fill
+                    className="object-contain object-center select-none"
+                  />
+                </div>
               </div>
             );
           })}
@@ -671,7 +561,7 @@ function ProcessSection() {
                     </div>
                   </div>
                 </div>
-                <span className="mt-3 text-[9px] lg:text-[10px] font-mono uppercase tracking-widest text-sky-300/80 bg-sky-950/60 border border-sky-500/20 px-2.5 lg:px-3 py-1 rounded-full whitespace-nowrap">
+                <span className="mt-3 text-[9px] lg:text-[10px] font-sans font-semibold uppercase tracking-widest text-sky-300/80 bg-sky-950/60 border border-sky-500/20 px-2.5 lg:px-3 py-1 rounded-full whitespace-nowrap">
                   SmartRise Engine
                 </span>
               </div>
@@ -696,7 +586,7 @@ function ProcessSection() {
                   {/* Graphic Mockup Box with Mini Chart */}
                   <div className="mt-4 lg:mt-5 p-3.5 lg:p-4 rounded-2xl bg-black/45 border border-white/5 relative overflow-hidden flex items-center justify-between gap-2.5 lg:gap-3">
                     <div className="flex flex-col gap-1.5 min-w-0">
-                      <span className="inline-flex items-center gap-1 text-[10px] lg:text-[11px] font-mono font-bold text-sky-300 bg-sky-500/20 border border-sky-400/30 px-2 lg:px-2.5 py-0.5 rounded-full w-fit max-w-full">
+                      <span className="inline-flex items-center gap-1 text-[10px] lg:text-[11px] font-sans font-bold text-sky-300 bg-sky-500/20 border border-sky-400/30 px-2 lg:px-2.5 py-0.5 rounded-full w-fit max-w-full">
                         <Target className="w-3 h-3 text-sky-300 shrink-0" />
                         <span className="truncate">$3,500+ Target ROI</span>
                       </span>
