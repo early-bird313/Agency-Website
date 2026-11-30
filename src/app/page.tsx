@@ -9,7 +9,6 @@ import Footer from '@/components/Footer';
 import {
   ArrowLeft,
   ArrowRight,
-  X,
   CheckCircle2,
 } from 'lucide-react';
 import { AGENCY_INFO } from '@/lib/constants';
@@ -90,23 +89,27 @@ const SHOWCASE_ITEMS: ShowcaseItem[] = [
   },
 ];
 
+const CATEGORY_HREF: Record<ShowcaseItem['category'], string> = {
+  'Graphic Design': '/our-works#graphic-design',
+  'Video Editing': '/our-works#video-editing',
+  'Website Design': '/our-works#website-design',
+};
+
 function FeaturedWorksSection() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
-  const [playingVideoUrl, setPlayingVideoUrl] = useState<string | null>(null);
-  const [previewImage, setPreviewImage] = useState<string | null>(null);
   const [touchStartX, setTouchStartX] = useState<number | null>(null);
 
   const total = SHOWCASE_ITEMS.length;
 
-  // Auto-play every 3 seconds unless hovered or modal is active
+  // Auto-play every 2 seconds unless hovered
   useEffect(() => {
-    if (isPaused || playingVideoUrl || previewImage) return;
+    if (isPaused) return;
     const timer = setInterval(() => {
       setActiveIndex((prev) => (prev + 1) % total);
-    }, 3000);
+    }, 2000);
     return () => clearInterval(timer);
-  }, [isPaused, playingVideoUrl, previewImage, total]);
+  }, [isPaused, total]);
 
   // Listen to filter-portfolio event dispatched from Hero Banner CTA buttons
   useEffect(() => {
@@ -209,26 +212,17 @@ function FeaturedWorksSection() {
             const opacity = isCenter ? 1 : abs === 1 ? 0.9 : 0.58;
 
             return (
-              <div
+              <a
                 key={item.id}
-                onClick={() => {
-                  if (!isCenter) {
-                    setActiveIndex(idx);
-                  } else {
-                    if (item.type === 'video' && item.videoUrl) {
-                      setPlayingVideoUrl(item.videoUrl);
-                    } else {
-                      setPreviewImage(item.image);
-                    }
-                  }
-                }}
+                href={CATEGORY_HREF[item.category]}
+                aria-label={`${item.title} — View ${item.category} in Our Works`}
                 style={{
                   transform: `translate(calc(-50% + ${xPercent}%), -50%) scale(${scale})`,
                   zIndex,
                   opacity,
                   transition: 'transform 500ms cubic-bezier(0.25, 1, 0.5, 1), opacity 500ms ease, box-shadow 500ms ease',
                 }}
-                className={`absolute left-1/2 top-1/2 w-[260px] h-[260px] sm:w-[320px] sm:h-[320px] md:w-[360px] md:h-[360px] lg:w-[410px] lg:h-[410px] rounded-[24px] sm:rounded-[28px] overflow-hidden cursor-pointer select-none border-2 bg-[#0A1529] transition-shadow duration-500 ${
+                className={`block absolute left-1/2 top-1/2 w-[260px] h-[260px] sm:w-[320px] sm:h-[320px] md:w-[360px] md:h-[360px] lg:w-[410px] lg:h-[410px] rounded-[24px] sm:rounded-[28px] overflow-hidden cursor-pointer select-none border-2 bg-[#0A1529] transition-shadow duration-500 ${
                   isCenter
                     ? 'border-white shadow-[0_25px_60px_-15px_rgba(0,0,0,0.35)] ring-1 ring-black/5'
                     : 'border-white/70 shadow-xl hover:opacity-100 hover:brightness-105'
@@ -243,7 +237,7 @@ function FeaturedWorksSection() {
                     className="object-contain object-center select-none"
                   />
                 </div>
-              </div>
+              </a>
             );
           })}
 
@@ -279,67 +273,6 @@ function FeaturedWorksSection() {
           </Link>
         </div>
       </div>
-
-      {/* Interactive Video Playback Modal */}
-      {playingVideoUrl && (
-        <div
-          className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4 sm:p-6"
-          onClick={() => setPlayingVideoUrl(null)}
-        >
-          <div
-            className="relative w-full max-w-3xl aspect-video bg-black rounded-3xl overflow-hidden shadow-2xl border border-white/20"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <button
-              type="button"
-              onClick={() => setPlayingVideoUrl(null)}
-              aria-label="Close video"
-              className="absolute top-4 right-4 z-20 w-10 h-10 rounded-full bg-black/70 hover:bg-black/90 text-white flex items-center justify-center transition border border-white/20"
-            >
-              <X className="w-5 h-5" />
-            </button>
-            <iframe
-              src={playingVideoUrl}
-              title="SmartRise Reel Video Player"
-              className="w-full h-full"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowFullScreen
-            />
-          </div>
-        </div>
-      )}
-
-      {/* Interactive Graphic Design High-Res Image Modal */}
-      {previewImage && (
-        <div
-          className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4 sm:p-6"
-          onClick={() => setPreviewImage(null)}
-        >
-          <div
-            className="relative max-w-2xl max-h-[85vh] w-full bg-stone-900 rounded-3xl overflow-hidden shadow-2xl border border-white/20 flex flex-col"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="relative flex-1 min-h-[450px]">
-              <Image
-                src={previewImage}
-                alt="Artwork Preview"
-                fill
-                className="object-contain p-4"
-              />
-            </div>
-            <div className="bg-stone-950 p-4 border-t border-white/10 flex items-center justify-between text-white text-xs">
-              <span className="font-bold">SmartRise High-Resolution Artwork Preview</span>
-              <button
-                type="button"
-                onClick={() => setPreviewImage(null)}
-                className="bg-white/15 hover:bg-white/25 text-white px-3.5 py-1.5 rounded-full font-semibold transition"
-              >
-                Close
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
     </section>
   );
 }
