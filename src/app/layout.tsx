@@ -22,6 +22,15 @@ export const metadata: Metadata = {
     'Digital Agency Bangladesh',
   ],
   authors: [{ name: AGENCY_INFO.name }],
+  icons: {
+    icon: [
+      { url: '/favicon.ico', sizes: 'any' },
+      { url: '/favicon-32x32.png', sizes: '32x32', type: 'image/png' },
+      { url: '/favicon-192x192.png', sizes: '192x192', type: 'image/png' },
+    ],
+    shortcut: '/favicon.ico',
+    apple: [{ url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }],
+  },
   openGraph: {
     title: `${AGENCY_INFO.name} — ${AGENCY_INFO.slogan}`,
     description: AGENCY_INFO.description,
