@@ -384,45 +384,48 @@ const PROCESS_STEPS = [
 
 function ProcessSection() {
   return (
-    <section id="process" className="py-16 sm:py-24 bg-[#070D1E] text-white scroll-mt-16">
+    <section id="process" className="py-6 sm:py-10 bg-[#FAF8F5] text-white scroll-mt-16">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header (Simple Process pill removed, Logo Royal Blue accent) */}
-        <div className="text-center max-w-4xl mx-auto mb-12 sm:mb-16">
-          <h2 className="font-geist text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight">
-            From Idea to <span className="text-[#1D6BFF]">Measurable Growth</span>
-          </h2>
-          <p className="mt-3.5 text-sm sm:text-base text-slate-300 leading-relaxed max-w-2xl mx-auto">
-            Four clear steps to turn your ideas into high-converting visuals, Reels, and websites.
-          </p>
-        </div>
+        {/* Floating Rounded Card Container (Matches Footer shape & zoom scaling) */}
+        <div className="rounded-[28px] sm:rounded-[36px] bg-[#070D1E] border border-white/10 px-6 py-12 sm:p-12 lg:p-14 shadow-lg">
+          {/* Header */}
+          <div className="text-center max-w-4xl mx-auto mb-10 sm:mb-14">
+            <h2 className="font-geist text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight">
+              From Idea to <span className="text-[#1D6BFF]">Measurable Growth</span>
+            </h2>
+            <p className="mt-3.5 text-sm sm:text-base text-slate-300 leading-relaxed max-w-2xl mx-auto">
+              Four clear steps to turn your ideas into high-converting visuals, Reels, and websites.
+            </p>
+          </div>
 
-        {/* 4 Clean Minimal Cards (1, 2, 3, 4 — symmetrical 2-line titles & aligned subtitles) */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-6">
-          {PROCESS_STEPS.map((item) => (
-            <div
-              key={item.number}
-              className="rounded-2xl bg-[#0D162C] border border-white/10 hover:border-[#044DF2] p-6 sm:p-7 flex flex-col transition-colors duration-200"
-            >
-              {/* Top Row: Step Number (1, 2, 3, 4) & Category */}
-              <div className="flex items-center justify-between gap-3">
-                <span className="w-9 h-9 rounded-lg bg-[#044DF2] text-white font-geist text-base font-extrabold flex items-center justify-center shrink-0">
-                  {item.number}
-                </span>
-                <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-                  {item.category}
-                </span>
+          {/* 4 Clean Minimal Cards (1, 2, 3, 4 — symmetrical 2-line titles & aligned subtitles) */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-6">
+            {PROCESS_STEPS.map((item) => (
+              <div
+                key={item.number}
+                className="rounded-2xl bg-[#0D162C] border border-white/10 hover:border-[#044DF2] p-5 sm:p-6 flex flex-col transition-colors duration-200"
+              >
+                {/* Top Row: Step Number (1, 2, 3, 4) & Category */}
+                <div className="flex items-center justify-between gap-3">
+                  <span className="w-9 h-9 rounded-lg bg-[#044DF2] text-white font-geist text-base font-extrabold flex items-center justify-center shrink-0">
+                    {item.number}
+                  </span>
+                  <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                    {item.category}
+                  </span>
+                </div>
+
+                {/* Symmetrical 2-Line Title & Aligned Subtitle */}
+                <h3 className="font-geist mt-5 text-lg font-bold text-white tracking-tight leading-snug">
+                  <span className="block">{item.titleLine1}</span>
+                  <span className="block">{item.titleLine2}</span>
+                </h3>
+                <p className="mt-2.5 text-sm text-slate-300 leading-relaxed">
+                  {item.description}
+                </p>
               </div>
-
-              {/* Symmetrical 2-Line Title & Aligned Subtitle */}
-              <h3 className="font-geist mt-6 text-lg sm:text-xl font-bold text-white tracking-tight leading-snug">
-                <span className="block">{item.titleLine1}</span>
-                <span className="block">{item.titleLine2}</span>
-              </h3>
-              <p className="mt-2.5 text-sm text-slate-300 leading-relaxed">
-                {item.description}
-              </p>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
       </div>
     </section>
