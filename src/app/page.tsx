@@ -7,15 +7,10 @@ import Navbar from '@/components/Navbar';
 import HeroBannerSlider from '@/components/HeroBannerSlider';
 import Footer from '@/components/Footer';
 import {
-  TrendingUp,
   ArrowLeft,
   ArrowRight,
-  Sparkles,
   X,
   CheckCircle2,
-  Layers,
-  Search,
-  Target,
 } from 'lucide-react';
 import { AGENCY_INFO } from '@/lib/constants';
 
@@ -350,44 +345,36 @@ function FeaturedWorksSection() {
 }
 
 // ============================================================================
-// SECTION 3: FROM IDEA TO MEASURABLE GROWTH (Clean 4-Step Workflow, No Gradients)
+// SECTION 3: FROM IDEA TO MEASURABLE GROWTH (Clean Minimal 4-Step Workflow)
 // ============================================================================
 const PROCESS_STEPS = [
   {
-    step: '01',
+    number: '1',
     title: 'Understanding Your Business',
     category: 'Discovery',
     description:
       'We review your brand, audience, and current presence to pinpoint clear opportunities for growth.',
-    icon: Search,
-    progressWidth: '25%',
   },
   {
-    step: '02',
+    number: '2',
     title: 'Planning Your Strategy',
     category: 'Strategy',
     description:
       'We outline a focused roadmap covering visual direction, video hooks, web flow, and campaigns.',
-    icon: Target,
-    progressWidth: '50%',
   },
   {
-    step: '03',
+    number: '3',
     title: 'Creating Digital Solutions',
     category: 'Creation',
     description:
       'We design scroll-stopping creatives, edit high-retention Reels, and build fast responsive websites.',
-    icon: Layers,
-    progressWidth: '75%',
   },
   {
-    step: '04',
+    number: '4',
     title: 'Launching & Driving Growth',
     category: 'Growth',
     description:
       'We publish your assets, set up tracking, and optimize performance continuously for measurable ROI.',
-    icon: TrendingUp,
-    progressWidth: '100%',
   },
 ];
 
@@ -395,67 +382,45 @@ function ProcessSection() {
   return (
     <section id="process" className="py-16 sm:py-24 bg-[#070D1E] text-white scroll-mt-16">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header */}
-        <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
-          <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-widest text-sky-400 bg-[#0D162C] border border-white/15 px-4 py-1.5 rounded-full">
-            <Sparkles className="w-3.5 h-3.5" />
-            <span>Simple Process</span>
+        {/* Header (No AI Sparkles icon, Logo Royal Blue accent, clean single-line alignment) */}
+        <div className="text-center max-w-4xl mx-auto mb-12 sm:mb-16">
+          <span className="inline-block text-xs font-semibold uppercase tracking-widest text-slate-300 bg-[#0D162C] border border-white/15 px-4 py-1.5 rounded-full">
+            Simple Process
           </span>
           <h2 className="font-geist text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight mt-4 leading-tight">
-            From Idea to <span className="text-sky-400">Measurable Growth</span>
+            From Idea to <span className="text-[#1D6BFF]">Measurable Growth</span>
           </h2>
-          <p className="mt-3.5 text-sm sm:text-base text-slate-300 leading-relaxed">
+          <p className="mt-3.5 text-sm sm:text-base text-slate-300 leading-relaxed max-w-2xl mx-auto">
             Four clear steps to turn your ideas into high-converting visuals, Reels, and websites.
           </p>
         </div>
 
-        {/* 4 Simple Steps Grid */}
+        {/* 4 Clean Minimal Cards (1, 2, 3, 4 — no icons, aligned titles & subtitles) */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-6">
-          {PROCESS_STEPS.map((item) => {
-            const Icon = item.icon;
-            return (
-              <div
-                key={item.step}
-                className="rounded-2xl bg-[#0D162C] border border-white/10 hover:border-blue-500/60 p-6 sm:p-7 flex flex-col justify-between transition-colors duration-200"
-              >
-                <div>
-                  {/* Top Row: Solid Icon Badge & Category */}
-                  <div className="flex items-center justify-between gap-3">
-                    <div className="w-11 h-11 rounded-xl bg-[#132142] border border-sky-400/20 flex items-center justify-center text-sky-400 shrink-0">
-                      <Icon className="w-5 h-5" />
-                    </div>
-                    <span className="text-[11px] font-semibold uppercase tracking-wider text-sky-400 bg-[#070D1E] border border-white/10 px-3 py-1 rounded-full">
-                      {item.category}
-                    </span>
-                  </div>
-
-                  {/* Step Number, Title & Description */}
-                  <p className="mt-6 text-xs font-bold uppercase tracking-widest text-blue-400">
-                    Step {item.step}
-                  </p>
-                  <h3 className="font-geist mt-2 text-lg sm:text-xl font-bold text-white tracking-tight leading-snug">
-                    {item.title}
-                  </h3>
-                  <p className="mt-2.5 text-sm text-slate-300 leading-relaxed">
-                    {item.description}
-                  </p>
-                </div>
-
-                {/* Clean Solid Step Progress Indicator */}
-                <div className="mt-6 pt-4 border-t border-white/10 flex items-center justify-between gap-3">
-                  <div className="flex-1 h-1.5 rounded-full bg-white/10 overflow-hidden">
-                    <div
-                      style={{ width: item.progressWidth }}
-                      className="h-full rounded-full bg-blue-500"
-                    />
-                  </div>
-                  <span className="text-[11px] font-semibold text-slate-400 shrink-0">
-                    {item.step} / 04
-                  </span>
-                </div>
+          {PROCESS_STEPS.map((item) => (
+            <div
+              key={item.number}
+              className="rounded-2xl bg-[#0D162C] border border-white/10 hover:border-[#044DF2] p-6 sm:p-7 flex flex-col transition-colors duration-200"
+            >
+              {/* Top Row: Step Number (1, 2, 3, 4) & Category */}
+              <div className="flex items-center justify-between gap-3">
+                <span className="w-9 h-9 rounded-lg bg-[#044DF2] text-white font-geist text-base font-extrabold flex items-center justify-center shrink-0">
+                  {item.number}
+                </span>
+                <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                  {item.category}
+                </span>
               </div>
-            );
-          })}
+
+              {/* Aligned Title & Subtitle Stack */}
+              <h3 className="font-geist mt-6 text-lg sm:text-xl font-bold text-white tracking-tight leading-snug sm:min-h-[3.25rem] lg:min-h-[3.5rem]">
+                {item.title}
+              </h3>
+              <p className="mt-2.5 text-sm text-slate-300 leading-relaxed">
+                {item.description}
+              </p>
+            </div>
+          ))}
         </div>
       </div>
     </section>
@@ -504,12 +469,12 @@ function ContactSection() {
             </p>
           </div>
 
-          {/* Right Column: Compact Glowing Brand-Color Form Card */}
+          {/* Right Column: Pure Black & White Monochrome Form Card */}
           <div className="md:col-span-5 flex justify-center md:justify-end w-full">
-            <div className="w-full max-w-md rounded-2xl sm:rounded-3xl p-6 sm:p-7 bg-gradient-to-br from-[#1E40AF] via-[#1D4ED8] to-[#0F1E4A] border-2 border-blue-400/60 shadow-[0_0_50px_rgba(37,99,235,0.45)] text-white relative">
-              {/* Form Title (Clean title only, subtext removed) */}
+            <div className="w-full max-w-md rounded-2xl sm:rounded-3xl p-6 sm:p-7 bg-stone-950 border border-stone-800 shadow-[0_20px_50px_-15px_rgba(0,0,0,0.28)] text-white relative">
+              {/* Form Title */}
               <div className="mb-5">
-                <h3 className="text-xl sm:text-2xl font-black text-white tracking-tight">
+                <h3 className="font-geist text-xl sm:text-2xl font-black text-white tracking-tight">
                   Tell us what to audit
                 </h3>
               </div>
@@ -517,7 +482,7 @@ function ContactSection() {
               <form onSubmit={handleSubmit} className="space-y-3.5">
                 {/* Field 1: Name */}
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-blue-100 mb-1">
+                  <label className="block text-xs font-bold uppercase tracking-wider text-stone-300 mb-1">
                     Your Name
                   </label>
                   <input
@@ -526,13 +491,13 @@ function ContactSection() {
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="e.g. Alex Morgan"
-                    className="w-full rounded-xl border border-white/20 bg-white/10 backdrop-blur-sm px-4 py-2.5 text-sm text-white placeholder-blue-200/50 focus:outline-none focus:border-white focus:bg-white/15 transition-all"
+                    className="w-full rounded-xl border border-white/20 bg-white/5 px-4 py-2.5 text-sm text-white placeholder-stone-400 focus:outline-none focus:border-white focus:bg-white/10 transition-all"
                   />
                 </div>
 
                 {/* Field 2: Email */}
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-blue-100 mb-1">
+                  <label className="block text-xs font-bold uppercase tracking-wider text-stone-300 mb-1">
                     Your Email
                   </label>
                   <input
@@ -541,13 +506,13 @@ function ContactSection() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="alex@example.com"
-                    className="w-full rounded-xl border border-white/20 bg-white/10 backdrop-blur-sm px-4 py-2.5 text-sm text-white placeholder-blue-200/50 focus:outline-none focus:border-white focus:bg-white/15 transition-all"
+                    className="w-full rounded-xl border border-white/20 bg-white/5 px-4 py-2.5 text-sm text-white placeholder-stone-400 focus:outline-none focus:border-white focus:bg-white/10 transition-all"
                   />
                 </div>
 
                 {/* Field 3: Message / What to audit */}
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-blue-100 mb-1">
+                  <label className="block text-xs font-bold uppercase tracking-wider text-stone-300 mb-1">
                     What to audit / Message
                   </label>
                   <textarea
@@ -556,24 +521,24 @@ function ContactSection() {
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
                     placeholder="Share your Facebook page, website link, or what needs review..."
-                    className="w-full rounded-xl border border-white/20 bg-white/10 backdrop-blur-sm px-4 py-2.5 text-sm text-white placeholder-blue-200/50 focus:outline-none focus:border-white focus:bg-white/15 transition-all resize-none"
+                    className="w-full rounded-xl border border-white/20 bg-white/5 px-4 py-2.5 text-sm text-white placeholder-stone-400 focus:outline-none focus:border-white focus:bg-white/10 transition-all resize-none"
                   />
                 </div>
 
-                {/* Submit Button (Sleek High-Contrast Style with Arrow) */}
+                {/* Submit Button (Monochrome White Button with Black Text & Arrow) */}
                 <div className="pt-2">
                   <button
                     type="submit"
-                    className="w-full inline-flex items-center justify-between bg-white hover:bg-slate-100 text-blue-900 font-black text-sm sm:text-base py-3 sm:py-3.5 px-6 rounded-xl shadow-lg transition-all active:scale-95 group"
+                    className="w-full inline-flex items-center justify-between bg-white hover:bg-stone-200 text-stone-950 font-black text-sm sm:text-base py-3 sm:py-3.5 px-6 rounded-xl shadow-md transition-all active:scale-95 group"
                   >
                     <span>Request Free Audit</span>
-                    <ArrowRight className="w-4 h-4 text-blue-600 group-hover:translate-x-1 transition-transform" />
+                    <ArrowRight className="w-4 h-4 text-stone-950 group-hover:translate-x-1 transition-transform" />
                   </button>
                 </div>
 
                 {submitted && (
-                  <div className="p-3 bg-white/15 border border-white/30 rounded-xl flex items-center gap-2 text-xs text-white font-medium">
-                    <CheckCircle2 className="w-4 h-4 text-[#4ADE80] shrink-0" />
+                  <div className="p-3 bg-white/10 border border-white/25 rounded-xl flex items-center gap-2 text-xs text-white font-medium">
+                    <CheckCircle2 className="w-4 h-4 text-white shrink-0" />
                     <span>WhatsApp opened! We will get back to you shortly.</span>
                   </div>
                 )}
