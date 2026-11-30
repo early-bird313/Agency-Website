@@ -7,29 +7,13 @@ import Navbar from '@/components/Navbar';
 import HeroBannerSlider from '@/components/HeroBannerSlider';
 import Footer from '@/components/Footer';
 import {
-  Palette,
-  Film,
-  Globe,
   TrendingUp,
   ArrowLeft,
   ArrowRight,
   Sparkles,
-  Play,
-  MessageCircle,
-  Phone,
-  Mail,
-  MapPin,
   X,
-  XCircle,
   CheckCircle2,
-  ChevronLeft,
-  ChevronRight,
-  Star,
-  Zap,
-  ShieldCheck,
   Layers,
-  Send,
-  ExternalLink,
   Search,
   Target,
 } from 'lucide-react';
@@ -366,265 +350,115 @@ function FeaturedWorksSection() {
 }
 
 // ============================================================================
-// SECTION 3: FROM IDEA TO MEASURABLE GROWTH (4-Step Cyber Architecture)
+// SECTION 3: FROM IDEA TO MEASURABLE GROWTH (Clean 4-Step Workflow, No Gradients)
 // ============================================================================
+const PROCESS_STEPS = [
+  {
+    step: '01',
+    title: 'Understanding Your Business',
+    category: 'Discovery',
+    description:
+      'We review your brand, audience, and current presence to pinpoint clear opportunities for growth.',
+    icon: Search,
+    progressWidth: '25%',
+  },
+  {
+    step: '02',
+    title: 'Planning Your Strategy',
+    category: 'Strategy',
+    description:
+      'We outline a focused roadmap covering visual direction, video hooks, web flow, and campaigns.',
+    icon: Target,
+    progressWidth: '50%',
+  },
+  {
+    step: '03',
+    title: 'Creating Digital Solutions',
+    category: 'Creation',
+    description:
+      'We design scroll-stopping creatives, edit high-retention Reels, and build fast responsive websites.',
+    icon: Layers,
+    progressWidth: '75%',
+  },
+  {
+    step: '04',
+    title: 'Launching & Driving Growth',
+    category: 'Growth',
+    description:
+      'We publish your assets, set up tracking, and optimize performance continuously for measurable ROI.',
+    icon: TrendingUp,
+    progressWidth: '100%',
+  },
+];
+
 function ProcessSection() {
   return (
-    <section id="process" className="py-20 sm:py-28 bg-[#070D1E] relative overflow-hidden text-white scroll-mt-16">
-        {/* Subtle Cyber Grid Pattern Background */}
-        <div
-          className="absolute inset-0 pointer-events-none opacity-40"
-          style={{
-            backgroundImage: 'radial-gradient(rgba(56, 189, 248, 0.15) 1px, transparent 1px)',
-            backgroundSize: '32px 32px',
-          }}
-        />
-
-        {/* Ambient Glow Orbs */}
-        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[600px] h-[350px] bg-blue-600/15 blur-[120px] rounded-full pointer-events-none" />
-        <div className="absolute bottom-10 left-10 w-72 h-72 bg-sky-500/10 blur-[90px] rounded-full pointer-events-none" />
-        <div className="absolute top-10 right-10 w-72 h-72 bg-indigo-600/10 blur-[90px] rounded-full pointer-events-none" />
-
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-20">
-          {/* Header */}
-          <div className="text-center max-w-2xl mx-auto mb-14 sm:mb-20">
-            <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-sky-400 bg-sky-950/80 border border-sky-400/30 px-4 py-1.5 rounded-full shadow-sm">
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>Simple Process</span>
-            </span>
-            <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight mt-3.5">
-              From Idea to Measurable Growth
-            </h2>
-            <p className="mt-3.5 text-sm sm:text-base text-slate-300 leading-relaxed">
-              How we turn raw ideas into high-converting visuals, cinematic Reels, responsive websites, and scaled ad campaigns.
-            </p>
-          </div>
-
-          {/* Cyber Diagram (Desktop/Tablet md+: 2 Columns + Center Core Hub; Mobile: Ordered 01->04) */}
-          <div className="relative">
-            {/* SVG Curved Connector Lines (md+ Only so Zoom In stays intact) */}
-            <svg
-              className="hidden md:block absolute inset-0 w-full h-full pointer-events-none z-10"
-              viewBox="0 0 1000 620"
-              preserveAspectRatio="none"
-            >
-              <defs>
-                <linearGradient id="lineGlowLeft" x1="1" y1="0.5" x2="0" y2="0.5">
-                  <stop offset="0%" stopColor="#38bdf8" stopOpacity="0.8" />
-                  <stop offset="100%" stopColor="#38bdf8" stopOpacity="0.2" />
-                </linearGradient>
-                <linearGradient id="lineGlowRight" x1="0" y1="0.5" x2="1" y2="0.5">
-                  <stop offset="0%" stopColor="#38bdf8" stopOpacity="0.8" />
-                  <stop offset="100%" stopColor="#38bdf8" stopOpacity="0.2" />
-                </linearGradient>
-              </defs>
-
-              {/* Line to Step 01 (Top Left) */}
-              <path
-                d="M 440 310 C 370 310, 390 145, 330 145"
-                fill="none"
-                stroke="url(#lineGlowLeft)"
-                strokeWidth="2"
-                strokeDasharray="6 4"
-              />
-              <circle cx="380" cy="225" r="3.5" fill="#38bdf8" className="animate-ping" />
-
-              {/* Line to Step 03 (Bottom Left) */}
-              <path
-                d="M 440 310 C 370 310, 390 475, 330 475"
-                fill="none"
-                stroke="url(#lineGlowLeft)"
-                strokeWidth="2"
-                strokeDasharray="6 4"
-              />
-              <circle cx="380" cy="395" r="3.5" fill="#38bdf8" className="animate-ping" />
-
-              {/* Line to Step 02 (Top Right) */}
-              <path
-                d="M 560 310 C 630 310, 610 145, 670 145"
-                fill="none"
-                stroke="url(#lineGlowRight)"
-                strokeWidth="2"
-                strokeDasharray="6 4"
-              />
-              <circle cx="620" cy="225" r="3.5" fill="#38bdf8" className="animate-ping" />
-
-              {/* Line to Step 04 (Bottom Right) */}
-              <path
-                d="M 560 310 C 630 310, 610 475, 670 475"
-                fill="none"
-                stroke="url(#lineGlowRight)"
-                strokeWidth="2"
-                strokeDasharray="6 4"
-              />
-              <circle cx="620" cy="395" r="3.5" fill="#38bdf8" className="animate-ping" />
-            </svg>
-
-            {/* 3-Column Cyber Layout (md+) / Chronological Stack (< md) */}
-            <div className="grid grid-cols-1 md:grid-cols-12 gap-5 md:gap-4 lg:gap-8 items-center relative z-20">
-              {/* Left Column: Step 01 & Step 03 */}
-              <div className="contents md:flex md:col-span-5 md:flex-col md:gap-5 lg:gap-7">
-                {/* Step 01 */}
-                <div className="order-2 md:order-none group rounded-[22px] sm:rounded-[26px] p-5 md:p-5 lg:p-7 border border-white/10 bg-[#0E172E]/90 hover:border-sky-500/40 transition-all duration-300 shadow-[0_15px_35px_rgba(0,0,0,0.4)] backdrop-blur-md relative overflow-hidden">
-                  <div className="flex items-center justify-between mb-3">
-                    <span className="inline-flex items-center gap-1.5 text-xs font-bold text-sky-300 bg-sky-950/80 border border-sky-400/25 px-3 py-1 rounded-full">
-                      Step - 01
-                    </span>
-                    <span className="text-[11px] font-semibold text-slate-400">Discovery</span>
-                  </div>
-                  <h3 className="text-base md:text-lg lg:text-xl font-extrabold text-white tracking-tight leading-snug">
-                    Understanding Client Requirements &amp; Goals
-                  </h3>
-                  <p className="text-xs lg:text-sm text-slate-300 mt-2 leading-relaxed">
-                    We review your current social presence, branding, and website to identify quick conversion wins and gaps.
-                  </p>
-
-                  {/* Graphic Mockup Box */}
-                  <div className="mt-4 lg:mt-5 p-3.5 lg:p-4 rounded-2xl bg-black/45 border border-white/5 relative overflow-hidden">
-                    <div className="inline-flex items-center gap-2 lg:gap-2.5 bg-gradient-to-r from-blue-600 to-sky-500 text-white font-bold text-[11px] lg:text-xs px-3.5 lg:px-4 py-2 lg:py-2.5 rounded-xl shadow-[0_0_20px_rgba(56,189,248,0.4)] border border-sky-300/30">
-                      <Search className="w-3.5 h-3.5 text-sky-100 shrink-0" />
-                      <span>Identifying Brand &amp; Gaps</span>
-                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-300 ml-1 shrink-0" />
-                    </div>
-                  </div>
-                </div>
-
-                {/* Step 03 */}
-                <div className="order-4 md:order-none group rounded-[22px] sm:rounded-[26px] p-5 md:p-5 lg:p-7 border border-white/10 bg-[#0E172E]/90 hover:border-sky-500/40 transition-all duration-300 shadow-[0_15px_35px_rgba(0,0,0,0.4)] backdrop-blur-md relative overflow-hidden">
-                  <div className="flex items-center justify-between mb-3">
-                    <span className="inline-flex items-center gap-1.5 text-xs font-bold text-sky-300 bg-sky-950/80 border border-sky-400/25 px-3 py-1 rounded-full">
-                      Step - 03
-                    </span>
-                    <span className="text-[11px] font-semibold text-slate-400">Production</span>
-                  </div>
-                  <h3 className="text-base md:text-lg lg:text-xl font-extrabold text-white tracking-tight leading-snug">
-                    Campaign Setup &amp; Content Creation
-                  </h3>
-                  <p className="text-xs lg:text-sm text-slate-300 mt-2 leading-relaxed">
-                    Designing scroll-stopping visuals, editing 9:16 Reels with dynamic hooks, and developing high-speed web pages.
-                  </p>
-
-                  {/* Graphic Mockup Box */}
-                  <div className="mt-4 lg:mt-5 p-3.5 lg:p-4 rounded-2xl bg-black/45 border border-white/5 relative overflow-hidden flex flex-col gap-2">
-                    <div className="inline-flex items-center gap-2 lg:gap-2.5 bg-gradient-to-r from-blue-600 to-sky-500 text-white font-bold text-[11px] lg:text-xs px-3.5 lg:px-4 py-2 lg:py-2.5 rounded-xl shadow-[0_0_20px_rgba(56,189,248,0.4)] border border-sky-300/30 w-fit">
-                      <Sparkles className="w-3.5 h-3.5 text-sky-100 shrink-0" />
-                      <span>Captivating Visuals &amp; Reels</span>
-                    </div>
-                    <div className="inline-flex items-center gap-2 bg-white/10 text-slate-300 text-[11px] font-medium px-3 py-1.5 rounded-lg border border-white/5 w-fit">
-                      <Film className="w-3.5 h-3.5 text-sky-400 shrink-0" />
-                      <span>High-Converting Copy &amp; 60FPS Delivery</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Center Column: Futuristic Glowing Hub */}
-              <div className="order-1 md:order-none md:col-span-2 flex flex-col items-center justify-center py-2 md:py-0">
-                <div className="relative flex items-center justify-center">
-                  {/* Pulsing Ambient Halo */}
-                  <div className="absolute w-28 h-28 lg:w-44 lg:h-44 rounded-full bg-sky-500/20 blur-xl animate-pulse" />
-
-                  {/* Outer Concentric Ring */}
-                  <div className="relative w-24 h-24 lg:w-36 lg:h-36 rounded-full border-2 border-sky-500/30 bg-[#0B132B]/90 backdrop-blur-md flex items-center justify-center shadow-[0_0_40px_rgba(56,189,248,0.3)]">
-                    {/* 4 Cyan Pill Connectors on Cardinal Points */}
-                    <span className="absolute -top-1.5 left-1/2 -translate-x-1/2 w-3.5 lg:w-4 h-1.5 rounded-full bg-cyan-400 shadow-[0_0_10px_#22d3ee]" />
-                    <span className="absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-3.5 lg:w-4 h-1.5 rounded-full bg-cyan-400 shadow-[0_0_10px_#22d3ee]" />
-                    <span className="absolute top-1/2 -left-1.5 -translate-y-1/2 h-3.5 lg:h-4 w-1.5 rounded-full bg-cyan-400 shadow-[0_0_10px_#22d3ee]" />
-                    <span className="absolute top-1/2 -right-1.5 -translate-y-1/2 h-3.5 lg:h-4 w-1.5 rounded-full bg-cyan-400 shadow-[0_0_10px_#22d3ee]" />
-
-                    {/* Middle Ring */}
-                    <div className="w-16 h-16 lg:w-24 lg:h-24 rounded-full border border-blue-400/40 bg-gradient-to-b from-blue-900/60 to-[#070D1E] flex items-center justify-center">
-                      {/* Glowing Core Sphere */}
-                      <div className="w-11 h-11 lg:w-16 lg:h-16 rounded-full bg-gradient-to-tr from-blue-600 to-sky-400 flex items-center justify-center shadow-[0_0_25px_rgba(56,189,248,0.9)] border-2 border-white/60">
-                        <Zap className="w-5 h-5 lg:w-7 lg:h-7 text-white fill-white drop-shadow" />
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <span className="mt-3 text-[9px] lg:text-[10px] font-sans font-semibold uppercase tracking-widest text-sky-300/80 bg-sky-950/60 border border-sky-500/20 px-2.5 lg:px-3 py-1 rounded-full whitespace-nowrap">
-                  SmartRise Engine
-                </span>
-              </div>
-
-              {/* Right Column: Step 02 & Step 04 */}
-              <div className="contents md:flex md:col-span-5 md:flex-col md:gap-5 lg:gap-7">
-                {/* Step 02 */}
-                <div className="order-3 md:order-none group rounded-[22px] sm:rounded-[26px] p-5 md:p-5 lg:p-7 border border-white/10 bg-[#0E172E]/90 hover:border-sky-500/40 transition-all duration-300 shadow-[0_15px_35px_rgba(0,0,0,0.4)] backdrop-blur-md relative overflow-hidden">
-                  <div className="flex items-center justify-between mb-3">
-                    <span className="inline-flex items-center gap-1.5 text-xs font-bold text-sky-300 bg-sky-950/80 border border-sky-400/25 px-3 py-1 rounded-full">
-                      Step - 02
-                    </span>
-                    <span className="text-[11px] font-semibold text-slate-400">Strategy</span>
-                  </div>
-                  <h3 className="text-base md:text-lg lg:text-xl font-extrabold text-white tracking-tight leading-snug">
-                    Conducting Market Research &amp; Planning Strategy
-                  </h3>
-                  <p className="text-xs lg:text-sm text-slate-300 mt-2 leading-relaxed">
-                    Clear conversion roadmap for your visuals, Reels, web pages, and targeted ad campaigns.
-                  </p>
-
-                  {/* Graphic Mockup Box with Mini Chart */}
-                  <div className="mt-4 lg:mt-5 p-3.5 lg:p-4 rounded-2xl bg-black/45 border border-white/5 relative overflow-hidden flex items-center justify-between gap-2.5 lg:gap-3">
-                    <div className="flex flex-col gap-1.5 min-w-0">
-                      <span className="inline-flex items-center gap-1 text-[10px] lg:text-[11px] font-sans font-bold text-sky-300 bg-sky-500/20 border border-sky-400/30 px-2 lg:px-2.5 py-0.5 rounded-full w-fit max-w-full">
-                        <Target className="w-3 h-3 text-sky-300 shrink-0" />
-                        <span className="truncate">$3,500+ Target ROI</span>
-                      </span>
-                      <div className="inline-flex items-center gap-1.5 lg:gap-2 bg-gradient-to-r from-blue-600/80 to-blue-500/80 text-white font-bold text-[10px] lg:text-xs px-2.5 lg:px-3.5 py-2 rounded-xl border border-white/10 w-fit max-w-full">
-                        <TrendingUp className="w-3.5 h-3.5 text-sky-300 shrink-0" />
-                        <span className="truncate">Roadmap &amp; Strategy</span>
-                      </div>
-                    </div>
-
-                    {/* Mini Visual Bar Chart */}
-                    <div className="flex items-end gap-1 lg:gap-1.5 h-10 px-2 border-l border-white/10 shrink-0">
-                      {[35, 55, 45, 80, 65, 100].map((h, i) => (
-                        <div
-                          key={i}
-                          style={{ height: `${h}%` }}
-                          className={`w-2 lg:w-2.5 rounded-t-sm ${
-                            i === 5
-                              ? 'bg-sky-400 shadow-[0_0_10px_#38bdf8]'
-                              : 'bg-blue-500/40'
-                          }`}
-                        />
-                      ))}
-                    </div>
-                  </div>
-                </div>
-
-                {/* Step 04 */}
-                <div className="order-5 md:order-none group rounded-[22px] sm:rounded-[26px] p-5 md:p-5 lg:p-7 border border-white/10 bg-[#0E172E]/90 hover:border-sky-500/40 transition-all duration-300 shadow-[0_15px_35px_rgba(0,0,0,0.4)] backdrop-blur-md relative overflow-hidden">
-                  <div className="flex items-center justify-between mb-3">
-                    <span className="inline-flex items-center gap-1.5 text-xs font-bold text-sky-300 bg-sky-950/80 border border-sky-400/25 px-3 py-1 rounded-full">
-                      Step - 04
-                    </span>
-                    <span className="text-[11px] font-semibold text-slate-400">Scale</span>
-                  </div>
-                  <h3 className="text-base md:text-lg lg:text-xl font-extrabold text-white tracking-tight leading-snug">
-                    Executing Campaigns, Optimization &amp; Scaling
-                  </h3>
-                  <p className="text-xs lg:text-sm text-slate-300 mt-2 leading-relaxed">
-                    Publish high-converting assets, setup Pixel retargeting, and optimize continuously for ROI.
-                  </p>
-
-                  {/* Graphic Mockup Box */}
-                  <div className="mt-4 lg:mt-5 p-3.5 lg:p-4 rounded-2xl bg-black/45 border border-white/5 relative overflow-hidden flex flex-col gap-2">
-                    <div className="inline-flex items-center gap-2 bg-gradient-to-r from-blue-600 to-sky-500 text-white font-bold text-[11px] lg:text-xs px-3.5 py-2 rounded-xl shadow-[0_0_15px_rgba(56,189,248,0.3)] border border-sky-300/30 w-fit">
-                      <Globe className="w-3.5 h-3.5 text-sky-200 shrink-0" />
-                      <span>Performance Driven SEO &amp; Ads</span>
-                    </div>
-                    <div className="inline-flex items-center gap-2 bg-gradient-to-r from-sky-500 to-blue-600 text-white font-bold text-[11px] lg:text-xs px-3.5 py-2 rounded-xl shadow-[0_0_15px_rgba(56,189,248,0.3)] border border-sky-300/30 w-fit">
-                      <TrendingUp className="w-3.5 h-3.5 text-emerald-300 shrink-0" />
-                      <span>Unstoppable Growth (4.6x ROI)</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
+    <section id="process" className="py-16 sm:py-24 bg-[#070D1E] text-white scroll-mt-16">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Header */}
+        <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
+          <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-widest text-sky-400 bg-[#0D162C] border border-white/15 px-4 py-1.5 rounded-full">
+            <Sparkles className="w-3.5 h-3.5" />
+            <span>Simple Process</span>
+          </span>
+          <h2 className="font-geist text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight mt-4 leading-tight">
+            From Idea to <span className="text-sky-400">Measurable Growth</span>
+          </h2>
+          <p className="mt-3.5 text-sm sm:text-base text-slate-300 leading-relaxed">
+            Four clear steps to turn your ideas into high-converting visuals, Reels, and websites.
+          </p>
         </div>
-      </section>
+
+        {/* 4 Simple Steps Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-6">
+          {PROCESS_STEPS.map((item) => {
+            const Icon = item.icon;
+            return (
+              <div
+                key={item.step}
+                className="rounded-2xl bg-[#0D162C] border border-white/10 hover:border-blue-500/60 p-6 sm:p-7 flex flex-col justify-between transition-colors duration-200"
+              >
+                <div>
+                  {/* Top Row: Solid Icon Badge & Category */}
+                  <div className="flex items-center justify-between gap-3">
+                    <div className="w-11 h-11 rounded-xl bg-[#132142] border border-sky-400/20 flex items-center justify-center text-sky-400 shrink-0">
+                      <Icon className="w-5 h-5" />
+                    </div>
+                    <span className="text-[11px] font-semibold uppercase tracking-wider text-sky-400 bg-[#070D1E] border border-white/10 px-3 py-1 rounded-full">
+                      {item.category}
+                    </span>
+                  </div>
+
+                  {/* Step Number, Title & Description */}
+                  <p className="mt-6 text-xs font-bold uppercase tracking-widest text-blue-400">
+                    Step {item.step}
+                  </p>
+                  <h3 className="font-geist mt-2 text-lg sm:text-xl font-bold text-white tracking-tight leading-snug">
+                    {item.title}
+                  </h3>
+                  <p className="mt-2.5 text-sm text-slate-300 leading-relaxed">
+                    {item.description}
+                  </p>
+                </div>
+
+                {/* Clean Solid Step Progress Indicator */}
+                <div className="mt-6 pt-4 border-t border-white/10 flex items-center justify-between gap-3">
+                  <div className="flex-1 h-1.5 rounded-full bg-white/10 overflow-hidden">
+                    <div
+                      style={{ width: item.progressWidth }}
+                      className="h-full rounded-full bg-blue-500"
+                    />
+                  </div>
+                  <span className="text-[11px] font-semibold text-slate-400 shrink-0">
+                    {item.step} / 04
+                  </span>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </section>
   );
 }
 
