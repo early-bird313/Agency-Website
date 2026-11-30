@@ -75,6 +75,8 @@ export default function ServicesPage() {
       deliverables: [
         'Complete Social Media Management & Content Calendar',
         'Facebook & Instagram Paid Ad Campaign Setup',
+        'Increase Website Traffic & Targeted Visitor Growth',
+        'YouTube Video SEO (Organic & Paid)',
         'Meta Pixel & Conversion Tracking Integration',
         'Audience Research & Retargeting Funnels',
         'Monthly Performance Audits & Ad Optimization',
