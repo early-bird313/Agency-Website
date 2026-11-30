@@ -1,100 +1,137 @@
 import React from 'react';
+import Link from 'next/link';
+import { ArrowRight, MessageCircle } from 'lucide-react';
 import { AGENCY_INFO } from '@/lib/constants';
-import { Palette, Film, Globe, Zap, Target, Users } from 'lucide-react';
 
 export default function AboutSection() {
-  const capabilities = [
-    {
-      icon: Palette,
-      title: 'Graphic Design',
-      color: 'bg-pink-50 text-pink-600 border-pink-100',
-      description:
-        'Attention-grabbing social media banners, marketing campaign creatives, and brand identity systems that establish visual credibility.',
-    },
-    {
-      icon: Film,
-      title: 'Video Editing',
-      color: 'bg-purple-50 text-purple-600 border-purple-100',
-      description:
-        'High-retention Reels, TikToks, YouTube long-form content, and promotional videos with dynamic sound design and modern motion graphics.',
-    },
-    {
-      icon: Globe,
-      title: 'Web Development',
-      color: 'bg-blue-50 text-blue-600 border-blue-100',
-      description:
-        'Clean, responsive, lightning-fast landing pages and business websites engineered for seamless user experience and client acquisition.',
-    },
-  ];
-
   return (
-    <section id="about" className="py-20 md:py-28 bg-[#FAF8F5] border-t border-[#E8E2D8]/80">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="max-w-3xl mx-auto text-center mb-16">
-          <div className="inline-flex items-center gap-1.5 text-xs font-bold text-blue-600 uppercase tracking-widest bg-blue-50 px-3.5 py-1 rounded-full mb-3 border border-blue-100">
-            <span>About Us</span>
-          </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-stone-900 tracking-tight">
-            Built for Modern Businesses That Want Real Growth
-          </h2>
-          <p className="mt-4 text-base sm:text-lg text-stone-600 leading-relaxed">
-            {AGENCY_INFO.name} was founded on one clear premise: <span className="font-semibold text-stone-900">&ldquo;{AGENCY_INFO.slogan}&rdquo;</span>. We bridge the gap between creative visual artistry and measurable business outcomes.
-          </p>
-        </div>
+    <div className="bg-[#FAF8F5] text-stone-900">
+      {/* Hero Section */}
+      <section className="pb-12 sm:pb-16">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-3xl mx-auto">
+            <h1 className="text-3xl sm:text-5xl lg:text-[3.4rem] font-extrabold text-stone-950 tracking-tight leading-[1.12]">
+              About <span className="text-[#044DF2]">SmartRise Studio</span>
+            </h1>
 
-        {/* 3 Pillars Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {capabilities.map((item, idx) => {
-            const Icon = item.icon;
-            return (
-              <div
-                key={idx}
-                className="p-8 rounded-2xl border border-[#E8E2D8] bg-white hover:border-blue-200 hover:shadow-xl transition-all duration-300 flex flex-col justify-between shadow-xs"
-              >
-                <div>
-                  <div
-                    className={`w-12 h-12 rounded-xl flex items-center justify-center border mb-6 ${item.color}`}
-                  >
-                    <Icon className="w-6 h-6" />
-                  </div>
-                  <h3 className="text-xl font-bold text-stone-900 mb-3">
-                    {item.title}
-                  </h3>
-                  <p className="text-sm text-stone-600 leading-relaxed">
-                    {item.description}
+            <p className="mt-5 text-base sm:text-xl font-semibold text-stone-700 leading-relaxed max-w-2xl mx-auto">
+              Your Business, Our Digital Responsibility.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Main Content Grid */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="space-y-7 sm:space-y-9">
+          {/* Split Story & One Partner Card */}
+          <article className="bg-white rounded-[28px] sm:rounded-[32px] border border-[#E8E2D8] overflow-hidden shadow-[0_10px_35px_-18px_rgba(7,19,43,0.12)]">
+            <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
+              {/* Left White Panel: Story */}
+              <div className="lg:col-span-7 p-7 sm:p-10 lg:p-12 flex flex-col justify-center">
+                <div className="w-10 h-1 rounded-full bg-[#044DF2] mb-6" />
+
+                <div className="space-y-4 text-stone-600 text-sm sm:text-base leading-relaxed">
+                  <p>
+                    Running a business takes time, focus, and dedication. From managing daily
+                    operations to serving customers, business owners already have a lot on their
+                    plates.
+                  </p>
+                  <p className="text-stone-950 font-medium text-base sm:text-lg">
+                    That&apos;s where <strong className="font-bold text-stone-950">SmartRise Studio</strong> comes in.
+                  </p>
+                  <p>
+                    We believe business owners should focus on what they do best — running and
+                    growing their businesses — while we take care of everything they need to succeed
+                    online.
+                  </p>
+                  <p>
+                    From creative branding and graphic design to video editing, website development,
+                    and digital marketing, we bring all your digital needs together under one roof.
                   </p>
                 </div>
               </div>
-            );
-          })}
-        </div>
 
-        {/* Quick Highlights / Why Us */}
-        <div className="mt-16 bg-[#0A1128] text-white rounded-3xl p-8 sm:p-12 flex flex-col md:flex-row items-center justify-between gap-8 shadow-xl">
-          <div className="max-w-lg">
-            <h3 className="text-2xl font-bold tracking-tight mb-2">
-              Ready to elevate your online presence?
-            </h3>
-            <p className="text-stone-300 text-sm">
-              Whether you need high-performing ad creatives, dynamic video editing, or a brand new website — we are here to bring your vision to life.
-            </p>
-          </div>
-          <div className="flex flex-wrap items-center gap-4">
-            <div className="flex items-center gap-2 bg-white/10 px-4 py-2.5 rounded-xl text-xs font-semibold text-stone-200 backdrop-blur-xs">
-              <Zap className="w-4 h-4 text-blue-400" />
-              <span>Fast Turnaround</span>
+              {/* Right Logo Navy Panel (#07132B): One Partner. Everything Digital. */}
+              <div className="lg:col-span-5 bg-[#07132B] text-white p-7 sm:p-10 lg:p-12 flex flex-col justify-center border-t lg:border-t-0 lg:border-l border-white/10">
+                <div className="w-10 h-1 rounded-full bg-[#1D6BFF] mb-6" />
+
+                <h2 className="font-geist text-2xl sm:text-3xl font-extrabold tracking-tight leading-[1.18] text-white mb-5">
+                  One Partner.
+                  <span className="block text-[#1D6BFF]">Everything Digital.</span>
+                </h2>
+
+                <div className="space-y-4 text-sm sm:text-base text-slate-300 leading-relaxed">
+                  <p>
+                    Instead of working with multiple providers for different digital services, you
+                    get one dedicated creative partner who understands your business and helps build
+                    its online presence.
+                  </p>
+                  <p>
+                    We don&apos;t just create digital assets. We help businesses build a stronger
+                    identity, connect with their audience, and create opportunities for growth.
+                  </p>
+                </div>
+              </div>
             </div>
-            <div className="flex items-center gap-2 bg-white/10 px-4 py-2.5 rounded-xl text-xs font-semibold text-stone-200 backdrop-blur-xs">
-              <Target className="w-4 h-4 text-emerald-400" />
-              <span>Conversion-Driven</span>
-            </div>
-            <div className="flex items-center gap-2 bg-white/10 px-4 py-2.5 rounded-xl text-xs font-semibold text-stone-200 backdrop-blur-xs">
-              <Users className="w-4 h-4 text-purple-400" />
-              <span>Dedicated Support</span>
-            </div>
+          </article>
+
+          {/* Mission & Vision Bento Cards */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-7 sm:gap-9">
+            <article className="group bg-white rounded-[28px] sm:rounded-[32px] border border-[#E8E2D8] hover:border-[#044DF2]/40 p-7 sm:p-10 shadow-[0_10px_35px_-18px_rgba(7,19,43,0.12)] hover:shadow-[0_24px_55px_-18px_rgba(7,19,43,0.16)] transition-all duration-300">
+              <div className="w-10 h-1 rounded-full bg-[#044DF2] mb-5 transition-all duration-300 group-hover:w-14" />
+              <h2 className="font-geist text-2xl sm:text-[1.85rem] font-extrabold text-stone-950 tracking-tight mb-4">
+                Our Mission
+              </h2>
+              <p className="text-stone-600 text-sm sm:text-base leading-relaxed">
+                To make digital growth simpler and more accessible for businesses by providing
+                creative, reliable, and result-focused solutions — all in one place.
+              </p>
+            </article>
+
+            <article className="group bg-white rounded-[28px] sm:rounded-[32px] border border-[#E8E2D8] hover:border-[#044DF2]/40 p-7 sm:p-10 shadow-[0_10px_35px_-18px_rgba(7,19,43,0.12)] hover:shadow-[0_24px_55px_-18px_rgba(7,19,43,0.16)] transition-all duration-300">
+              <div className="w-10 h-1 rounded-full bg-[#044DF2] mb-5 transition-all duration-300 group-hover:w-14" />
+              <h2 className="font-geist text-2xl sm:text-[1.85rem] font-extrabold text-stone-950 tracking-tight mb-4">
+                Our Vision
+              </h2>
+              <p className="text-stone-600 text-sm sm:text-base leading-relaxed">
+                To become a trusted digital growth partner for businesses worldwide, helping them
+                turn their ideas into impactful digital experiences.
+              </p>
+            </article>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+
+      {/* Closing Statement */}
+      <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 sm:pt-16 pb-4 text-center">
+        <h2 className="font-geist text-2xl sm:text-4xl lg:text-[2.75rem] font-black tracking-tight text-stone-950 leading-[1.15]">
+          You Handle the Business.{' '}
+          <span className="block sm:inline text-[#044DF2]">
+            We&apos;ll Handle the Digital.
+          </span>
+        </h2>
+
+        <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+          <a
+            href={AGENCY_INFO.whatsappLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 bg-[#044DF2] hover:bg-blue-700 text-white font-semibold text-sm px-6 py-3 rounded-full transition-all active:scale-95 shadow-[0_8px_20px_-8px_rgba(4,77,242,0.55)]"
+          >
+            <MessageCircle className="w-4 h-4" />
+            <span>Discuss on WhatsApp</span>
+            <ArrowRight className="w-4 h-4" />
+          </a>
+
+          <Link
+            href="/services"
+            className="inline-flex items-center gap-1.5 bg-white hover:bg-stone-100 text-stone-900 border border-[#E8E2D8] hover:border-stone-300 font-semibold text-sm px-6 py-3 rounded-full transition-all"
+          >
+            <span>Explore Services</span>
+          </Link>
+        </div>
+      </section>
+    </div>
   );
 }
