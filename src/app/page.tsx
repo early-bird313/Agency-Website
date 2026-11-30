@@ -350,28 +350,32 @@ function FeaturedWorksSection() {
 const PROCESS_STEPS = [
   {
     number: '1',
-    title: 'Understanding Your Business',
+    titleLine1: 'Understanding Your',
+    titleLine2: 'Business',
     category: 'Discovery',
     description:
       'We review your brand, audience, and current presence to pinpoint clear opportunities for growth.',
   },
   {
     number: '2',
-    title: 'Planning Your Strategy',
+    titleLine1: 'Planning Your',
+    titleLine2: 'Strategy',
     category: 'Strategy',
     description:
       'We outline a focused roadmap covering visual direction, video hooks, web flow, and campaigns.',
   },
   {
     number: '3',
-    title: 'Creating Digital Solutions',
+    titleLine1: 'Creating Digital',
+    titleLine2: 'Solutions',
     category: 'Creation',
     description:
       'We design scroll-stopping creatives, edit high-retention Reels, and build fast responsive websites.',
   },
   {
     number: '4',
-    title: 'Launching & Driving Growth',
+    titleLine1: 'Launching & Driving',
+    titleLine2: 'Growth',
     category: 'Growth',
     description:
       'We publish your assets, set up tracking, and optimize performance continuously for measurable ROI.',
@@ -382,12 +386,9 @@ function ProcessSection() {
   return (
     <section id="process" className="py-16 sm:py-24 bg-[#070D1E] text-white scroll-mt-16">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header (No AI Sparkles icon, Logo Royal Blue accent, clean single-line alignment) */}
+        {/* Header (Simple Process pill removed, Logo Royal Blue accent) */}
         <div className="text-center max-w-4xl mx-auto mb-12 sm:mb-16">
-          <span className="inline-block text-xs font-semibold uppercase tracking-widest text-slate-300 bg-[#0D162C] border border-white/15 px-4 py-1.5 rounded-full">
-            Simple Process
-          </span>
-          <h2 className="font-geist text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight mt-4 leading-tight">
+          <h2 className="font-geist text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight">
             From Idea to <span className="text-[#1D6BFF]">Measurable Growth</span>
           </h2>
           <p className="mt-3.5 text-sm sm:text-base text-slate-300 leading-relaxed max-w-2xl mx-auto">
@@ -395,7 +396,7 @@ function ProcessSection() {
           </p>
         </div>
 
-        {/* 4 Clean Minimal Cards (1, 2, 3, 4 — no icons, aligned titles & subtitles) */}
+        {/* 4 Clean Minimal Cards (1, 2, 3, 4 — symmetrical 2-line titles & aligned subtitles) */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-6">
           {PROCESS_STEPS.map((item) => (
             <div
@@ -412,9 +413,10 @@ function ProcessSection() {
                 </span>
               </div>
 
-              {/* Aligned Title & Subtitle Stack */}
-              <h3 className="font-geist mt-6 text-lg sm:text-xl font-bold text-white tracking-tight leading-snug sm:min-h-[3.25rem] lg:min-h-[3.5rem]">
-                {item.title}
+              {/* Symmetrical 2-Line Title & Aligned Subtitle */}
+              <h3 className="font-geist mt-6 text-lg sm:text-xl font-bold text-white tracking-tight leading-snug">
+                <span className="block">{item.titleLine1}</span>
+                <span className="block">{item.titleLine2}</span>
               </h3>
               <p className="mt-2.5 text-sm text-slate-300 leading-relaxed">
                 {item.description}
@@ -469,12 +471,12 @@ function ContactSection() {
             </p>
           </div>
 
-          {/* Right Column: Pure Black & White Monochrome Form Card */}
+          {/* Right Column: Soft Gray Form Card with Black Text & Monochrome Contrast */}
           <div className="md:col-span-5 flex justify-center md:justify-end w-full">
-            <div className="w-full max-w-md rounded-2xl sm:rounded-3xl p-6 sm:p-7 bg-stone-950 border border-stone-800 shadow-[0_20px_50px_-15px_rgba(0,0,0,0.28)] text-white relative">
+            <div className="w-full max-w-md rounded-2xl sm:rounded-3xl p-6 sm:p-7 bg-[#E7E4DC] border border-stone-300 shadow-[0_20px_45px_-15px_rgba(28,25,23,0.12)] text-stone-950 relative">
               {/* Form Title */}
               <div className="mb-5">
-                <h3 className="font-geist text-xl sm:text-2xl font-black text-white tracking-tight">
+                <h3 className="font-geist text-xl sm:text-2xl font-black text-stone-950 tracking-tight">
                   Tell us what to audit
                 </h3>
               </div>
@@ -482,7 +484,7 @@ function ContactSection() {
               <form onSubmit={handleSubmit} className="space-y-3.5">
                 {/* Field 1: Name */}
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-stone-300 mb-1">
+                  <label className="block text-xs font-bold uppercase tracking-wider text-stone-900 mb-1">
                     Your Name
                   </label>
                   <input
@@ -491,13 +493,13 @@ function ContactSection() {
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="e.g. Alex Morgan"
-                    className="w-full rounded-xl border border-white/20 bg-white/5 px-4 py-2.5 text-sm text-white placeholder-stone-400 focus:outline-none focus:border-white focus:bg-white/10 transition-all"
+                    className="w-full rounded-xl border border-stone-300 bg-white px-4 py-2.5 text-sm text-stone-950 placeholder-stone-400 focus:outline-none focus:border-stone-950 transition-all"
                   />
                 </div>
 
                 {/* Field 2: Email */}
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-stone-300 mb-1">
+                  <label className="block text-xs font-bold uppercase tracking-wider text-stone-900 mb-1">
                     Your Email
                   </label>
                   <input
@@ -506,13 +508,13 @@ function ContactSection() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="alex@example.com"
-                    className="w-full rounded-xl border border-white/20 bg-white/5 px-4 py-2.5 text-sm text-white placeholder-stone-400 focus:outline-none focus:border-white focus:bg-white/10 transition-all"
+                    className="w-full rounded-xl border border-stone-300 bg-white px-4 py-2.5 text-sm text-stone-950 placeholder-stone-400 focus:outline-none focus:border-stone-950 transition-all"
                   />
                 </div>
 
                 {/* Field 3: Message / What to audit */}
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-stone-300 mb-1">
+                  <label className="block text-xs font-bold uppercase tracking-wider text-stone-900 mb-1">
                     What to audit / Message
                   </label>
                   <textarea
@@ -521,24 +523,24 @@ function ContactSection() {
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
                     placeholder="Share your Facebook page, website link, or what needs review..."
-                    className="w-full rounded-xl border border-white/20 bg-white/5 px-4 py-2.5 text-sm text-white placeholder-stone-400 focus:outline-none focus:border-white focus:bg-white/10 transition-all resize-none"
+                    className="w-full rounded-xl border border-stone-300 bg-white px-4 py-2.5 text-sm text-stone-950 placeholder-stone-400 focus:outline-none focus:border-stone-950 transition-all resize-none"
                   />
                 </div>
 
-                {/* Submit Button (Monochrome White Button with Black Text & Arrow) */}
+                {/* Submit Button (Solid Black Button with White Text & Arrow) */}
                 <div className="pt-2">
                   <button
                     type="submit"
-                    className="w-full inline-flex items-center justify-between bg-white hover:bg-stone-200 text-stone-950 font-black text-sm sm:text-base py-3 sm:py-3.5 px-6 rounded-xl shadow-md transition-all active:scale-95 group"
+                    className="w-full inline-flex items-center justify-between bg-stone-950 hover:bg-stone-800 text-white font-black text-sm sm:text-base py-3 sm:py-3.5 px-6 rounded-xl shadow-sm transition-all active:scale-95 group"
                   >
                     <span>Request Free Audit</span>
-                    <ArrowRight className="w-4 h-4 text-stone-950 group-hover:translate-x-1 transition-transform" />
+                    <ArrowRight className="w-4 h-4 text-white group-hover:translate-x-1 transition-transform" />
                   </button>
                 </div>
 
                 {submitted && (
-                  <div className="p-3 bg-white/10 border border-white/25 rounded-xl flex items-center gap-2 text-xs text-white font-medium">
-                    <CheckCircle2 className="w-4 h-4 text-white shrink-0" />
+                  <div className="p-3 bg-white border border-stone-300 rounded-xl flex items-center gap-2 text-xs text-stone-950 font-medium">
+                    <CheckCircle2 className="w-4 h-4 text-stone-950 shrink-0" />
                     <span>WhatsApp opened! We will get back to you shortly.</span>
                   </div>
                 )}
