@@ -37,6 +37,20 @@ export default function PortfolioSection() {
     };
   }, []);
 
+  // Ensure direct hash targets (#website-design, #video-editing, #graphic-design) scroll accurately
+  useEffect(() => {
+    if (typeof window === 'undefined' || loading) return;
+    const hash = window.location.hash.replace('#', '');
+    if (!hash) return;
+    const timer = setTimeout(() => {
+      const target = document.getElementById(hash);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }, 80);
+    return () => clearTimeout(timer);
+  }, [loading]);
+
   const websiteProjects = useMemo(
     () => projects.filter((p) => p.category === 'web-development'),
     [projects]
