@@ -71,62 +71,42 @@ interface ShowcaseItem {
 const SHOWCASE_ITEMS: ShowcaseItem[] = [
   {
     id: 'showcase-1',
-    category: 'Graphic Design',
-    title: 'Brand Identity & Social Kit',
+    category: 'Video Editing',
+    title: 'High-Retention AI & Bangla Reels Showcase',
     type: 'image',
-    image: '/portfolio/post-1.jpg',
-    badge: 'Graphic Design',
+    image: '/portfolio/featured-1.jpg',
+    badge: 'Video Editing',
   },
   {
     id: 'showcase-2',
-    category: 'Video Editing',
-    title: 'High-Retention Viral Reel',
-    type: 'video',
-    image: '/banners/banner-video.jpg',
-    videoUrl: 'https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?autoplay=1',
-    badge: 'Video Editing',
+    category: 'Website Design',
+    title: 'EnviroTech Service Website Design',
+    type: 'image',
+    image: '/portfolio/featured-2.jpg',
+    badge: 'Website Design',
   },
   {
     id: 'showcase-3',
-    category: 'Website Design',
-    title: 'High-Converting Landing Page',
-    type: 'website',
-    image: '/banners/banner-web.jpg',
-    mockUrl: 'smartrise.studio/landing-page',
-    badge: 'Website Design',
-  },
-  {
-    id: 'showcase-4',
-    category: 'Graphic Design',
-    title: 'Creative Social Media Ad',
-    type: 'image',
-    image: '/portfolio/post-2.jpg',
-    badge: 'Graphic Design',
-  },
-  {
-    id: 'showcase-5',
     category: 'Video Editing',
-    title: 'Commercial Motion & SFX Reel',
-    type: 'video',
-    image: '/banners/banner-main.jpg',
-    videoUrl: 'https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?autoplay=1',
+    title: 'Short-Form Video & Motion Reels Suite',
+    type: 'image',
+    image: '/portfolio/featured-3.jpg',
     badge: 'Video Editing',
   },
   {
-    id: 'showcase-6',
+    id: 'showcase-4',
     category: 'Website Design',
-    title: 'UrbanThread E-Commerce Experience',
-    type: 'website',
-    image: '/portfolio/web-1.svg',
-    mockUrl: 'urbanthread-store.com',
+    title: 'ABHA Luxury E-Commerce Web Experience',
+    type: 'image',
+    image: '/portfolio/featured-4.jpg',
     badge: 'Website Design',
   },
   {
-    id: 'showcase-7',
+    id: 'showcase-5',
     category: 'Graphic Design',
-    title: 'Brand Solutions & Editorial Poster',
+    title: 'High-CTR Social Media & Ad Creatives',
     type: 'image',
-    image: '/banners/banner-graphic.jpg',
+    image: '/portfolio/featured-5.jpg',
     badge: 'Graphic Design',
   },
 ];
@@ -140,12 +120,12 @@ function FeaturedWorksSection() {
 
   const total = SHOWCASE_ITEMS.length;
 
-  // Auto-play every 4 seconds unless hovered or modal is active
+  // Auto-play every 3 seconds unless hovered or modal is active
   useEffect(() => {
     if (isPaused || playingVideoUrl || previewImage) return;
     const timer = setInterval(() => {
       setActiveIndex((prev) => (prev + 1) % total);
-    }, 4000);
+    }, 3000);
     return () => clearInterval(timer);
   }, [isPaused, playingVideoUrl, previewImage, total]);
 
