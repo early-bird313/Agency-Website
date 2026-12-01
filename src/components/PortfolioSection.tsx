@@ -6,7 +6,6 @@ import Link from 'next/link';
 import { PortfolioItem } from '@/types/portfolio';
 import { INITIAL_PORTFOLIO_ITEMS } from '@/lib/constants';
 import {
-  formatDisplayUrl,
   loadPortfolioProjects,
   LOCAL_STORAGE_KEY,
   PORTFOLIO_UPDATED_EVENT,
@@ -16,8 +15,6 @@ import ProjectModal from './ProjectModal';
 import {
   ArrowUpRight,
   Film,
-  Globe,
-  Layers,
   Palette,
   Play,
 } from 'lucide-react';
@@ -90,15 +87,10 @@ export default function PortfolioSection() {
       id="our-works"
       className="pt-8 pb-20 sm:pt-12 sm:pb-24 bg-[#FAF8F5] overflow-hidden"
     >
-      {/* Top Header: "Our Works" + Subtitle */}
+      {/* Top Header: "Our Works!" + Subtitle */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-14 sm:mb-20 text-center">
-        <div className="inline-flex items-center gap-1.5 text-xs font-bold text-blue-600 uppercase tracking-widest bg-blue-50 px-3.5 py-1.5 rounded-full mb-4 border border-blue-200/70">
-          <Layers className="w-3.5 h-3.5" />
-          <span>Portfolio Showcase</span>
-        </div>
-
         <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-stone-950 tracking-tight">
-          Our Works
+          Our <span className="text-[#044DF2]">Works!</span>
         </h1>
 
         <p className="mt-4 text-base sm:text-lg text-stone-600 leading-relaxed max-w-2xl mx-auto">
@@ -117,11 +109,8 @@ export default function PortfolioSection() {
           {/* ============================================================== */}
           <PortfolioMarqueeRow
             id="website-design"
-            stepNumber="01"
             title="Website Design"
             subtitle="High-converting websites & web platforms. Click any project to open its dedicated showcase page with a full live screenshot and live website link."
-            countLabel={`${websiteProjects.length} ${websiteProjects.length === 1 ? 'Website' : 'Websites'}`}
-            accentBadgeClass="bg-blue-50 text-blue-700 border-blue-200"
             items={websiteProjects}
             speedPxPerSec={42}
             renderCard={(project, isDuplicate, idx) => (
@@ -131,20 +120,6 @@ export default function PortfolioSection() {
                 tabIndex={isDuplicate ? -1 : undefined}
                 className="group w-[300px] sm:w-[360px] lg:w-[400px] shrink-0 bg-white rounded-3xl overflow-hidden border border-[#E8E2D8] shadow-xs hover:shadow-xl hover:border-blue-400 transition-all duration-300 flex flex-col"
               >
-                {/* Mini Browser Chrome Bar */}
-                <div className="bg-stone-900 px-4 py-2.5 flex items-center justify-between border-b border-stone-800 shrink-0">
-                  <div className="flex items-center gap-1.5">
-                    <span className="w-2.5 h-2.5 rounded-full bg-[#FF5F56]" />
-                    <span className="w-2.5 h-2.5 rounded-full bg-[#FFBD2E]" />
-                    <span className="w-2.5 h-2.5 rounded-full bg-[#27C93F]" />
-                  </div>
-                  <div className="flex items-center gap-1.5 bg-white/10 px-2.5 py-0.5 rounded-full text-[10px] font-mono text-stone-300 max-w-[180px] truncate">
-                    <Globe className="w-3 h-3 text-sky-400 shrink-0" />
-                    <span className="truncate">{formatDisplayUrl(project.liveDemoUrl)}</span>
-                  </div>
-                  <span className="w-2 h-2 rounded-full bg-emerald-400" />
-                </div>
-
                 {/* Website Thumbnail Frame */}
                 <div className="relative w-full aspect-[4/3] bg-[#27282C] overflow-hidden">
                   <Image
@@ -163,43 +138,14 @@ export default function PortfolioSection() {
                   </div>
                 </div>
 
-                {/* Card Copy */}
-                <div className="p-5 flex-1 flex flex-col justify-between">
-                  <div>
-                    <div className="flex items-center justify-between gap-2 mb-1.5">
-                      <span className="text-[11px] font-bold text-blue-600 uppercase tracking-wider truncate">
-                        {project.client || 'Web Project'}
-                      </span>
-                      {project.liveDemoUrl && (
-                        <span className="inline-flex items-center gap-1 text-[10px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full shrink-0">
-                          Live Link
-                        </span>
-                      )}
-                    </div>
-                    <h3 className="font-bold text-base sm:text-lg text-stone-950 group-hover:text-blue-600 transition-colors line-clamp-1">
-                      {project.title}
-                    </h3>
-                    <p className="mt-1.5 text-xs sm:text-sm text-stone-500 line-clamp-2 leading-relaxed">
-                      {project.description}
-                    </p>
-                  </div>
-
-                  <div className="mt-4 pt-3 border-t border-stone-100 flex items-center justify-between gap-2">
-                    <div className="flex flex-wrap gap-1.5 overflow-hidden">
-                      {(project.tags || []).slice(0, 2).map((tag, tIdx) => (
-                        <span
-                          key={tIdx}
-                          className="text-[11px] font-medium text-stone-500 bg-[#FAF8F5] px-2.5 py-0.5 rounded-md border border-[#E8E2D8]/70"
-                        >
-                          #{tag}
-                        </span>
-                      ))}
-                    </div>
-                    <span className="text-xs font-bold text-blue-600 inline-flex items-center gap-1 shrink-0 group-hover:translate-x-0.5 transition-transform">
-                      <span>Preview</span>
-                      <ArrowUpRight className="w-3.5 h-3.5" />
-                    </span>
-                  </div>
+                {/* Card Copy (Title & Subtitle Only) */}
+                <div className="p-5 flex-1 flex flex-col">
+                  <h3 className="font-bold text-base sm:text-lg text-stone-950 group-hover:text-blue-600 transition-colors line-clamp-1">
+                    {project.title}
+                  </h3>
+                  <p className="mt-1.5 text-xs sm:text-sm text-stone-500 line-clamp-2 leading-relaxed">
+                    {project.description}
+                  </p>
                 </div>
               </Link>
             )}
@@ -210,11 +156,8 @@ export default function PortfolioSection() {
           {/* ============================================================== */}
           <PortfolioMarqueeRow
             id="video-editing"
-            stepNumber="02"
             title="Video Editing"
             subtitle="High-retention Reels, commercials & storytelling edits. Click any video to watch it right here."
-            countLabel={`${videoProjects.length} ${videoProjects.length === 1 ? 'Video' : 'Videos'}`}
-            accentBadgeClass="bg-indigo-50 text-indigo-700 border-indigo-200"
             items={videoProjects}
             speedPxPerSec={46}
             renderCard={(project, isDuplicate, idx) => (
@@ -296,11 +239,8 @@ export default function PortfolioSection() {
           {/* ============================================================== */}
           <PortfolioMarqueeRow
             id="graphic-design"
-            stepNumber="03"
             title="Graphic Design"
             subtitle="Brand creatives, social campaigns & ad visuals. Click any artwork to inspect it full size right here."
-            countLabel={`${graphicProjects.length} ${graphicProjects.length === 1 ? 'Design' : 'Designs'}`}
-            accentBadgeClass="bg-sky-50 text-sky-700 border-sky-200"
             items={graphicProjects}
             speedPxPerSec={40}
             renderCard={(project, isDuplicate, idx) => (

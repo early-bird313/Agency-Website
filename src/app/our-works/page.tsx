@@ -1,6 +1,5 @@
 import Navbar from '@/components/Navbar';
 import PortfolioSection from '@/components/PortfolioSection';
-import ContactSection from '@/components/ContactSection';
 import Footer from '@/components/Footer';
 
 export const metadata = {
@@ -14,7 +13,6 @@ export default function OurWorksPage() {
       <Navbar />
       <main className="flex-1 pt-24">
         <PortfolioSection />
-        <ContactSection />
       </main>
       <Footer />
     </div>

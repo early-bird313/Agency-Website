@@ -5,11 +5,8 @@ import { ArrowLeft, ArrowRight, Pause, Play } from 'lucide-react';
 
 interface PortfolioMarqueeRowProps<T> {
   id: string;
-  stepNumber: string;
   title: string;
   subtitle: string;
-  countLabel: string;
-  accentBadgeClass: string;
   items: T[];
   speedPxPerSec?: number;
   renderCard: (item: T, isDuplicate: boolean, index: number) => React.ReactNode;
@@ -17,11 +14,8 @@ interface PortfolioMarqueeRowProps<T> {
 
 export default function PortfolioMarqueeRow<T>({
   id,
-  stepNumber,
   title,
   subtitle,
-  countLabel,
-  accentBadgeClass,
   items,
   speedPxPerSec = 44,
   renderCard,
@@ -165,15 +159,6 @@ export default function PortfolioMarqueeRow<T>({
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-7">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 border-b border-[#E8E2D8]">
           <div>
-            <div className="flex items-center gap-2.5 mb-2">
-              <span
-                className={`inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest px-3 py-1 rounded-full border ${accentBadgeClass}`}
-              >
-                <span>{stepNumber}</span>
-                <span>•</span>
-                <span>{countLabel}</span>
-              </span>
-            </div>
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-stone-950 tracking-tight">
               {title}
             </h2>
