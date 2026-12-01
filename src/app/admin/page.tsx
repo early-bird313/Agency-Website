@@ -117,6 +117,38 @@ async function readFileAsSafeDataUrl(file: File, maxWidth: number): Promise<stri
   });
 }
 
+function getErrorMessage(err: unknown): string {
+  if (err instanceof Error) return err.message;
+  if (err && typeof err === 'object') {
+    const obj = err as {
+      message?: unknown;
+      details?: unknown;
+      hint?: unknown;
+      code?: unknown;
+    };
+    const parts = [obj.message, obj.details, obj.hint].filter(
+      (v): v is string => typeof v === 'string' && v.trim().length > 0
+    );
+    if (parts.length > 0) {
+      const code = typeof obj.code === 'string' && obj.code ? ` [${obj.code}]` : '';
+      return `${parts.join(' — ')}${code}`;
+    }
+  }
+  return String(err || 'Unknown error');
+}
+
+function isMissingColumnError(
+  err: { message?: string | null; details?: string | null; code?: string | null },
+  columnName: string
+): boolean {
+  const combined = `${err.message ?? ''} ${err.details ?? ''}`.toLowerCase();
+  return (
+    combined.includes(columnName.toLowerCase()) ||
+    err.code === 'PGRST204' ||
+    err.code === '42703'
+  );
+}
+
 function buildSupabasePayload(project: PortfolioItem, includeFullScreenshot: boolean) {
   const base = {
     title: project.title,
@@ -349,6 +381,17 @@ export default function AdminPage() {
     return true;
   };
 
+  const ensureSupabaseSession = async (): Promise<boolean> => {
+    if (!supabase) return false;
+    const { data, error } = await supabase.auth.getSession();
+    if (error || !data.session) {
+      setIsAuthenticated(false);
+      setAuthError('Your admin session expired. Please sign in again.');
+      return false;
+    }
+    return true;
+  };
+
   const insertItemsToSupabase = async (itemsToInsert: PortfolioItem[]): Promise<boolean> => {
     if (!isSupabaseConfigured || !supabase || itemsToInsert.length === 0) {
       return false;
@@ -358,7 +401,7 @@ export default function AdminPage() {
     const { error } = await supabase.from('portfolio_projects').insert(fullPayloads);
 
     if (error) {
-      if (error.message?.includes('full_screenshot_url')) {
+      if (isMissingColumnError(error, 'full_screenshot_url')) {
         const basePayloads = itemsToInsert.map((item) => buildSupabasePayload(item, false));
         const retry = await supabase.from('portfolio_projects').insert(basePayloads);
         if (retry.error) throw retry.error;
@@ -375,6 +418,7 @@ export default function AdminPage() {
 
   const handleSyncDefaultsToDatabase = async () => {
     if (!isSupabaseConfigured || !supabase) return;
+    if (!(await ensureSupabaseSession())) return;
     setSyncingDb(true);
     setStatusNotice(null);
     try {
@@ -384,8 +428,7 @@ export default function AdminPage() {
         'Synced all portfolio items into Supabase database! You now have full cloud control.'
       );
     } catch (err: unknown) {
-      const msg = err instanceof Error ? err.message : 'Unknown error';
-      setStatusNotice(`Failed to sync to Supabase: ${msg}`);
+      setStatusNotice(`Failed to sync to Supabase: ${getErrorMessage(err)}`);
     } finally {
       setSyncingDb(false);
     }
@@ -393,6 +436,7 @@ export default function AdminPage() {
 
   const handleCleanLegacyDemosInDatabase = async () => {
     if (!isSupabaseConfigured || !supabase) return;
+    if (!(await ensureSupabaseSession())) return;
     setSyncingDb(true);
     setStatusNotice(null);
     try {
@@ -414,8 +458,9 @@ export default function AdminPage() {
         'Removed old demo items from Supabase and synced your real projects!'
       );
     } catch (err: unknown) {
-      const msg = err instanceof Error ? err.message : 'Cleanup failed';
-      setStatusNotice(`Failed to clean legacy demos in Supabase: ${msg}`);
+      setStatusNotice(
+        `Failed to clean legacy demos in Supabase: ${getErrorMessage(err)}`
+      );
     } finally {
       setSyncingDb(false);
     }
@@ -464,29 +509,45 @@ export default function AdminPage() {
     };
 
     if (isSupabaseConfigured && supabase) {
+      if (!(await ensureSupabaseSession())) {
+        setIsModalOpen(false);
+        return;
+      }
+
       try {
         const shouldUpdateExisting = Boolean(editingProject && isUuid(editingProject.id));
 
         if (shouldUpdateExisting) {
           const fullPayload = buildSupabasePayload(newProject, true);
-          const { error } = await supabase
+          const { data: updatedRows, error } = await supabase
             .from('portfolio_projects')
             .update(fullPayload)
-            .eq('id', newProject.id);
+            .eq('id', newProject.id)
+            .select('id');
 
           if (error) {
-            if (error.message?.includes('full_screenshot_url')) {
+            if (isMissingColumnError(error, 'full_screenshot_url')) {
               const retry = await supabase
                 .from('portfolio_projects')
                 .update(buildSupabasePayload(newProject, false))
-                .eq('id', newProject.id);
+                .eq('id', newProject.id)
+                .select('id');
               if (retry.error) throw retry.error;
+              if (!retry.data || retry.data.length === 0) {
+                throw new Error(
+                  'Update affected 0 rows. Check your Supabase RLS update policy on portfolio_projects.'
+                );
+              }
               setStatusNotice(
                 'Saved project, but Supabase table is missing full_screenshot_url column. Run the updated supabase-schema.sql.'
               );
             } else {
               throw error;
             }
+          } else if (!updatedRows || updatedRows.length === 0) {
+            throw new Error(
+              'Update affected 0 rows. Check your Supabase RLS update policy on portfolio_projects.'
+            );
           }
         } else {
           await insertItemsToSupabase([newProject]);
@@ -494,9 +555,8 @@ export default function AdminPage() {
 
         await loadProjects();
       } catch (err: unknown) {
-        const msg = err instanceof Error ? err.message : 'Unknown error';
         console.error('Supabase save error:', err);
-        setFormError(`Failed to save to Supabase: ${msg}`);
+        setFormError(`Failed to save to Supabase: ${getErrorMessage(err)}`);
         return;
       }
     } else {
@@ -514,6 +574,8 @@ export default function AdminPage() {
     if (!confirm('Are you sure you want to delete this project?')) return;
 
     if (isSupabaseConfigured && supabase) {
+      if (!(await ensureSupabaseSession())) return;
+
       try {
         if (!isUuid(id)) {
           const remaining = projects.filter((p) => p.id !== id);
@@ -534,8 +596,7 @@ export default function AdminPage() {
         await loadProjects();
         return;
       } catch (err: unknown) {
-        const msg = err instanceof Error ? err.message : 'Delete failed';
-        setStatusNotice(`Failed to delete from Supabase: ${msg}`);
+        setStatusNotice(`Failed to delete from Supabase: ${getErrorMessage(err)}`);
         return;
       }
     }
