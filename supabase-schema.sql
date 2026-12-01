@@ -8,6 +8,7 @@ create table if not exists public.portfolio_projects (
   category text not null check (category in ('graphic-design', 'video-editing', 'web-development')),
   description text default '',
   image_url text not null,
+  full_screenshot_url text default '',
   video_url text default '',
   live_demo_url text default '',
   tags text[] default array[]::text[],
@@ -15,6 +16,10 @@ create table if not exists public.portfolio_projects (
   featured boolean default false,
   created_at timestamp with time zone default timezone('utc'::text, now()) not null
 );
+
+-- Ensure existing tables also get the full_screenshot_url column safely
+alter table public.portfolio_projects
+  add column if not exists full_screenshot_url text default '';
 
 -- 2. Enable Row Level Security (RLS)
 alter table public.portfolio_projects enable row level security;

@@ -12,6 +12,9 @@ import {
   findPortfolioProjectById,
   formatDisplayUrl,
   loadPortfolioProjects,
+  LOCAL_STORAGE_KEY,
+  normalizeExternalUrl,
+  PORTFOLIO_UPDATED_EVENT,
 } from '@/lib/portfolio';
 import {
   ArrowLeft,
@@ -63,14 +66,29 @@ function WebsiteShowcaseContent() {
       setLoading(false);
     }
 
+    const handlePortfolioUpdate = () => {
+      if (projectId) load();
+    };
+    const handleStorage = (e: StorageEvent) => {
+      if ((e.key === LOCAL_STORAGE_KEY || e.key === null) && projectId) {
+        load();
+      }
+    };
+
+    window.addEventListener(PORTFOLIO_UPDATED_EVENT, handlePortfolioUpdate);
+    window.addEventListener('storage', handleStorage);
     return () => {
       mounted = false;
+      window.removeEventListener(PORTFOLIO_UPDATED_EVENT, handlePortfolioUpdate);
+      window.removeEventListener('storage', handleStorage);
     };
   }, [projectId]);
 
+  const liveUrl = project?.liveDemoUrl ? normalizeExternalUrl(project.liveDemoUrl) : '';
+
   const handleCopyUrl = () => {
-    if (!project?.liveDemoUrl) return;
-    navigator.clipboard.writeText(project.liveDemoUrl);
+    if (!liveUrl) return;
+    navigator.clipboard.writeText(liveUrl);
     setCopiedUrl(true);
     setTimeout(() => setCopiedUrl(false), 2000);
   };
@@ -137,7 +155,7 @@ function WebsiteShowcaseContent() {
                         </span>
                       )}
 
-                      {project.liveDemoUrl && (
+                      {liveUrl && (
                         <span className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full">
                           <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
                           <span>Live Website</span>
@@ -170,9 +188,9 @@ function WebsiteShowcaseContent() {
 
                   {/* Primary Action Buttons */}
                   <div className="flex flex-wrap sm:flex-nowrap items-center gap-3 shrink-0">
-                    {project.liveDemoUrl && (
+                    {liveUrl && (
                       <a
-                        href={project.liveDemoUrl}
+                        href={liveUrl}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm px-6 py-3.5 rounded-full shadow-md shadow-blue-600/20 transition-all active:scale-95"
@@ -254,11 +272,11 @@ function WebsiteShowcaseContent() {
                       <div className="flex items-center gap-2 min-w-0">
                         <Lock className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
                         <span className="truncate">
-                          {project.liveDemoUrl || `https://${formatDisplayUrl(project.liveDemoUrl)}`}
+                          {liveUrl || `https://${formatDisplayUrl(project.liveDemoUrl)}`}
                         </span>
                       </div>
 
-                      {project.liveDemoUrl && (
+                      {liveUrl && (
                         <button
                           type="button"
                           onClick={handleCopyUrl}
@@ -275,9 +293,9 @@ function WebsiteShowcaseContent() {
                     </div>
 
                     {/* Open Live Link Action */}
-                    {project.liveDemoUrl ? (
+                    {liveUrl ? (
                       <a
-                        href={project.liveDemoUrl}
+                        href={liveUrl}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="inline-flex items-center gap-1.5 text-xs font-bold text-white bg-blue-600 hover:bg-blue-500 px-3.5 py-1.5 rounded-full transition-colors shrink-0"
@@ -328,9 +346,9 @@ function WebsiteShowcaseContent() {
                 </div>
 
                 <div className="flex flex-wrap items-center gap-3 shrink-0">
-                  {project.liveDemoUrl && (
+                  {liveUrl && (
                     <a
-                      href={project.liveDemoUrl}
+                      href={liveUrl}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white font-semibold text-sm px-5 py-3.5 rounded-full border border-white/20 transition-all"
@@ -376,12 +394,13 @@ function WebsiteShowcaseContent() {
                         href={`/our-works/website?id=${encodeURIComponent(item.id)}`}
                         className="group bg-white rounded-2xl overflow-hidden border border-[#E8E2D8] shadow-xs hover:shadow-lg hover:border-blue-400 transition-all flex flex-col"
                       >
-                        <div className="relative w-full aspect-[4/3] bg-stone-100 overflow-hidden">
+                        <div className="relative w-full aspect-[4/3] bg-[#27282C] overflow-hidden">
                           <Image
                             src={item.imageUrl}
                             alt={item.title}
                             fill
-                            className="object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                            unoptimized
+                            className="object-contain group-hover:scale-105 transition-transform duration-500"
                             sizes="(max-width: 768px) 100vw, 33vw"
                           />
                         </div>

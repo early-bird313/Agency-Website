@@ -44,19 +44,22 @@ export default function PortfolioMarqueeRow<T>({
     isPausedRef.current = isPaused;
   }, [isPaused]);
 
+  const shouldMarquee = items.length >= 3;
+
   // Repeat items enough times inside each half so wide viewports never show empty gaps
   const repeatedItems = useMemo(() => {
-    if (items.length === 0) return [];
+    if (!shouldMarquee) return [];
     const repeatCount = Math.max(1, Math.ceil(6 / items.length));
     const list: T[] = [];
     for (let c = 0; c < repeatCount; c += 1) {
       list.push(...items);
     }
     return list;
-  }, [items]);
+  }, [items, shouldMarquee]);
 
   // Measure the exact width of one half-track for seamless modulo wrapping
   useEffect(() => {
+    if (!shouldMarquee) return;
     const el = firstHalfRef.current;
     if (!el) return;
 
@@ -68,11 +71,11 @@ export default function PortfolioMarqueeRow<T>({
     const observer = new ResizeObserver(measure);
     observer.observe(el);
     return () => observer.disconnect();
-  }, [repeatedItems]);
+  }, [repeatedItems, shouldMarquee]);
 
   // Smooth 60fps right-to-left GPU transform loop
   useEffect(() => {
-    if (repeatedItems.length === 0) return;
+    if (!shouldMarquee || repeatedItems.length === 0) return;
 
     let rafId = 0;
     let lastTime = performance.now();
@@ -179,8 +182,8 @@ export default function PortfolioMarqueeRow<T>({
             </p>
           </div>
 
-          {/* Slider Controls */}
-          {items.length > 0 && (
+          {/* Slider Controls (only shown when marquee loop is active) */}
+          {shouldMarquee && (
             <div className="flex items-center gap-2 shrink-0 self-start sm:self-end">
               <button
                 type="button"
@@ -221,11 +224,17 @@ export default function PortfolioMarqueeRow<T>({
         </div>
       </div>
 
-      {/* Edge-to-Edge Right-to-Left Sliding Marquee Track */}
+      {/* Edge-to-Edge Right-to-Left Sliding Marquee Track (or clean static row for 1-2 items) */}
       {items.length === 0 ? (
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="py-12 text-center bg-white rounded-2xl border border-[#E8E2D8] text-sm text-stone-500">
             No projects added in {title} yet.
+          </div>
+        </div>
+      ) : !shouldMarquee ? (
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2">
+          <div className="flex flex-wrap items-stretch gap-6">
+            {items.map((item, idx) => renderCard(item, false, idx))}
           </div>
         </div>
       ) : (

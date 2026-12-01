@@ -2,14 +2,16 @@ import { PortfolioItem } from '@/types/portfolio';
 import { AGENCY_INFO, INITIAL_PORTFOLIO_ITEMS } from './constants';
 import { supabase, isSupabaseConfigured } from './supabase';
 
-const LOCAL_STORAGE_KEY = 'smartrise_portfolio_items';
+export const LOCAL_STORAGE_KEY = 'smartrise_portfolio_items';
+export const PORTFOLIO_UPDATED_EVENT = 'smartrise-portfolio-updated';
 
-interface SupabasePortfolioRow {
+export interface SupabasePortfolioRow {
   id: string;
   title: string;
   category: PortfolioItem['category'];
   description: string | null;
   image_url: string;
+  full_screenshot_url?: string | null;
   video_url: string | null;
   live_demo_url: string | null;
   tags: string[] | null;
@@ -18,13 +20,14 @@ interface SupabasePortfolioRow {
   featured: boolean | null;
 }
 
-function mapRowToPortfolioItem(row: SupabasePortfolioRow): PortfolioItem {
+export function mapRowToPortfolioItem(row: SupabasePortfolioRow): PortfolioItem {
   return {
     id: row.id,
     title: row.title,
     category: row.category,
     description: row.description ?? '',
     imageUrl: row.image_url,
+    fullScreenshotUrl: row.full_screenshot_url || undefined,
     videoUrl: row.video_url || undefined,
     liveDemoUrl: row.live_demo_url || undefined,
     tags: row.tags ?? [],
@@ -42,6 +45,16 @@ export function buildWhatsAppUrl(message: string): string {
   return `https://wa.me/88${cleanPhone}?text=${encodeURIComponent(
     `Hello SmartRise Studio! ${message}`
   )}`;
+}
+
+/**
+ * Normalizes a website or media URL so missing protocol values default to https://.
+ */
+export function normalizeExternalUrl(url?: string): string {
+  const trimmed = (url ?? '').trim();
+  if (!trimmed) return '';
+  if (/^(https?:\/\/|\/|data:)/i.test(trimmed)) return trimmed;
+  return `https://${trimmed}`;
 }
 
 /**
@@ -67,9 +80,9 @@ export async function loadPortfolioProjects(): Promise<PortfolioItem[]> {
   if (typeof window !== 'undefined') {
     try {
       const local = window.localStorage.getItem(LOCAL_STORAGE_KEY);
-      if (local) {
+      if (local !== null) {
         const parsed: unknown = JSON.parse(local);
-        if (Array.isArray(parsed) && parsed.length > 0) {
+        if (Array.isArray(parsed)) {
           return parsed as PortfolioItem[];
         }
       }
@@ -82,15 +95,46 @@ export async function loadPortfolioProjects(): Promise<PortfolioItem[]> {
 }
 
 /**
+ * Persists portfolio items to localStorage and notifies listening views.
+ */
+export function saveLocalPortfolioProjects(items: PortfolioItem[]): {
+  ok: boolean;
+  error?: string;
+} {
+  if (typeof window === 'undefined') {
+    return { ok: false, error: 'Window is unavailable.' };
+  }
+  try {
+    window.localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(items));
+    window.dispatchEvent(new Event(PORTFOLIO_UPDATED_EVENT));
+    return { ok: true };
+  } catch (err) {
+    const message =
+      err instanceof Error && err.name === 'QuotaExceededError'
+        ? 'Browser storage limit reached. Try using an image URL or smaller compressed images.'
+        : 'Failed to save portfolio changes locally.';
+    return { ok: false, error: message };
+  }
+}
+
+/**
+ * Clears local overrides and restores the built-in default portfolio items.
+ */
+export function resetLocalPortfolioProjects(): PortfolioItem[] {
+  if (typeof window !== 'undefined') {
+    window.localStorage.removeItem(LOCAL_STORAGE_KEY);
+    window.dispatchEvent(new Event(PORTFOLIO_UPDATED_EVENT));
+  }
+  return INITIAL_PORTFOLIO_ITEMS;
+}
+
+/**
  * Finds a single portfolio item by ID across Supabase, localStorage, and constants.
  */
 export async function findPortfolioProjectById(id: string): Promise<PortfolioItem | null> {
   const decodedId = decodeURIComponent(id);
   const allProjects = await loadPortfolioProjects();
-  const match = allProjects.find((item) => item.id === decodedId);
-  if (match) return match;
-
-  return INITIAL_PORTFOLIO_ITEMS.find((item) => item.id === decodedId) ?? null;
+  return allProjects.find((item) => item.id === decodedId) ?? null;
 }
 
 /**

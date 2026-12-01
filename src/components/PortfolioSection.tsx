@@ -5,7 +5,12 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { PortfolioItem } from '@/types/portfolio';
 import { INITIAL_PORTFOLIO_ITEMS } from '@/lib/constants';
-import { formatDisplayUrl, loadPortfolioProjects } from '@/lib/portfolio';
+import {
+  formatDisplayUrl,
+  loadPortfolioProjects,
+  LOCAL_STORAGE_KEY,
+  PORTFOLIO_UPDATED_EVENT,
+} from '@/lib/portfolio';
 import PortfolioMarqueeRow from './PortfolioMarqueeRow';
 import ProjectModal from './ProjectModal';
 import {
@@ -32,8 +37,22 @@ export default function PortfolioSection() {
       }
     }
     fetchAll();
+
+    const handlePortfolioUpdate = () => {
+      fetchAll();
+    };
+    const handleStorage = (e: StorageEvent) => {
+      if (e.key === LOCAL_STORAGE_KEY || e.key === null) {
+        fetchAll();
+      }
+    };
+
+    window.addEventListener(PORTFOLIO_UPDATED_EVENT, handlePortfolioUpdate);
+    window.addEventListener('storage', handleStorage);
     return () => {
       mounted = false;
+      window.removeEventListener(PORTFOLIO_UPDATED_EVENT, handlePortfolioUpdate);
+      window.removeEventListener('storage', handleStorage);
     };
   }, []);
 
@@ -127,12 +146,13 @@ export default function PortfolioSection() {
                 </div>
 
                 {/* Website Thumbnail Frame */}
-                <div className="relative w-full aspect-[4/3] bg-stone-100 overflow-hidden">
+                <div className="relative w-full aspect-[4/3] bg-[#27282C] overflow-hidden">
                   <Image
                     src={project.imageUrl}
                     alt={project.title}
                     fill
-                    className="object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                    unoptimized
+                    className="object-contain group-hover:scale-105 transition-transform duration-500"
                     sizes="(max-width: 640px) 300px, 400px"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-stone-950/75 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end justify-between p-4">
@@ -211,6 +231,7 @@ export default function PortfolioSection() {
                     src={project.imageUrl}
                     alt={project.title}
                     fill
+                    unoptimized
                     className="object-cover object-center group-hover:scale-105 transition-transform duration-500"
                     sizes="(max-width: 640px) 300px, 400px"
                   />
@@ -296,6 +317,7 @@ export default function PortfolioSection() {
                     src={project.imageUrl}
                     alt={project.title}
                     fill
+                    unoptimized
                     className="object-contain p-1.5 group-hover:scale-105 transition-transform duration-500"
                     sizes="(max-width: 640px) 300px, 400px"
                   />
