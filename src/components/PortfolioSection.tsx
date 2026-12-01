@@ -4,7 +4,6 @@ import React, { useEffect, useMemo, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { PortfolioItem } from '@/types/portfolio';
-import { INITIAL_PORTFOLIO_ITEMS } from '@/lib/constants';
 import {
   loadPortfolioProjects,
   LOCAL_STORAGE_KEY,
@@ -20,7 +19,7 @@ import {
 } from 'lucide-react';
 
 export default function PortfolioSection() {
-  const [projects, setProjects] = useState<PortfolioItem[]>(INITIAL_PORTFOLIO_ITEMS);
+  const [projects, setProjects] = useState<PortfolioItem[]>([]);
   const [selectedProject, setSelectedProject] = useState<PortfolioItem | null>(null);
   const [loading, setLoading] = useState(true);
 
@@ -98,9 +97,25 @@ export default function PortfolioSection() {
         </p>
       </div>
 
-      {loading && projects.length === 0 ? (
-        <div className="py-20 text-center text-stone-400 text-sm">
-          Loading portfolio works...
+      {loading ? (
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
+          {[0, 1].map((row) => (
+            <div key={row} className="space-y-6">
+              <div className="pb-5 border-b border-[#E8E2D8] space-y-2.5">
+                <div className="h-8 w-52 rounded-lg bg-[#EAE4DA] animate-pulse" />
+                <div className="h-4 w-96 max-w-full rounded-md bg-[#EFEAE2] animate-pulse" />
+              </div>
+              <div className="flex gap-6 overflow-hidden">
+                <div className="w-[300px] sm:w-[360px] lg:w-[400px] shrink-0 rounded-3xl bg-white border border-[#E8E2D8] overflow-hidden">
+                  <div className="aspect-[4/3] bg-[#EAE4DA] animate-pulse" />
+                  <div className="p-5 space-y-2.5">
+                    <div className="h-5 w-3/4 rounded bg-[#EAE4DA] animate-pulse" />
+                    <div className="h-4 w-full rounded bg-[#EFEAE2] animate-pulse" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          ))}
         </div>
       ) : (
         <div className="space-y-16 sm:space-y-24">

@@ -12,6 +12,7 @@ import {
   LOCAL_STORAGE_KEY,
   normalizeExternalUrl,
   PortfolioDataSource,
+  REMOVED_DEMO_IMAGE_PATHS,
   resetLocalPortfolioProjects,
   saveLocalPortfolioProjects,
 } from '@/lib/portfolio';
@@ -146,6 +147,7 @@ export default function AdminPage() {
   const [hasLocalOverrides, setHasLocalOverrides] = useState(false);
   const [dataSource, setDataSource] = useState<PortfolioDataSource>('default');
   const [supabaseEmpty, setSupabaseEmpty] = useState(false);
+  const [hasLegacyDemos, setHasLegacyDemos] = useState(false);
   const [syncingDb, setSyncingDb] = useState(false);
   const [statusNotice, setStatusNotice] = useState<string | null>(null);
 
@@ -196,6 +198,7 @@ export default function AdminPage() {
     setProjects(result.items);
     setDataSource(result.source);
     setSupabaseEmpty(result.supabaseEmpty);
+    setHasLegacyDemos(result.hasLegacyDemos);
     refreshLocalFlag();
     setLoadingProjects(false);
   }, [refreshLocalFlag]);
@@ -381,6 +384,36 @@ export default function AdminPage() {
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : 'Unknown error';
       setStatusNotice(`Failed to sync to Supabase: ${msg}`);
+    } finally {
+      setSyncingDb(false);
+    }
+  };
+
+  const handleCleanLegacyDemosInDatabase = async () => {
+    if (!isSupabaseConfigured || !supabase) return;
+    setSyncingDb(true);
+    setStatusNotice(null);
+    try {
+      const demoPaths = Array.from(REMOVED_DEMO_IMAGE_PATHS);
+      const { error: deleteError } = await supabase
+        .from('portfolio_projects')
+        .delete()
+        .in('image_url', demoPaths);
+
+      if (deleteError) throw deleteError;
+
+      const missingDefaults = projects.filter((item) => !isUuid(item.id));
+      if (missingDefaults.length > 0) {
+        await insertItemsToSupabase(missingDefaults);
+      }
+
+      await loadProjects();
+      setStatusNotice(
+        'Removed old demo items from Supabase and synced your real projects!'
+      );
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : 'Cleanup failed';
+      setStatusNotice(`Failed to clean legacy demos in Supabase: ${msg}`);
     } finally {
       setSyncingDb(false);
     }
@@ -727,6 +760,17 @@ export default function AdminPage() {
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5 w-full lg:w-auto">
+            {isSupabaseConfigured && hasLegacyDemos && (
+              <button
+                type="button"
+                onClick={handleCleanLegacyDemosInDatabase}
+                disabled={syncingDb}
+                className="inline-flex items-center justify-center gap-1.5 bg-amber-600 hover:bg-amber-700 text-white font-semibold text-xs px-3.5 py-2.5 rounded-xl shadow-xs transition-colors disabled:opacity-60 cursor-pointer"
+              >
+                <Database className="w-3.5 h-3.5" />
+                <span>{syncingDb ? 'Cleaning...' : 'Remove Old Demos in DB'}</span>
+              </button>
+            )}
             {isSupabaseConfigured && supabaseEmpty && (
               <button
                 type="button"

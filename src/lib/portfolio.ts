@@ -59,11 +59,55 @@ export function normalizeExternalUrl(url?: string): string {
 
 export type PortfolioDataSource = 'supabase' | 'local' | 'default';
 
+export const REMOVED_DEMO_IMAGE_PATHS = new Set([
+  '/portfolio/web-1.svg',
+  '/portfolio/web-2.svg',
+  '/portfolio/web-3.svg',
+  '/portfolio/web-4.svg',
+  '/portfolio/video-1.svg',
+  '/portfolio/video-2.svg',
+  '/portfolio/video-3.svg',
+  '/portfolio/video-4.svg',
+]);
+
 /**
  * Checks whether an ID is a valid PostgreSQL UUID string.
  */
 export function isUuid(id: string): boolean {
   return /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id);
+}
+
+/**
+ * Removes legacy placeholder demo SVGs from stale DB/localStorage snapshots and
+ * keeps current real default items when a replaced category has no real entries yet.
+ */
+function reconcileLegacyDemos(items: PortfolioItem[]): {
+  items: PortfolioItem[];
+  hasLegacyDemos: boolean;
+} {
+  const hasLegacyDemos = items.some((item) => REMOVED_DEMO_IMAGE_PATHS.has(item.imageUrl));
+  if (!hasLegacyDemos) {
+    return { items, hasLegacyDemos: false };
+  }
+
+  const cleaned = items.filter((item) => !REMOVED_DEMO_IMAGE_PATHS.has(item.imageUrl));
+  const categoriesToSeed: Array<PortfolioItem['category']> = [
+    'web-development',
+    'video-editing',
+  ];
+
+  const additions: PortfolioItem[] = [];
+  for (const cat of categoriesToSeed) {
+    const hasRealInCategory = cleaned.some((item) => item.category === cat);
+    if (!hasRealInCategory) {
+      additions.push(...INITIAL_PORTFOLIO_ITEMS.filter((item) => item.category === cat));
+    }
+  }
+
+  return {
+    items: [...additions, ...cleaned],
+    hasLegacyDemos: true,
+  };
 }
 
 /**
@@ -73,6 +117,7 @@ export async function loadPortfolioProjectsWithMeta(): Promise<{
   items: PortfolioItem[];
   source: PortfolioDataSource;
   supabaseEmpty: boolean;
+  hasLegacyDemos: boolean;
 }> {
   let supabaseEmpty = false;
 
@@ -85,10 +130,13 @@ export async function loadPortfolioProjectsWithMeta(): Promise<{
 
       if (!error && data) {
         if (data.length > 0) {
+          const mapped = (data as SupabasePortfolioRow[]).map(mapRowToPortfolioItem);
+          const reconciled = reconcileLegacyDemos(mapped);
           return {
-            items: (data as SupabasePortfolioRow[]).map(mapRowToPortfolioItem),
+            items: reconciled.items,
             source: 'supabase',
             supabaseEmpty: false,
+            hasLegacyDemos: reconciled.hasLegacyDemos,
           };
         }
         supabaseEmpty = true;
@@ -96,6 +144,7 @@ export async function loadPortfolioProjectsWithMeta(): Promise<{
           items: INITIAL_PORTFOLIO_ITEMS,
           source: 'default',
           supabaseEmpty: true,
+          hasLegacyDemos: false,
         };
       }
     } catch (err) {
@@ -109,10 +158,22 @@ export async function loadPortfolioProjectsWithMeta(): Promise<{
       if (local !== null) {
         const parsed: unknown = JSON.parse(local);
         if (Array.isArray(parsed)) {
+          const reconciled = reconcileLegacyDemos(parsed as PortfolioItem[]);
+          if (reconciled.hasLegacyDemos) {
+            try {
+              window.localStorage.setItem(
+                LOCAL_STORAGE_KEY,
+                JSON.stringify(reconciled.items)
+              );
+            } catch {
+              // ignore quota errors during cleanup
+            }
+          }
           return {
-            items: parsed as PortfolioItem[],
+            items: reconciled.items,
             source: 'local',
             supabaseEmpty,
+            hasLegacyDemos: false,
           };
         }
       }
@@ -125,6 +186,7 @@ export async function loadPortfolioProjectsWithMeta(): Promise<{
     items: INITIAL_PORTFOLIO_ITEMS,
     source: 'default',
     supabaseEmpty,
+    hasLegacyDemos: false,
   };
 }
 
