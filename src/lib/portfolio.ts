@@ -57,6 +57,25 @@ export function normalizeExternalUrl(url?: string): string {
   return `https://${trimmed}`;
 }
 
+/**
+ * Extracts a YouTube video ID from watch, Shorts, embed, or youtu.be URLs.
+ */
+export function extractYouTubeId(url?: string): string | null {
+  if (!url) return null;
+  const match = url.match(
+    /(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/i
+  );
+  return match ? match[1] : null;
+}
+
+/**
+ * Returns the standard high-resolution YouTube thumbnail URL for a YouTube link.
+ */
+export function getYouTubeThumbnailUrl(url?: string): string | null {
+  const id = extractYouTubeId(url);
+  return id ? `https://i.ytimg.com/vi/${id}/maxresdefault.jpg` : null;
+}
+
 export type PortfolioDataSource = 'supabase' | 'local' | 'default';
 
 export const REMOVED_DEMO_IMAGE_PATHS = new Set([

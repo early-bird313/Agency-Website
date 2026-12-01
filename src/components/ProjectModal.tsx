@@ -3,17 +3,8 @@
 import React, { useEffect } from 'react';
 import Image from 'next/image';
 import { PortfolioItem } from '@/types/portfolio';
-import { buildWhatsAppUrl } from '@/lib/portfolio';
-import {
-  X,
-  ExternalLink,
-  MessageCircle,
-  Palette,
-  Film,
-  Globe,
-  Tag,
-  Building,
-} from 'lucide-react';
+import { extractYouTubeId } from '@/lib/portfolio';
+import { X } from 'lucide-react';
 
 interface ProjectModalProps {
   project: PortfolioItem | null;
@@ -27,17 +18,9 @@ function isDirectVideoFile(url: string): boolean {
 function getEmbedUrl(url?: string): string | null {
   if (!url) return null;
   try {
-    if (url.includes('youtube.com/watch?v=')) {
-      const id = url.split('v=')[1]?.split('&')[0];
-      return id ? `https://www.youtube.com/embed/${id}?autoplay=1` : url;
-    }
-    if (url.includes('youtube.com/shorts/')) {
-      const id = url.split('youtube.com/shorts/')[1]?.split(/[?/&]/)[0];
-      return id ? `https://www.youtube.com/embed/${id}?autoplay=1` : url;
-    }
-    if (url.includes('youtu.be/')) {
-      const id = url.split('youtu.be/')[1]?.split('?')[0];
-      return id ? `https://www.youtube.com/embed/${id}?autoplay=1` : url;
+    const ytId = extractYouTubeId(url);
+    if (ytId) {
+      return `https://www.youtube.com/embed/${ytId}?autoplay=1&rel=0`;
     }
     if (url.includes('vimeo.com/') && !url.includes('player.vimeo.com')) {
       const id = url.split('vimeo.com/')[1]?.split(/[?/#]/)[0];
@@ -72,33 +55,67 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
   );
   const embedUrl = isDirectVideo ? project.videoUrl : getEmbedUrl(project.videoUrl);
 
-  const getCategoryDetails = () => {
-    switch (project.category) {
-      case 'graphic-design':
-        return {
-          label: 'Graphic Design',
-          icon: <Palette className="w-4 h-4 text-blue-600" />,
-          color: 'bg-blue-50 text-blue-700 border-blue-200',
-        };
-      case 'video-editing':
-        return {
-          label: 'Video Editing',
-          icon: <Film className="w-4 h-4 text-indigo-600" />,
-          color: 'bg-indigo-50 text-indigo-700 border-indigo-200',
-        };
-      case 'web-development':
-        return {
-          label: 'Website Design',
-          icon: <Globe className="w-4 h-4 text-blue-600" />,
-          color: 'bg-blue-50 text-blue-700 border-blue-200',
-        };
-    }
-  };
+  // Full-viewport clean video player lightbox without tags, footer, or vertical clipping
+  if (project.category === 'video-editing') {
+    return (
+      <div
+        className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-stone-950/85 backdrop-blur-sm"
+        onClick={onClose}
+        role="dialog"
+        aria-modal="true"
+        aria-label={project.title}
+      >
+        <button
+          type="button"
+          onClick={onClose}
+          className="fixed top-4 right-4 z-50 w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white border border-white/25 flex items-center justify-center backdrop-blur-md transition-colors cursor-pointer"
+          aria-label="Close video player"
+        >
+          <X className="w-5 h-5" />
+        </button>
 
-  const cat = getCategoryDetails();
-  const whatsappUrl = buildWhatsAppUrl(
-    `I saw your project "${project.title}" on your portfolio and I would like to get something similar for my business.`
-  );
+        <div
+          onClick={(e) => e.stopPropagation()}
+          style={{
+            width: isVerticalShort
+              ? 'min(92vw, calc(86vh * 9 / 16), 440px)'
+              : 'min(92vw, calc(84vh * 16 / 9), 980px)',
+          }}
+          className={`relative rounded-2xl overflow-hidden bg-black shadow-2xl border border-white/15 ${
+            isVerticalShort ? 'aspect-[9/16]' : 'aspect-video'
+          }`}
+        >
+          {embedUrl ? (
+            isDirectVideo ? (
+              <video
+                src={embedUrl}
+                controls
+                autoPlay
+                playsInline
+                className="w-full h-full object-contain bg-black"
+              />
+            ) : (
+              <iframe
+                src={embedUrl}
+                title={project.title}
+                className="w-full h-full border-0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+              />
+            )
+          ) : (
+            <Image
+              src={project.imageUrl}
+              alt={project.title}
+              fill
+              unoptimized
+              className="object-contain"
+            />
+          )}
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div
@@ -113,25 +130,14 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header Bar */}
-        <div className="flex items-center justify-between px-5 sm:px-6 py-4 border-b border-[#E8E2D8] bg-white">
-          <div className="flex items-center gap-2.5">
-            <span
-              className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold border ${cat.color}`}
-            >
-              {cat.icon}
-              <span>{cat.label}</span>
-            </span>
-            {project.client && (
-              <span className="hidden sm:inline-flex items-center gap-1.5 text-xs text-stone-500 font-semibold">
-                <Building className="w-3.5 h-3.5 text-stone-400" />
-                <span>{project.client}</span>
-              </span>
-            )}
-          </div>
+        <div className="flex items-center justify-between gap-4 px-5 sm:px-6 py-4 border-b border-[#E8E2D8] bg-white">
+          <h2 className="text-lg sm:text-xl font-extrabold text-stone-950 leading-snug truncate">
+            {project.title}
+          </h2>
           <button
             type="button"
             onClick={onClose}
-            className="p-2 text-stone-400 hover:text-stone-900 hover:bg-stone-100 rounded-full transition-colors cursor-pointer"
+            className="p-2 text-stone-400 hover:text-stone-900 hover:bg-stone-100 rounded-full transition-colors cursor-pointer shrink-0"
             aria-label="Close modal"
           >
             <X className="w-5 h-5" />
@@ -139,127 +145,41 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
         </div>
 
         {/* Modal Scrollable Body */}
-        <div className="overflow-y-auto p-4 sm:p-6 space-y-6 bg-[#FAF8F5]/50">
-          {/* Main Media Showcase */}
-          {project.category === 'video-editing' ? (
-            embedUrl ? (
-              <div
-                className={`relative rounded-2xl overflow-hidden bg-stone-950 shadow-lg border border-stone-800 ${
-                  isVerticalShort
-                    ? 'w-full max-w-[320px] sm:max-w-[340px] aspect-[9/16] mx-auto'
-                    : 'w-full aspect-video'
-                }`}
-              >
-                {isDirectVideo ? (
-                  <video
-                    src={embedUrl}
-                    controls
-                    autoPlay
-                    playsInline
-                    className="w-full h-full object-contain bg-black"
-                  />
-                ) : (
-                  <iframe
-                    src={embedUrl}
-                    title={project.title}
-                    className="w-full h-full border-0"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                    allowFullScreen
-                  />
-                )}
-              </div>
-            ) : (
-              <div className="relative w-full aspect-video rounded-2xl overflow-hidden bg-stone-950 border border-stone-800">
-                <Image
-                  src={project.imageUrl}
-                  alt={project.title}
-                  fill
-                  className="object-contain"
-                />
-              </div>
-            )
-          ) : project.category === 'web-development' ? (
+        <div className="overflow-y-auto p-4 sm:p-6 space-y-5 bg-[#FAF8F5]/50">
+          {project.category === 'web-development' ? (
             <div className="rounded-2xl overflow-hidden border border-[#E8E2D8] shadow-md bg-white">
               <div className="relative w-full h-[320px] sm:h-[420px] bg-stone-50">
                 <Image
                   src={project.fullScreenshotUrl || project.imageUrl}
                   alt={project.title}
                   fill
+                  unoptimized
                   className="object-contain sm:object-cover object-top"
                   sizes="(max-width: 1024px) 100vw, 850px"
                 />
               </div>
             </div>
           ) : (
-            /* Graphic Design Lightbox Image */
-            <div className="relative w-full max-h-[540px] min-h-[280px] rounded-2xl overflow-hidden bg-[#070D1E] border border-[#E8E2D8] flex items-center justify-center p-2 sm:p-4">
+            <div className="relative w-full max-h-[68vh] min-h-[280px] rounded-2xl overflow-hidden bg-[#070D1E] border border-[#E8E2D8] flex items-center justify-center p-2 sm:p-4">
               <Image
                 src={project.imageUrl}
                 alt={project.title}
                 width={1200}
                 height={900}
-                className="w-auto max-w-full h-auto max-h-[490px] object-contain rounded-xl"
+                unoptimized
+                className="w-auto max-w-full h-auto max-h-[62vh] object-contain rounded-xl"
                 priority
               />
             </div>
           )}
 
-          {/* Details & Copy */}
-          <div className="bg-white rounded-2xl border border-[#E8E2D8] p-5 sm:p-6 space-y-3">
-            <h2 className="text-xl sm:text-2xl font-extrabold text-stone-950 leading-snug">
-              {project.title}
-            </h2>
-
-            <p className="text-stone-600 text-sm sm:text-base leading-relaxed">
-              {project.description}
-            </p>
-
-            {/* Tags */}
-            {project.tags && project.tags.length > 0 && (
-              <div className="flex flex-wrap items-center gap-2 pt-2">
-                <Tag className="w-3.5 h-3.5 text-stone-400" />
-                {project.tags.map((tag, idx) => (
-                  <span
-                    key={idx}
-                    className="text-xs font-medium text-stone-600 bg-[#FAF8F5] border border-[#E8E2D8]/80 px-2.5 py-1 rounded-lg"
-                  >
-                    #{tag}
-                  </span>
-                ))}
-              </div>
-            )}
-          </div>
-        </div>
-
-        {/* Modal Footer Actions */}
-        <div className="px-5 sm:px-6 py-4 border-t border-[#E8E2D8] bg-white flex flex-col sm:flex-row items-center justify-between gap-3">
-          <div className="text-xs text-stone-500 text-center sm:text-left font-medium">
-            Interested in results like this for your brand?
-          </div>
-
-          <div className="flex items-center gap-3 w-full sm:w-auto">
-            {project.category === 'web-development' && project.liveDemoUrl && (
-              <a
-                href={project.liveDemoUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-full text-sm font-semibold text-stone-700 bg-white border border-[#E8E2D8] hover:bg-stone-50 transition-colors"
-              >
-                <span>Live Site</span>
-                <ExternalLink className="w-3.5 h-3.5" />
-              </a>
-            )}
-
-            <a
-              href={whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full text-sm font-bold text-white bg-blue-600 hover:bg-blue-700 shadow-sm transition-all active:scale-95"
-            >
-              <MessageCircle className="w-4 h-4 fill-white/20" />
-              <span>Discuss via WhatsApp</span>
-            </a>
-          </div>
+          {project.description && (
+            <div className="bg-white rounded-2xl border border-[#E8E2D8] p-5 sm:p-6">
+              <p className="text-stone-600 text-sm sm:text-base leading-relaxed">
+                {project.description}
+              </p>
+            </div>
+          )}
         </div>
       </div>
     </div>

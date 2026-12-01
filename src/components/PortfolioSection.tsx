@@ -13,7 +13,6 @@ import PortfolioMarqueeRow from './PortfolioMarqueeRow';
 import ProjectModal from './ProjectModal';
 import {
   ArrowUpRight,
-  Film,
   Palette,
   Play,
 } from 'lucide-react';
@@ -195,55 +194,22 @@ export default function PortfolioSection() {
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-black/25" />
 
-                  {/* Top Pill */}
-                  <div className="absolute top-3.5 left-3.5 z-10">
-                    <span className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-black/65 backdrop-blur-md text-white border border-white/15">
-                      <Film className="w-3 h-3 text-sky-400" />
-                      <span>Video Edit</span>
-                    </span>
-                  </div>
-
                   {/* Play Overlay */}
                   <div className="absolute inset-0 flex items-center justify-center">
                     <div className="w-14 h-14 rounded-full bg-white/95 shadow-xl flex items-center justify-center text-blue-600 group-hover:scale-110 group-hover:bg-blue-600 group-hover:text-white transition-all duration-300">
                       <Play className="w-6 h-6 fill-current ml-0.5" />
                     </div>
                   </div>
-
-                  {/* Hover Label */}
-                  <div className="absolute bottom-3.5 right-3.5 opacity-0 group-hover:opacity-100 transition-opacity">
-                    <span className="inline-flex items-center gap-1 text-[11px] font-bold text-white bg-blue-600 px-3 py-1 rounded-full shadow-sm">
-                      Watch Now
-                    </span>
-                  </div>
                 </div>
 
-                {/* Card Copy */}
-                <div className="p-5 flex-1 flex flex-col justify-between w-full">
-                  <div>
-                    <div className="text-[11px] font-bold text-indigo-600 uppercase tracking-wider mb-1">
-                      {project.client || 'Video Production'}
-                    </div>
-                    <h3 className="font-bold text-base sm:text-lg text-stone-950 group-hover:text-blue-600 transition-colors line-clamp-1">
-                      {project.title}
-                    </h3>
-                    <p className="mt-1.5 text-xs sm:text-sm text-stone-500 line-clamp-2 leading-relaxed">
-                      {project.description}
-                    </p>
-                  </div>
-
-                  {project.tags && project.tags.length > 0 && (
-                    <div className="mt-4 pt-3 border-t border-stone-100 flex flex-wrap gap-1.5">
-                      {project.tags.slice(0, 3).map((tag, tIdx) => (
-                        <span
-                          key={tIdx}
-                          className="text-[11px] font-medium text-stone-500 bg-[#FAF8F5] px-2.5 py-0.5 rounded-md border border-[#E8E2D8]/70"
-                        >
-                          #{tag}
-                        </span>
-                      ))}
-                    </div>
-                  )}
+                {/* Card Copy (Title & Subtitle Only) */}
+                <div className="p-5 flex-1 flex flex-col w-full">
+                  <h3 className="font-bold text-base sm:text-lg text-stone-950 group-hover:text-blue-600 transition-colors line-clamp-1">
+                    {project.title}
+                  </h3>
+                  <p className="mt-1.5 text-xs sm:text-sm text-stone-500 line-clamp-2 leading-relaxed">
+                    {project.description}
+                  </p>
                 </div>
               </button>
             )}

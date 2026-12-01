@@ -29,14 +29,13 @@ export const INITIAL_PORTFOLIO_ITEMS: PortfolioItem[] = [
   },
   {
     id: 'video-veteran-service-reel',
-    title: 'Veteran-Operated Home Service Brand Reel',
+    title: 'Veteran-Operated Brand Promo Reel',
     category: 'video-editing',
     description:
       'High-retention vertical short-form Reel combining clean motion framing, brand trust callouts, and crisp visual storytelling for social media.',
     imageUrl: '/portfolio/video-veteran-reel.jpg',
     videoUrl: 'https://youtube.com/shorts/NoCUKNWh3WI',
-    tags: ['Shorts / Reels', 'Motion Graphics', 'Brand Promo'],
-    client: 'Home Service Brand',
+    tags: [],
     createdAt: '2026-12-01',
     featured: true,
   },
