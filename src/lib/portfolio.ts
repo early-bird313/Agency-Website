@@ -76,6 +76,20 @@ export function getYouTubeThumbnailUrl(url?: string): string | null {
   return id ? `https://i.ytimg.com/vi/${id}/maxresdefault.jpg` : null;
 }
 
+/**
+ * Extracts a Google Drive file ID from common Drive share, view, open, or preview URLs.
+ */
+export function extractGoogleDriveFileId(url?: string): string | null {
+  if (!url) return null;
+  const fileMatch = url.match(/drive\.google\.com\/file\/d\/([A-Za-z0-9_-]+)/i);
+  if (fileMatch) return fileMatch[1];
+
+  const queryMatch = url.match(
+    /drive\.google\.com\/(?:open|uc|thumbnail)\?[^#]*\bid=([A-Za-z0-9_-]+)/i
+  );
+  return queryMatch ? queryMatch[1] : null;
+}
+
 export type PortfolioDataSource = 'supabase' | 'local' | 'default';
 
 export const REMOVED_DEMO_IMAGE_PATHS = new Set([

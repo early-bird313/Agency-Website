@@ -1,9 +1,9 @@
 'use client';
 
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import Image from 'next/image';
 import { PortfolioItem } from '@/types/portfolio';
-import { extractYouTubeId } from '@/lib/portfolio';
+import { extractGoogleDriveFileId, extractYouTubeId } from '@/lib/portfolio';
 import { X } from 'lucide-react';
 
 interface ProjectModalProps {
@@ -22,6 +22,10 @@ function getEmbedUrl(url?: string): string | null {
     if (ytId) {
       return `https://www.youtube.com/embed/${ytId}?autoplay=1&rel=0`;
     }
+    const driveId = extractGoogleDriveFileId(url);
+    if (driveId) {
+      return `https://drive.google.com/file/d/${driveId}/preview`;
+    }
     if (url.includes('vimeo.com/') && !url.includes('player.vimeo.com')) {
       const id = url.split('vimeo.com/')[1]?.split(/[?/#]/)[0];
       return id ? `https://player.vimeo.com/video/${id}?autoplay=1` : url;
@@ -33,6 +37,14 @@ function getEmbedUrl(url?: string): string | null {
 }
 
 export default function ProjectModal({ project, onClose }: ProjectModalProps) {
+  const [detectedOrientation, setDetectedOrientation] = useState<
+    'vertical' | 'landscape' | null
+  >(null);
+
+  useEffect(() => {
+    setDetectedOrientation(null);
+  }, [project?.id]);
+
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
@@ -50,9 +62,15 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
   if (!project) return null;
 
   const isDirectVideo = project.videoUrl ? isDirectVideoFile(project.videoUrl) : false;
-  const isVerticalShort = Boolean(
-    project.videoUrl && /youtube\.com\/shorts\//i.test(project.videoUrl)
+  const isVerticalHint = Boolean(
+    /youtube\.com\/shorts\//i.test(project.videoUrl || '') ||
+      /\b(reel|reels|short|shorts|9:16|vertical)\b/i.test(
+        `${project.title} ${(project.tags || []).join(' ')}`
+      )
   );
+  const isVerticalVideo = detectedOrientation
+    ? detectedOrientation === 'vertical'
+    : isVerticalHint;
   const embedUrl = isDirectVideo ? project.videoUrl : getEmbedUrl(project.videoUrl);
 
   // Full-viewport clean video player lightbox without tags, footer, or vertical clipping
@@ -77,12 +95,12 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
         <div
           onClick={(e) => e.stopPropagation()}
           style={{
-            width: isVerticalShort
+            width: isVerticalVideo
               ? 'min(92vw, calc(86vh * 9 / 16), 440px)'
               : 'min(92vw, calc(84vh * 16 / 9), 980px)',
           }}
           className={`relative rounded-2xl overflow-hidden bg-black shadow-2xl border border-white/15 ${
-            isVerticalShort ? 'aspect-[9/16]' : 'aspect-video'
+            isVerticalVideo ? 'aspect-[9/16]' : 'aspect-video'
           }`}
         >
           {embedUrl ? (
@@ -92,6 +110,14 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                 controls
                 autoPlay
                 playsInline
+                onLoadedMetadata={(e) => {
+                  const { videoWidth, videoHeight } = e.currentTarget;
+                  if (videoWidth && videoHeight) {
+                    setDetectedOrientation(
+                      videoHeight > videoWidth ? 'vertical' : 'landscape'
+                    );
+                  }
+                }}
                 className="w-full h-full object-contain bg-black"
               />
             ) : (

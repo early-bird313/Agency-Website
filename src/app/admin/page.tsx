@@ -6,6 +6,7 @@ import Image from 'next/image';
 import { PortfolioItem, PortfolioCategory } from '@/types/portfolio';
 import { AGENCY_INFO } from '@/lib/constants';
 import {
+  extractGoogleDriveFileId,
   formatDisplayUrl,
   getYouTubeThumbnailUrl,
   isUuid,
@@ -1281,7 +1282,7 @@ export default function AdminPage() {
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-1">
                     <label className="block text-xs font-semibold text-purple-700 uppercase tracking-wider">
-                      YouTube / Vimeo / Video URL
+                      Google Drive / YouTube / MP4 Video URL
                     </label>
                     {getYouTubeThumbnailUrl(formData.videoUrl) && (
                       <button
@@ -1301,7 +1302,7 @@ export default function AdminPage() {
                   <input
                     type="text"
                     inputMode="url"
-                    placeholder="https://youtube.com/shorts/... or https://www.youtube.com/watch?v=..."
+                    placeholder="https://drive.google.com/file/d/.../view or https://youtube.com/shorts/..."
                     value={formData.videoUrl}
                     onChange={(e) => {
                       const nextUrl = e.target.value;
@@ -1314,8 +1315,13 @@ export default function AdminPage() {
                     }}
                     className="w-full px-3.5 py-2.5 rounded-xl border border-purple-200 text-sm focus:outline-none focus:ring-2 focus:ring-purple-600"
                   />
-                  <p className="text-[11px] text-slate-400 mt-1">
-                    Supports YouTube standard links, Shorts, Vimeo, or direct MP4 URLs. YouTube thumbnail auto-fills when empty.
+                  <p className="text-[11px] text-slate-500 mt-1">
+                    Supports Google Drive file links (<code>/file/d/.../view</code>), YouTube, Shorts, Vimeo, or direct MP4 URLs.
+                    {extractGoogleDriveFileId(formData.videoUrl) && (
+                      <span className="block text-purple-700 font-medium mt-0.5">
+                        Google Drive link detected — set Drive sharing to &ldquo;Anyone with the link&rdquo; (Viewer).
+                      </span>
+                    )}
                   </p>
                 </div>
               )}
