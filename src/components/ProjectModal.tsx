@@ -67,6 +67,9 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
   if (!project) return null;
 
   const isDirectVideo = project.videoUrl ? isDirectVideoFile(project.videoUrl) : false;
+  const isVerticalShort = Boolean(
+    project.videoUrl && /youtube\.com\/shorts\//i.test(project.videoUrl)
+  );
   const embedUrl = isDirectVideo ? project.videoUrl : getEmbedUrl(project.videoUrl);
 
   const getCategoryDetails = () => {
@@ -140,7 +143,13 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
           {/* Main Media Showcase */}
           {project.category === 'video-editing' ? (
             embedUrl ? (
-              <div className="relative w-full aspect-video rounded-2xl overflow-hidden bg-stone-950 shadow-lg border border-stone-800">
+              <div
+                className={`relative rounded-2xl overflow-hidden bg-stone-950 shadow-lg border border-stone-800 ${
+                  isVerticalShort
+                    ? 'w-full max-w-[320px] sm:max-w-[340px] aspect-[9/16] mx-auto'
+                    : 'w-full aspect-video'
+                }`}
+              >
                 {isDirectVideo ? (
                   <video
                     src={embedUrl}
