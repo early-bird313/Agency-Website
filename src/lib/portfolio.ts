@@ -151,6 +151,7 @@ export async function loadPortfolioProjectsWithMeta(): Promise<{
   source: PortfolioDataSource;
   supabaseEmpty: boolean;
   hasLegacyDemos: boolean;
+  supabaseError?: string;
 }> {
   let supabaseEmpty = false;
 
@@ -180,8 +181,26 @@ export async function loadPortfolioProjectsWithMeta(): Promise<{
           hasLegacyDemos: false,
         };
       }
+
+      if (error) {
+        console.warn('Supabase fetch error, using built-in defaults', error);
+        return {
+          items: INITIAL_PORTFOLIO_ITEMS,
+          source: 'default',
+          supabaseEmpty: false,
+          hasLegacyDemos: false,
+          supabaseError: `${error.message}${error.code ? ` [${error.code}]` : ''}`,
+        };
+      }
     } catch (err) {
-      console.warn('Supabase fetch failed, falling back to local storage', err);
+      console.warn('Supabase fetch failed, using built-in defaults', err);
+      return {
+        items: INITIAL_PORTFOLIO_ITEMS,
+        source: 'default',
+        supabaseEmpty: false,
+        hasLegacyDemos: false,
+        supabaseError: err instanceof Error ? err.message : 'Supabase connection error',
+      };
     }
   }
 

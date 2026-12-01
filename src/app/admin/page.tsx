@@ -181,6 +181,7 @@ export default function AdminPage() {
   const [hasLocalOverrides, setHasLocalOverrides] = useState(false);
   const [dataSource, setDataSource] = useState<PortfolioDataSource>('default');
   const [supabaseEmpty, setSupabaseEmpty] = useState(false);
+  const [supabaseReadError, setSupabaseReadError] = useState<string | null>(null);
   const [hasLegacyDemos, setHasLegacyDemos] = useState(false);
   const [syncingDb, setSyncingDb] = useState(false);
   const [statusNotice, setStatusNotice] = useState<string | null>(null);
@@ -233,6 +234,12 @@ export default function AdminPage() {
     setDataSource(result.source);
     setSupabaseEmpty(result.supabaseEmpty);
     setHasLegacyDemos(result.hasLegacyDemos);
+    setSupabaseReadError(result.supabaseError ?? null);
+    if (result.supabaseError) {
+      setStatusNotice(
+        `Supabase read error: ${result.supabaseError}. Run the SQL grants in supabase-schema.sql inside Supabase SQL Editor.`
+      );
+    }
     refreshLocalFlag();
     setLoadingProjects(false);
   }, [refreshLocalFlag]);
@@ -797,7 +804,11 @@ export default function AdminPage() {
               <h4 className="text-sm font-bold text-slate-900">
                 Storage &amp; Database:{' '}
                 {isSupabaseConfigured ? (
-                  dataSource === 'supabase' ? (
+                  supabaseReadError ? (
+                    <span className="text-red-600 font-semibold">
+                      Supabase Permission / Connection Error
+                    </span>
+                  ) : dataSource === 'supabase' ? (
                     <span className="text-emerald-600 font-semibold">
                       Supabase Connected (Live Database Active)
                     </span>
@@ -814,9 +825,11 @@ export default function AdminPage() {
               </h4>
               <p className="text-xs text-slate-500 mt-0.5">
                 {isSupabaseConfigured
-                  ? supabaseEmpty
-                    ? 'Your Supabase portfolio_projects table currently has 0 records. Click "Sync Defaults to Database" or "Add New Project" to store items in Supabase.'
-                    : 'Projects, thumbnails, and full homepage screenshots are stored and served live from Supabase.'
+                  ? supabaseReadError
+                    ? `Error: ${supabaseReadError} — Run supabase-schema.sql in Supabase SQL Editor to grant permissions.`
+                    : supabaseEmpty
+                      ? 'Your Supabase portfolio_projects table currently has 0 records. Click "Sync Defaults to Database" or "Add New Project" to store items in Supabase.'
+                      : 'Projects, thumbnails, and full homepage screenshots are stored and served live from Supabase.'
                   : 'Edits update /our-works & /our-works/website immediately on this browser. To sync globally across all devices, configure Supabase in .env.local.'}
               </p>
             </div>
