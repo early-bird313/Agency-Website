@@ -7,9 +7,11 @@ import { PortfolioItem, PortfolioCategory } from '@/types/portfolio';
 import { AGENCY_INFO } from '@/lib/constants';
 import {
   formatDisplayUrl,
-  loadPortfolioProjects,
+  isUuid,
+  loadPortfolioProjectsWithMeta,
   LOCAL_STORAGE_KEY,
   normalizeExternalUrl,
+  PortfolioDataSource,
   resetLocalPortfolioProjects,
   saveLocalPortfolioProjects,
 } from '@/lib/portfolio';
@@ -112,6 +114,24 @@ async function readFileAsSafeDataUrl(file: File, maxWidth: number): Promise<stri
   });
 }
 
+function buildSupabasePayload(project: PortfolioItem, includeFullScreenshot: boolean) {
+  const base = {
+    title: project.title,
+    category: project.category,
+    description: project.description,
+    image_url: project.imageUrl,
+    video_url: project.videoUrl || '',
+    live_demo_url: project.liveDemoUrl || '',
+    tags: project.tags,
+    client: project.client || '',
+    featured: Boolean(project.featured),
+  };
+
+  return includeFullScreenshot
+    ? { ...base, full_screenshot_url: project.fullScreenshotUrl || '' }
+    : base;
+}
+
 export default function AdminPage() {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [loginEmail, setLoginEmail] = useState('');
@@ -124,6 +144,9 @@ export default function AdminPage() {
   const [loadingProjects, setLoadingProjects] = useState(true);
   const [categoryFilter, setCategoryFilter] = useState<PortfolioCategory>('all');
   const [hasLocalOverrides, setHasLocalOverrides] = useState(false);
+  const [dataSource, setDataSource] = useState<PortfolioDataSource>('default');
+  const [supabaseEmpty, setSupabaseEmpty] = useState(false);
+  const [syncingDb, setSyncingDb] = useState(false);
   const [statusNotice, setStatusNotice] = useState<string | null>(null);
 
   // Modal state
@@ -135,6 +158,26 @@ export default function AdminPage() {
   const [saveSuccess, setSaveSuccess] = useState(false);
 
   useEffect(() => {
+    if (isSupabaseConfigured && supabase) {
+      let mounted = true;
+      supabase.auth.getSession().then(({ data }) => {
+        if (mounted) {
+          setIsAuthenticated(Boolean(data.session));
+        }
+      });
+
+      const {
+        data: { subscription },
+      } = supabase.auth.onAuthStateChange((_event, session) => {
+        setIsAuthenticated(Boolean(session));
+      });
+
+      return () => {
+        mounted = false;
+        subscription.unsubscribe();
+      };
+    }
+
     const session = sessionStorage.getItem('smartrise_admin_auth');
     if (session === 'true') {
       setIsAuthenticated(true);
@@ -149,8 +192,10 @@ export default function AdminPage() {
 
   const loadProjects = useCallback(async () => {
     setLoadingProjects(true);
-    const loaded = await loadPortfolioProjects();
-    setProjects(loaded);
+    const result = await loadPortfolioProjectsWithMeta();
+    setProjects(result.items);
+    setDataSource(result.source);
+    setSupabaseEmpty(result.supabaseEmpty);
     refreshLocalFlag();
     setLoadingProjects(false);
   }, [refreshLocalFlag]);
@@ -263,8 +308,12 @@ export default function AdminPage() {
         setFormData((prev) => ({ ...prev, [field]: data.publicUrl }));
         setUploadingField(null);
         return;
-      } catch (err) {
+      } catch (err: unknown) {
+        const msg = err instanceof Error ? err.message : 'Upload error';
         console.warn('Supabase upload failed, using browser image encoding', err);
+        setStatusNotice(
+          `Supabase Storage upload failed (${msg}). Verify the 'portfolio-images' bucket & policies in supabase-schema.sql.`
+        );
       }
     }
 
@@ -293,6 +342,48 @@ export default function AdminPage() {
     setProjects(updated);
     refreshLocalFlag();
     return true;
+  };
+
+  const insertItemsToSupabase = async (itemsToInsert: PortfolioItem[]): Promise<boolean> => {
+    if (!isSupabaseConfigured || !supabase || itemsToInsert.length === 0) {
+      return false;
+    }
+
+    const fullPayloads = itemsToInsert.map((item) => buildSupabasePayload(item, true));
+    const { error } = await supabase.from('portfolio_projects').insert(fullPayloads);
+
+    if (error) {
+      if (error.message?.includes('full_screenshot_url')) {
+        const basePayloads = itemsToInsert.map((item) => buildSupabasePayload(item, false));
+        const retry = await supabase.from('portfolio_projects').insert(basePayloads);
+        if (retry.error) throw retry.error;
+        setStatusNotice(
+          'Saved to Supabase, but your table is missing the full_screenshot_url column. Run the updated supabase-schema.sql in SQL Editor.'
+        );
+        return true;
+      }
+      throw error;
+    }
+
+    return true;
+  };
+
+  const handleSyncDefaultsToDatabase = async () => {
+    if (!isSupabaseConfigured || !supabase) return;
+    setSyncingDb(true);
+    setStatusNotice(null);
+    try {
+      await insertItemsToSupabase(projects);
+      await loadProjects();
+      setStatusNotice(
+        'Synced all portfolio items into Supabase database! You now have full cloud control.'
+      );
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : 'Unknown error';
+      setStatusNotice(`Failed to sync to Supabase: ${msg}`);
+    } finally {
+      setSyncingDb(false);
+    }
   };
 
   const handleSaveProject = async (e: React.FormEvent) => {
@@ -339,24 +430,10 @@ export default function AdminPage() {
 
     if (isSupabaseConfigured && supabase) {
       try {
-        const basePayload = {
-          title: newProject.title,
-          category: newProject.category,
-          description: newProject.description,
-          image_url: newProject.imageUrl,
-          video_url: newProject.videoUrl || '',
-          live_demo_url: newProject.liveDemoUrl || '',
-          tags: newProject.tags,
-          client: newProject.client || '',
-          featured: Boolean(newProject.featured),
-        };
+        const shouldUpdateExisting = Boolean(editingProject && isUuid(editingProject.id));
 
-        const fullPayload = {
-          ...basePayload,
-          full_screenshot_url: newProject.fullScreenshotUrl || '',
-        };
-
-        if (editingProject) {
+        if (shouldUpdateExisting) {
+          const fullPayload = buildSupabasePayload(newProject, true);
           const { error } = await supabase
             .from('portfolio_projects')
             .update(fullPayload)
@@ -366,7 +443,7 @@ export default function AdminPage() {
             if (error.message?.includes('full_screenshot_url')) {
               const retry = await supabase
                 .from('portfolio_projects')
-                .update(basePayload)
+                .update(buildSupabasePayload(newProject, false))
                 .eq('id', newProject.id);
               if (retry.error) throw retry.error;
               setStatusNotice(
@@ -377,30 +454,15 @@ export default function AdminPage() {
             }
           }
         } else {
-          const { error } = await supabase
-            .from('portfolio_projects')
-            .insert([fullPayload]);
-
-          if (error) {
-            if (error.message?.includes('full_screenshot_url')) {
-              const retry = await supabase
-                .from('portfolio_projects')
-                .insert([basePayload]);
-              if (retry.error) throw retry.error;
-              setStatusNotice(
-                'Saved project, but Supabase table is missing full_screenshot_url column. Run the updated supabase-schema.sql.'
-              );
-            } else {
-              throw error;
-            }
-          }
+          await insertItemsToSupabase([newProject]);
         }
+
         await loadProjects();
       } catch (err: unknown) {
         const msg = err instanceof Error ? err.message : 'Unknown error';
         console.error('Supabase save error:', err);
-        setStatusNotice(`Supabase save failed (${msg}). Saved locally in this browser instead.`);
-        if (!saveLocally(newProject)) return;
+        setFormError(`Failed to save to Supabase: ${msg}`);
+        return;
       }
     } else {
       if (!saveLocally(newProject)) return;
@@ -418,11 +480,28 @@ export default function AdminPage() {
 
     if (isSupabaseConfigured && supabase) {
       try {
-        await supabase.from('portfolio_projects').delete().eq('id', id);
+        if (!isUuid(id)) {
+          const remaining = projects.filter((p) => p.id !== id);
+          if (remaining.length > 0) {
+            await insertItemsToSupabase(remaining);
+            await loadProjects();
+            setStatusNotice('Moved remaining projects to Supabase database and removed the item.');
+          } else {
+            setStatusNotice(
+              'Database is still empty — add at least 1 project so the public site stops showing built-in defaults.'
+            );
+          }
+          return;
+        }
+
+        const { error } = await supabase.from('portfolio_projects').delete().eq('id', id);
+        if (error) throw error;
         await loadProjects();
         return;
-      } catch (e) {
-        console.warn('Supabase delete error', e);
+      } catch (err: unknown) {
+        const msg = err instanceof Error ? err.message : 'Delete failed';
+        setStatusNotice(`Failed to delete from Supabase: ${msg}`);
+        return;
       }
     }
 
@@ -622,9 +701,15 @@ export default function AdminPage() {
               <h4 className="text-sm font-bold text-slate-900">
                 Storage &amp; Database:{' '}
                 {isSupabaseConfigured ? (
-                  <span className="text-emerald-600 font-semibold">
-                    Supabase Connected (Live Global Sync)
-                  </span>
+                  dataSource === 'supabase' ? (
+                    <span className="text-emerald-600 font-semibold">
+                      Supabase Connected (Live Database Active)
+                    </span>
+                  ) : (
+                    <span className="text-amber-600 font-semibold">
+                      Supabase Connected (Table Empty — Showing Fallback Defaults)
+                    </span>
+                  )
                 ) : (
                   <span className="text-amber-600 font-semibold">
                     Local Browser Storage Mode
@@ -633,13 +718,26 @@ export default function AdminPage() {
               </h4>
               <p className="text-xs text-slate-500 mt-0.5">
                 {isSupabaseConfigured
-                  ? 'Projects, thumbnails, and full homepage screenshots sync live to all visitors via Supabase.'
+                  ? supabaseEmpty
+                    ? 'Your Supabase portfolio_projects table currently has 0 records. Click "Sync Defaults to Database" or "Add New Project" to store items in Supabase.'
+                    : 'Projects, thumbnails, and full homepage screenshots are stored and served live from Supabase.'
                   : 'Edits update /our-works & /our-works/website immediately on this browser. To sync globally across all devices, configure Supabase in .env.local.'}
               </p>
             </div>
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5 w-full lg:w-auto">
+            {isSupabaseConfigured && supabaseEmpty && (
+              <button
+                type="button"
+                onClick={handleSyncDefaultsToDatabase}
+                disabled={syncingDb}
+                className="inline-flex items-center justify-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs px-3.5 py-2.5 rounded-xl shadow-xs transition-colors disabled:opacity-60 cursor-pointer"
+              >
+                <Database className="w-3.5 h-3.5" />
+                <span>{syncingDb ? 'Syncing...' : 'Sync Defaults to Database'}</span>
+              </button>
+            )}
             {!isSupabaseConfigured && hasLocalOverrides && (
               <button
                 type="button"

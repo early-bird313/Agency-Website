@@ -57,11 +57,25 @@ export function normalizeExternalUrl(url?: string): string {
   return `https://${trimmed}`;
 }
 
+export type PortfolioDataSource = 'supabase' | 'local' | 'default';
+
 /**
- * Loads portfolio items from Supabase (if configured), localStorage fallback,
- * or default INITIAL_PORTFOLIO_ITEMS.
+ * Checks whether an ID is a valid PostgreSQL UUID string.
  */
-export async function loadPortfolioProjects(): Promise<PortfolioItem[]> {
+export function isUuid(id: string): boolean {
+  return /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id);
+}
+
+/**
+ * Loads portfolio items along with the active data source metadata.
+ */
+export async function loadPortfolioProjectsWithMeta(): Promise<{
+  items: PortfolioItem[];
+  source: PortfolioDataSource;
+  supabaseEmpty: boolean;
+}> {
+  let supabaseEmpty = false;
+
   if (isSupabaseConfigured && supabase) {
     try {
       const { data, error } = await supabase
@@ -69,8 +83,20 @@ export async function loadPortfolioProjects(): Promise<PortfolioItem[]> {
         .select('*')
         .order('created_at', { ascending: false });
 
-      if (!error && data && data.length > 0) {
-        return (data as SupabasePortfolioRow[]).map(mapRowToPortfolioItem);
+      if (!error && data) {
+        if (data.length > 0) {
+          return {
+            items: (data as SupabasePortfolioRow[]).map(mapRowToPortfolioItem),
+            source: 'supabase',
+            supabaseEmpty: false,
+          };
+        }
+        supabaseEmpty = true;
+        return {
+          items: INITIAL_PORTFOLIO_ITEMS,
+          source: 'default',
+          supabaseEmpty: true,
+        };
       }
     } catch (err) {
       console.warn('Supabase fetch failed, falling back to local storage', err);
@@ -83,7 +109,11 @@ export async function loadPortfolioProjects(): Promise<PortfolioItem[]> {
       if (local !== null) {
         const parsed: unknown = JSON.parse(local);
         if (Array.isArray(parsed)) {
-          return parsed as PortfolioItem[];
+          return {
+            items: parsed as PortfolioItem[],
+            source: 'local',
+            supabaseEmpty,
+          };
         }
       }
     } catch {
@@ -91,7 +121,20 @@ export async function loadPortfolioProjects(): Promise<PortfolioItem[]> {
     }
   }
 
-  return INITIAL_PORTFOLIO_ITEMS;
+  return {
+    items: INITIAL_PORTFOLIO_ITEMS,
+    source: 'default',
+    supabaseEmpty,
+  };
+}
+
+/**
+ * Loads portfolio items from Supabase (if configured), localStorage fallback,
+ * or default INITIAL_PORTFOLIO_ITEMS.
+ */
+export async function loadPortfolioProjects(): Promise<PortfolioItem[]> {
+  const result = await loadPortfolioProjectsWithMeta();
+  return result.items;
 }
 
 /**
