@@ -34,7 +34,7 @@ export const INITIAL_PORTFOLIO_ITEMS: PortfolioItem[] = [
     description:
       'High-retention vertical short-form Reel combining clean motion framing, brand trust callouts, and crisp visual storytelling for social media.',
     imageUrl: '/portfolio/video-veteran-reel.jpg',
-    videoUrl: 'https://youtube.com/shorts/NoCUKNWh3WI',
+    videoUrl: 'https://drive.google.com/file/d/1YF6IuvmQhHj_TvKhd1UTlwaU-U9a6L1h/view?usp=sharing',
     tags: [],
     createdAt: '2026-12-01',
     featured: true,
