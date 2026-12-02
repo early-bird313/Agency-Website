@@ -2,7 +2,7 @@
 
 **Target Codebase:** SmartRise Studio Portfolio Platform  
 **Target Audience:** Autonomous Coding Agents, Subagents, and Human Engineers  
-**Operating Environment:** Windows PowerShell / Node.js 18+ / Next.js 14 (App Router)
+**Operating Environment:** Windows PowerShell / Node.js 18+ / Next.js 14 (Static Export) + Cloudflare Pages Functions + Cloudflare D1
 
 ---
 
@@ -10,21 +10,27 @@
 
 1. **Protect Brand Alignment Above All Else:**
    * Primary Background: Warm cream/off-white (`#FAF8F5`). Do not switch the body background to stark `#FFFFFF` or generic gray.
-   * Primary Brand Blue: Royal Electric Blue (`#1D4ED8` to `#2563EB`, accent `#3B82F6`).
-   * Primary Dark: Midnight Navy (`#0A1128` / `#0B132B`).
-   * Never introduce random color palettes (e.g. orange, magenta, brown) that clash with the agency brand identity.
+   * Primary Brand Blue: Royal Electric Blue (`#044DF2`, `#1D4ED8` to `#2563EB`, accent `#1D6BFF` / `#3B82F6`).
+   * Primary Dark: Deep Navy (`#070D1E` / `#07132B` / `#0B132B`).
+   * Never introduce random color palettes that clash with the agency brand identity.
 
-2. **Respect the Specific Design Decisions:**
-   * **Hero Banners:** Always maintain the 3K master banner ratio (`3168 x 1344` or `aspect-[3168/1344]`). Do not hardcode fixed pixel heights that cause text cropping when zoomed in/out.
-   * **Navbar:** Do NOT add an Admin Shield icon to the public navigation bar. The Admin Dashboard is reached directly via `/admin`.
-   * **CTA Section:** "Create, Grow, Succeed." must be in bold, high-contrast BLACK font (`text-stone-950 font-black`) directly on the `#FAF8F5` background, with NO dark card shape underneath it. Only the form card on the right gets the glowing brand-blue background.
-   * **Audit Form:** Must contain only 3 fields: Name, Email, and Message/What to audit. Do NOT re-add removed subtexts ("Takes 30 seconds..." or "zero spam").
-   * **Footer:** Must be enclosed in a floating background shape card (`rounded-[28px] sm:rounded-[36px] bg-white border border-stone-200/90 shadow-sm`) matching the Graphy minimal reference.
+2. **Respect Specific Design Decisions:**
+   * **Navbar:** Centered floating white pill navbar. Do **NOT** add an Admin Shield icon to the public navigation bar. Admin is accessed directly at `/admin`.
+   * **Hero Banners:** Maintain the `aspect-[3168/1344]` ratio. Do not hardcode fixed pixel heights that crop banner copy.
+   * **CTA Section:** `"Create, Grow, Succeed."` must stay in bold black font (`text-stone-950 font-black`) directly on `#FAF8F5` with NO dark card behind it.
+   * **Audit Form:** Keep only 3 fields (`Your Name`, `Your Email`, `What to audit / Message`) without extra clutter subtexts.
+   * **Our Works Cards (`PortfolioSection.tsx`):** Keep Website and Video cards minimal (clean thumbnail + title + subtitle/description only; no browser chrome dots, client pills, or hashtag rows). No `ContactSection` at the bottom of `/our-works` or `/services`.
+   * **Video Lightbox (`ProjectModal.tsx`):** Full-viewport clean player without header badges or WhatsApp footer bars; preserve `9:16` vs `16:9` aspect fitting.
+   * **Footer:** Dark `#070D1E` floating rounded card (`rounded-[28px] sm:rounded-[36px]`) matching the Process card.
 
-3. **PowerShell CLI Syntax Rule (Windows):**
-   * This project runs on Windows PowerShell.
-   * **NEVER** chain commands with `&&` in PowerShell (it causes syntax/parse errors).
-   * **ALWAYS** chain dependent commands with `;` (e.g., `git add . ; git commit -m "..."`).
+3. **PowerShell & Build CLI Rules (Windows):**
+   * **NEVER** chain commands with `&&` in PowerShell (use `;` or `if ($LASTEXITCODE -eq 0)`).
+   * In restricted execution-policy environments, invoke `npm.cmd` and `npx.cmd` instead of `npm`/`npx`.
+   * Verify TypeScript & build with `npx.cmd tsc --noEmit` and `npm.cmd run build` before committing/pushing.
+
+4. **Security & Secrets Hygiene:**
+   * Never commit `.env.local`, GitHub tokens, `ADMIN_PASSWORD`, or `AUTH_SECRET` to Git.
+   * Keep `functions/` completely self-contained (Web APIs + Web Crypto only; no Node-only APIs or `@/` imports so Cloudflare Pages Functions compile cleanly).
 
 ---
 
@@ -32,126 +38,118 @@
 
 ```
 Portfolio/
+├── d1-schema.sql                  # Cloudflare D1 (SQLite) table & index schema
+├── functions/                     # Cloudflare Pages Functions (API & R2 Media)
+│   ├── lib/
+│   │   ├── types.ts               # D1, R2, Env & PagesContext TypeScript interfaces
+│   │   ├── db.ts                  # D1 table auto-init, row mapper, validation
+│   │   └── auth.ts                # HMAC-SHA256 HttpOnly cookie auth helpers
+│   └── api/
+│       ├── auth.ts                # GET/POST/DELETE /api/auth (Admin login/logout/status)
+│       ├── projects.ts            # GET/POST/PUT/DELETE /api/projects (D1 CRUD)
+│       ├── upload.ts              # POST /api/upload (R2 media upload when bound)
+│       └── media/[key].ts         # GET /api/media/:key (serves R2 assets)
 ├── public/
-│   ├── banners/              # Master 3K hero banners (3168x1344)
-│   ├── images/               # Agency logo (logo.jpg), branding assets
-│   ├── portfolio/            # Sample images and vector graphics
-│   └── favicon.ico
+│   ├── banners/                   # Hero banners (3168x1344)
+│   ├── images/                    # Agency logos (logo.jpg, logo-mark.png)
+│   ├── portfolio/                 # Real work thumbnails, screenshots, graphics
+│   └── favicon.ico / *.png        # Rounded-square SmartRise Studio icons
 ├── src/
 │   ├── app/
-│   │   ├── globals.css       # Global styles, Tailwind base & utility overrides
-│   │   ├── layout.tsx        # Root layout, fonts, metadata
-│   │   ├── page.tsx          # Main Homepage (Hero, Featured Works, Process, CTA)
-│   │   ├── services/page.tsx # Detailed services breakdown page
-│   │   ├── our-works/page.tsx# Filterable portfolio & gallery page
-│   │   ├── about/page.tsx    # Agency story, mission, metrics
-│   │   ├── contact/page.tsx  # Extended contact form & contact details
-│   │   └── admin/page.tsx    # Admin dashboard (CRUD portfolio manager)
+│   │   ├── globals.css            # Global styles, Geist & Inter imports, #FAF8F5 base
+│   │   ├── layout.tsx             # Root layout & icon/OpenGraph metadata
+│   │   ├── page.tsx               # Homepage (Hero, Featured Works, Process, Audit CTA)
+│   │   ├── services/page.tsx      # Two-tone split Services cards
+│   │   ├── our-works/page.tsx     # Portfolio showcase page
+│   │   ├── our-works/website/page.tsx # Dedicated full-page website preview & live link
+│   │   ├── about/page.tsx         # About page wrapper
+│   │   ├── contact/page.tsx       # Direct WhatsApp / Facebook / Email contact page
+│   │   └── admin/page.tsx         # Admin dashboard (D1/R2 + local dev fallback)
 │   ├── components/
-│   │   ├── Navbar.tsx        # Sticky header navigation (responsive)
-│   │   ├── Footer.tsx        # Minimal Graphy-style floating card footer
-│   │   ├── HeroBannerSlider.tsx # Full-width 3K rotational hero slider
-│   │   ├── PortfolioSection.tsx # Filterable portfolio grid
-│   │   └── ProjectModal.tsx  # Lightbox preview modal (Image / Video / Web)
+│   │   ├── Navbar.tsx             # Floating pill header navigation
+│   │   ├── Footer.tsx             # Dark navy floating card footer
+│   │   ├── HeroBannerSlider.tsx   # Full-width hero slider
+│   │   ├── PortfolioSection.tsx   # Portfolio rows & card renderers
+│   │   ├── PortfolioMarqueeRow.tsx# Static grid (1-2 items) or infinite marquee (3+ items)
+│   │   ├── ProjectModal.tsx       # Full-viewport video lightbox & graphic modal
+│   │   ├── AboutSection.tsx       # Story, partner, mission & vision sections
+│   │   └── ContactSection.tsx     # 3-card direct contact section
 │   ├── lib/
-│   │   ├── constants.ts      # Agency contact info, WhatsApp number, initial items
-│   │   └── supabase.ts       # Supabase client initializer
+│   │   ├── constants.ts           # AGENCY_INFO & default INITIAL_PORTFOLIO_ITEMS
+│   │   └── portfolio.ts           # D1 API client, local fallback, URL & YouTube/Drive helpers
 │   └── types/
-│       └── portfolio.ts      # TypeScript interfaces (PortfolioItem, Category, etc.)
-├── spec.md                   # Full product & technical specification
-├── agent.md                  # This playbook
-├── README.md                 # Project README for human developers
-├── supabase-schema.sql       # PostgreSQL schema for Supabase
-└── package.json              # Project dependencies and npm scripts
+│       └── portfolio.ts           # PortfolioItem & PortfolioCategory TypeScript types
+├── spec.md                        # Product & technical specification
+├── agent.md                       # This playbook
+├── README.md                      # Human developer & deployment guide
+└── package.json                   # Project dependencies & scripts
 ```
 
 ---
 
 ## 3. Coding Standards & Conventions
 
-### 3.1 Next.js App Router Rules
-* Every client-interactive component (using `useState`, `useEffect`, or browser APIs like `window.open`) **MUST** start with `'use client';` at line 1.
-* Use `next/image` for all raster images. Always provide `alt`, and use `fill` with a parent `relative` container or explicit `width` and `height`.
-* Use `next/link` for internal routing (`href="/services"`).
-* External links must specify `target="_blank"` and `rel="noopener noreferrer"`.
+### 3.1 Next.js Static Export (`output: 'export'`)
+* Every client-interactive component (`useState`, `useEffect`, `window`, `fetch` mutations) **MUST** start with `'use client';` at line 1.
+* `next.config.mjs` sets `output: 'export'` and `images: { unoptimized: true }` — do not introduce dynamic server components or `next/headers` inside `src/app/`.
+* All server-side API routes belong under `functions/api/` (Cloudflare Pages Functions), never under `src/app/api/`.
+* Use `next/link` for internal routing and `target="_blank" rel="noopener noreferrer"` for external URLs.
 
 ### 3.2 TypeScript Conventions
-* Strict mode is enabled (`"strict": true` in `tsconfig.json`).
-* Never use `any` when defining props or state.
-* Core data types are centralized in `src/types/portfolio.ts`:
+* Strict mode (`"strict": true`) is enabled across `src/` and `functions/`.
+* Never use `any` in props, state, or API handlers; use typed interfaces or `unknown` with narrowing.
+* Core data model (`src/types/portfolio.ts`):
   ```typescript
-  export type ServiceCategory = 'graphic-design' | 'video-editing' | 'web-development' | 'digital-marketing';
+  export type PortfolioCategory = 'all' | 'graphic-design' | 'video-editing' | 'web-development';
 
   export interface PortfolioItem {
     id: string;
     title: string;
-    category: ServiceCategory;
+    category: 'graphic-design' | 'video-editing' | 'web-development';
     description: string;
     imageUrl: string;
+    fullScreenshotUrl?: string;
     videoUrl?: string;
     liveDemoUrl?: string;
     tags: string[];
     client?: string;
-    createdAt: string;
+    createdAt?: string;
     featured?: boolean;
   }
   ```
 
-### 3.3 Tailwind CSS Guidelines
-* Do NOT invent arbitrary color classes like `bg-[#012345]` unless matching the brand palette.
-* Standard palette mapping:
-  * Off-white background: `bg-[#FAF8F5]`
-  * Border lines: `border-[#E8E2D8]` or `border-stone-200`
-  * Text primary: `text-stone-900` or `text-stone-950`
-  * Text secondary: `text-stone-600` or `text-stone-500`
-  * Brand Blue: `bg-blue-600 hover:bg-blue-700 text-white`
-  * Brand Glowing Form: `bg-gradient-to-br from-[#1E40AF] via-[#1D4ED8] to-[#0F1E4A] border-2 border-blue-400/60 shadow-[0_0_50px_rgba(37,99,235,0.45)]`
-* Mobile-first responsive prefixes: `sm:` (640px), `md:` (768px), `lg:` (1024px), `xl:` (1280px).
+### 3.3 Cloudflare D1 & Local Fallback Rules
+* Public portfolio views (`PortfolioSection.tsx`, `our-works/website/page.tsx`) must always load via `loadPortfolioProjects()` / `loadPortfolioProjectsWithMeta()` from `@/lib/portfolio`.
+* When `/api/projects` is available (Cloudflare Pages):
+  * `200` with items -> render D1 rows (passing through `reconcileLegacyDemos`).
+  * `200` with `[]` -> fall back to `INITIAL_PORTFOLIO_ITEMS` until items are synced/added in `/admin`.
+  * `503` / `500` -> return `INITIAL_PORTFOLIO_ITEMS` + `dbError` (do **not** fall back to stale `localStorage`).
+* When `/api/projects` is unavailable (`404` during local `next dev`):
+  * Gracefully fall back to `localStorage` (`smartrise_portfolio_items`) and `INITIAL_PORTFOLIO_ITEMS`.
+
+### 3.4 Media URL Helpers (`src/lib/portfolio.ts`)
+* Reuse `normalizeExternalUrl()`, `extractYouTubeId()`, `getYouTubeThumbnailUrl()`, `extractGoogleDriveFileId()`, and `buildWhatsAppUrl()` rather than duplicating URL parsing.
 
 ---
 
-## 4. WhatsApp Message Helper Logic
+## 4. QA Verification Checklist for Agents
 
-Always import or utilize `buildWhatsAppUrl()` to ensure consistent message formatting and correct country code routing (`+880` for Bangladesh):
-
-```typescript
-import { AGENCY_INFO } from '@/lib/constants';
-
-export function buildWhatsAppUrl(message: string): string {
-  const cleanPhone = (AGENCY_INFO.whatsappNumber || '01304630918').replace(/^0+/, '');
-  return `https://wa.me/88${cleanPhone}?text=${encodeURIComponent(
-    `Hello SmartRise Studio! ${message}`
-  )}`;
-}
-```
+1. **Type & Production Build Check:** Run `npx.cmd tsc --noEmit` and `npm.cmd run build` (must generate all 10 static routes cleanly and compile `functions/**/*.ts` with 0 errors).
+2. **Visual & Responsive Verification:** Check desktop (`1280px+`) and mobile (`390px`) for zero horizontal overflow, proper `9:16` / `16:9` video modal fitting, and clean `#FAF8F5` card alignment.
+3. **Admin & D1 Verification:**
+   * Locally (`next dev`): test `/admin` login (`smartrise2026`), add/edit/delete, and `Reset Defaults`.
+   * Live (Cloudflare Pages): verify `DB` binding in `/api/auth`, test `Sync Defaults to Database`, CRUD mutations, and verify `/our-works` updates across devices.
+4. **Git Hygiene:** Check `git status` and commit using conventional prefixes (`feat:`, `fix:`, `style:`, `docs:`, `refactor:`).
 
 ---
 
-## 5. QA Verification Checklist for Agents
-
-When making edits or adding features, execute the following verification steps:
-1. **Compilation Check:** Test with `Invoke-WebRequest -Uri "http://localhost:3000"` to confirm HTTP 200 without build or syntax errors.
-2. **Visual Verification (Browser Subagent):**
-   * Delegate a quick check to the `browser` subagent (`Model: "flash"`).
-   * Ensure desktop (`1280px`+) and mobile (`390px`) views do not suffer from horizontal overflow.
-   * Confirm the 3K hero banners scale proportionally without clipping.
-   * Verify that "Create, Grow, Succeed." is rendered in black font with no background shape box.
-   * Verify that the footer is rendered as a rounded floating card.
-3. **Admin Verification:**
-   * Test `/admin` with local passcode `smartrise2026`.
-   * Confirm that adding, editing, or deleting items updates the portfolio state.
-4. **Git Hygiene:**
-   * Always check `git status`.
-   * Commit with clear, conventional commit messages: `feat:`, `fix:`, `style:`, `refactor:`.
-
----
-
-## 6. Common Pitfalls & Solutions
+## 5. Common Pitfalls & Solutions
 
 | Issue | Cause | Solution |
 | :--- | :--- | :--- |
-| **PowerShell `&&` Error** | The token `&&` is not valid in PowerShell 5.1 | Replace with `;` (e.g., `git add . ; git commit -m "..."`) |
-| **Hero Banner Crop** | Hardcoding fixed heights like `h-[600px]` | Use dynamic aspect ratio `aspect-[3168/1344]` with `w-full h-auto` |
-| **Duplicate Footers** | Defining an inline `function Footer()` in `page.tsx` | Always import `Footer` from `@/components/Footer` |
-| **Supabase Not Configured** | Missing `.env.local` keys | Component must gracefully fall back to `localStorage` and `INITIAL_PORTFOLIO_ITEMS` |
-| **Broken WhatsApp Redirect** | Using unencoded query strings | Always encode with `encodeURIComponent(message)` |
+| **PowerShell `&&` Error** | `&&` is unsupported in PowerShell 5.1 | Use `;` or `if ($LASTEXITCODE -eq 0)` |
+| **PowerShell `npm.ps1` Blocked** | Execution policy disables `.ps1` wrappers | Run `npm.cmd` and `npx.cmd` |
+| **D1 Binding Missing (`503`)** | Cloudflare Pages lacks `DB` binding | Bind your D1 database as `DB` in **Pages > Settings > Functions > Bindings** and redeploy |
+| **Local `next dev` has no `/api/*`** | `next dev` does not execute `functions/` | App falls back to `localStorage`; use `npx wrangler pages dev out` to test D1 locally |
+| **Hero Banner Crop** | Fixed pixel heights on slider | Always keep `aspect-[3168/1344]` with `w-full h-auto` |
+| **Google Drive Video Won't Play** | File is private or folder link used | Share individual file (`/file/d/.../view`) as **"Anyone with the link" (Viewer)** |

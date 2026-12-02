@@ -13,12 +13,11 @@ import {
   loadPortfolioProjectsWithMeta,
   LOCAL_STORAGE_KEY,
   normalizeExternalUrl,
+  PORTFOLIO_UPDATED_EVENT,
   PortfolioDataSource,
-  REMOVED_DEMO_IMAGE_PATHS,
   resetLocalPortfolioProjects,
   saveLocalPortfolioProjects,
 } from '@/lib/portfolio';
-import { supabase, isSupabaseConfigured } from '@/lib/supabase';
 import {
   Shield,
   Plus,
@@ -57,6 +56,14 @@ interface ProjectFormState {
   featured: boolean;
 }
 
+interface AuthStatusResponse {
+  authenticated?: boolean;
+  d1Configured?: boolean;
+  r2Configured?: boolean;
+  passwordConfigured?: boolean;
+  emailRequired?: boolean;
+}
+
 const EMPTY_FORM: ProjectFormState = {
   title: '',
   category: 'web-development',
@@ -87,7 +94,7 @@ function readFileAsDataUrl(file: File): Promise<string> {
 
 async function readFileAsSafeDataUrl(file: File, maxWidth: number): Promise<string> {
   const rawDataUrl = await readFileAsDataUrl(file);
-  if (file.type === 'image/svg+xml' || file.size <= 350_000) {
+  if (file.type === 'image/svg+xml' || file.size <= 280_000) {
     return rawDataUrl;
   }
 
@@ -107,7 +114,7 @@ async function readFileAsSafeDataUrl(file: File, maxWidth: number): Promise<stri
           return;
         }
         ctx.drawImage(img, 0, 0, targetWidth, targetHeight);
-        resolve(canvas.toDataURL('image/jpeg', 0.84));
+        resolve(canvas.toDataURL('image/jpeg', 0.8));
       } catch {
         resolve(rawDataUrl);
       }
@@ -120,59 +127,27 @@ async function readFileAsSafeDataUrl(file: File, maxWidth: number): Promise<stri
 function getErrorMessage(err: unknown): string {
   if (err instanceof Error) return err.message;
   if (err && typeof err === 'object') {
-    const obj = err as {
-      message?: unknown;
-      details?: unknown;
-      hint?: unknown;
-      code?: unknown;
-    };
-    const parts = [obj.message, obj.details, obj.hint].filter(
-      (v): v is string => typeof v === 'string' && v.trim().length > 0
-    );
-    if (parts.length > 0) {
-      const code = typeof obj.code === 'string' && obj.code ? ` [${obj.code}]` : '';
-      return `${parts.join(' — ')}${code}`;
-    }
+    const obj = err as { error?: unknown; message?: unknown };
+    if (typeof obj.error === 'string' && obj.error.trim()) return obj.error;
+    if (typeof obj.message === 'string' && obj.message.trim()) return obj.message;
   }
   return String(err || 'Unknown error');
 }
 
-function isMissingColumnError(
-  err: { message?: string | null; details?: string | null; code?: string | null },
-  columnName: string
-): boolean {
-  const combined = `${err.message ?? ''} ${err.details ?? ''}`.toLowerCase();
-  return (
-    combined.includes(columnName.toLowerCase()) ||
-    err.code === 'PGRST204' ||
-    err.code === '42703'
-  );
-}
-
-function buildSupabasePayload(project: PortfolioItem, includeFullScreenshot: boolean) {
-  const base = {
-    title: project.title,
-    category: project.category,
-    description: project.description,
-    image_url: project.imageUrl,
-    video_url: project.videoUrl || '',
-    live_demo_url: project.liveDemoUrl || '',
-    tags: project.tags,
-    client: project.client || '',
-    featured: Boolean(project.featured),
-  };
-
-  return includeFullScreenshot
-    ? { ...base, full_screenshot_url: project.fullScreenshotUrl || '' }
-    : base;
-}
-
 export default function AdminPage() {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [checkingAuth, setCheckingAuth] = useState(true);
   const [loginEmail, setLoginEmail] = useState('');
   const [loginPassword, setLoginPassword] = useState('');
   const [authError, setAuthError] = useState('');
   const [authLoading, setAuthLoading] = useState(false);
+
+  // Backend capabilities (Cloudflare D1 / R2 vs Local Dev fallback)
+  const [d1ApiAvailable, setD1ApiAvailable] = useState(false);
+  const [d1Configured, setD1Configured] = useState(false);
+  const [r2Configured, setR2Configured] = useState(false);
+  const [passwordConfigured, setPasswordConfigured] = useState(false);
+  const [emailRequired, setEmailRequired] = useState(false);
 
   // Projects list & filtering
   const [projects, setProjects] = useState<PortfolioItem[]>([]);
@@ -180,8 +155,8 @@ export default function AdminPage() {
   const [categoryFilter, setCategoryFilter] = useState<PortfolioCategory>('all');
   const [hasLocalOverrides, setHasLocalOverrides] = useState(false);
   const [dataSource, setDataSource] = useState<PortfolioDataSource>('default');
-  const [supabaseEmpty, setSupabaseEmpty] = useState(false);
-  const [supabaseReadError, setSupabaseReadError] = useState<string | null>(null);
+  const [dbEmpty, setDbEmpty] = useState(false);
+  const [dbError, setDbError] = useState<string | null>(null);
   const [hasLegacyDemos, setHasLegacyDemos] = useState(false);
   const [syncingDb, setSyncingDb] = useState(false);
   const [statusNotice, setStatusNotice] = useState<string | null>(null);
@@ -195,30 +170,37 @@ export default function AdminPage() {
   const [saveSuccess, setSaveSuccess] = useState(false);
 
   useEffect(() => {
-    if (isSupabaseConfigured && supabase) {
-      let mounted = true;
-      supabase.auth.getSession().then(({ data }) => {
-        if (mounted) {
-          setIsAuthenticated(Boolean(data.session));
+    let mounted = true;
+    async function initAuth() {
+      try {
+        const res = await fetch('/api/auth', { cache: 'no-store' });
+        if (res.ok) {
+          const data = (await res.json()) as AuthStatusResponse;
+          if (!mounted) return;
+          setD1ApiAvailable(true);
+          setD1Configured(Boolean(data.d1Configured));
+          setR2Configured(Boolean(data.r2Configured));
+          setPasswordConfigured(Boolean(data.passwordConfigured));
+          setEmailRequired(Boolean(data.emailRequired));
+          setIsAuthenticated(Boolean(data.authenticated));
+          setCheckingAuth(false);
+          return;
         }
-      });
+      } catch {
+        // Local next dev without Cloudflare Functions
+      }
 
-      const {
-        data: { subscription },
-      } = supabase.auth.onAuthStateChange((_event, session) => {
-        setIsAuthenticated(Boolean(session));
-      });
-
-      return () => {
-        mounted = false;
-        subscription.unsubscribe();
-      };
+      if (!mounted) return;
+      setD1ApiAvailable(false);
+      const localSession = sessionStorage.getItem('smartrise_admin_auth');
+      setIsAuthenticated(localSession === 'true');
+      setCheckingAuth(false);
     }
 
-    const session = sessionStorage.getItem('smartrise_admin_auth');
-    if (session === 'true') {
-      setIsAuthenticated(true);
-    }
+    initAuth();
+    return () => {
+      mounted = false;
+    };
   }, []);
 
   const refreshLocalFlag = useCallback(() => {
@@ -232,13 +214,11 @@ export default function AdminPage() {
     const result = await loadPortfolioProjectsWithMeta();
     setProjects(result.items);
     setDataSource(result.source);
-    setSupabaseEmpty(result.supabaseEmpty);
+    setDbEmpty(result.dbEmpty);
     setHasLegacyDemos(result.hasLegacyDemos);
-    setSupabaseReadError(result.supabaseError ?? null);
-    if (result.supabaseError) {
-      setStatusNotice(
-        `Supabase read error: ${result.supabaseError}. Run the SQL grants in supabase-schema.sql inside Supabase SQL Editor.`
-      );
+    setDbError(result.dbError ?? null);
+    if (result.dbError) {
+      setStatusNotice(`Cloudflare D1 error: ${result.dbError}`);
     }
     refreshLocalFlag();
     setLoadingProjects(false);
@@ -255,31 +235,44 @@ export default function AdminPage() {
     setAuthLoading(true);
     setAuthError('');
 
-    if (isSupabaseConfigured && supabase) {
+    if (d1ApiAvailable) {
       try {
-        const { error } = await supabase.auth.signInWithPassword({
-          email: loginEmail,
-          password: loginPassword,
+        const res = await fetch('/api/auth', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            email: loginEmail,
+            password: loginPassword,
+          }),
         });
-        if (error) {
-          setAuthError(error.message);
+        const data = (await res.json().catch(() => ({}))) as AuthStatusResponse & {
+          error?: string;
+        };
+        if (!res.ok) {
+          setAuthError(data.error || 'Authentication failed.');
           setAuthLoading(false);
           return;
         }
+        setD1Configured(Boolean(data.d1Configured));
+        setR2Configured(Boolean(data.r2Configured));
+        setPasswordConfigured(Boolean(data.passwordConfigured));
+        setEmailRequired(Boolean(data.emailRequired));
+        setIsAuthenticated(true);
+        setAuthLoading(false);
+        return;
       } catch (err: unknown) {
-        setAuthError(
-          err instanceof Error ? err.message : 'Supabase authentication failed'
-        );
+        setAuthError(getErrorMessage(err));
         setAuthLoading(false);
         return;
       }
-    } else {
-      const demoPass = process.env.NEXT_PUBLIC_ADMIN_DEMO_PASSWORD || 'smartrise2026';
-      if (loginPassword !== demoPass && loginPassword !== 'admin123') {
-        setAuthError('Incorrect password. (Default demo password is: smartrise2026)');
-        setAuthLoading(false);
-        return;
-      }
+    }
+
+    // Local next dev fallback mode
+    const demoPass = process.env.NEXT_PUBLIC_ADMIN_DEMO_PASSWORD || 'smartrise2026';
+    if (loginPassword !== demoPass && loginPassword !== 'admin123') {
+      setAuthError('Incorrect password. (Default local passcode is: smartrise2026)');
+      setAuthLoading(false);
+      return;
     }
 
     sessionStorage.setItem('smartrise_admin_auth', 'true');
@@ -288,11 +281,17 @@ export default function AdminPage() {
   };
 
   const handleLogout = async () => {
-    if (isSupabaseConfigured && supabase) {
-      await supabase.auth.signOut();
+    if (d1ApiAvailable) {
+      await fetch('/api/auth', { method: 'DELETE' }).catch(() => {});
     }
     sessionStorage.removeItem('smartrise_admin_auth');
     setIsAuthenticated(false);
+  };
+
+  const handleSessionExpired = () => {
+    setIsAuthenticated(false);
+    setIsModalOpen(false);
+    setAuthError('Your admin session expired. Please sign in again.');
   };
 
   const openModal = (project?: PortfolioItem) => {
@@ -333,40 +332,41 @@ export default function AdminPage() {
     setUploadingField(field);
     setFormError('');
 
-    if (isSupabaseConfigured && supabase) {
+    if (d1ApiAvailable && r2Configured) {
       try {
-        const fileExt = file.name.split('.').pop() || 'jpg';
-        const fileName = `${Date.now()}-${Math.random().toString(36).substring(2)}.${fileExt}`;
-        const filePath = `uploads/${fileName}`;
-
-        const { error: uploadError } = await supabase.storage
-          .from('portfolio-images')
-          .upload(filePath, file);
-
-        if (uploadError) throw uploadError;
-
-        const { data } = supabase.storage
-          .from('portfolio-images')
-          .getPublicUrl(filePath);
-
-        setFormData((prev) => ({ ...prev, [field]: data.publicUrl }));
-        setUploadingField(null);
-        return;
-      } catch (err: unknown) {
-        const msg = err instanceof Error ? err.message : 'Upload error';
-        console.warn('Supabase upload failed, using browser image encoding', err);
+        const body = new FormData();
+        body.append('file', file);
+        const res = await fetch('/api/upload', { method: 'POST', body });
+        if (res.status === 401) {
+          setUploadingField(null);
+          handleSessionExpired();
+          return;
+        }
+        const data = (await res.json().catch(() => ({}))) as {
+          url?: string;
+          error?: string;
+        };
+        if (res.ok && data.url) {
+          setFormData((prev) => ({ ...prev, [field]: data.url! }));
+          setUploadingField(null);
+          return;
+        }
         setStatusNotice(
-          `Supabase Storage upload failed (${msg}). Verify the 'portfolio-images' bucket & policies in supabase-schema.sql.`
+          `R2 upload fallback (${data.error || 'upload error'}). Saved compressed image instead.`
+        );
+      } catch (err) {
+        setStatusNotice(
+          `R2 upload fallback (${getErrorMessage(err)}). Saved compressed image instead.`
         );
       }
     }
 
     try {
-      const maxWidth = field === 'fullScreenshotUrl' ? 1280 : 1000;
+      const maxWidth = field === 'fullScreenshotUrl' ? 1080 : 900;
       const encoded = await readFileAsSafeDataUrl(file, maxWidth);
       setFormData((prev) => ({ ...prev, [field]: encoded }));
     } catch (err) {
-      setFormError(err instanceof Error ? err.message : 'Failed to process image.');
+      setFormError(getErrorMessage(err));
     } finally {
       setUploadingField(null);
     }
@@ -388,86 +388,69 @@ export default function AdminPage() {
     return true;
   };
 
-  const ensureSupabaseSession = async (): Promise<boolean> => {
-    if (!supabase) return false;
-    const { data, error } = await supabase.auth.getSession();
-    if (error || !data.session) {
-      setIsAuthenticated(false);
-      setAuthError('Your admin session expired. Please sign in again.');
-      return false;
-    }
-    return true;
-  };
+  const insertItemsToD1 = async (itemsToInsert: PortfolioItem[]) => {
+    const res = await fetch('/api/projects', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ items: itemsToInsert }),
+    });
 
-  const insertItemsToSupabase = async (itemsToInsert: PortfolioItem[]): Promise<boolean> => {
-    if (!isSupabaseConfigured || !supabase || itemsToInsert.length === 0) {
-      return false;
+    if (res.status === 401) {
+      handleSessionExpired();
+      throw new Error('Session expired.');
     }
 
-    const fullPayloads = itemsToInsert.map((item) => buildSupabasePayload(item, true));
-    const { error } = await supabase.from('portfolio_projects').insert(fullPayloads);
-
-    if (error) {
-      if (isMissingColumnError(error, 'full_screenshot_url')) {
-        const basePayloads = itemsToInsert.map((item) => buildSupabasePayload(item, false));
-        const retry = await supabase.from('portfolio_projects').insert(basePayloads);
-        if (retry.error) throw retry.error;
-        setStatusNotice(
-          'Saved to Supabase, but your table is missing the full_screenshot_url column. Run the updated supabase-schema.sql in SQL Editor.'
-        );
-        return true;
-      }
-      throw error;
+    const data = (await res.json().catch(() => ({}))) as { error?: string };
+    if (!res.ok) {
+      throw new Error(data.error || `D1 insert failed (${res.status}).`);
     }
-
-    return true;
   };
 
   const handleSyncDefaultsToDatabase = async () => {
-    if (!isSupabaseConfigured || !supabase) return;
-    if (!(await ensureSupabaseSession())) return;
+    if (!d1ApiAvailable || !d1Configured) return;
     setSyncingDb(true);
     setStatusNotice(null);
     try {
-      await insertItemsToSupabase(projects);
+      await insertItemsToD1(projects);
+      window.dispatchEvent(new Event(PORTFOLIO_UPDATED_EVENT));
       await loadProjects();
       setStatusNotice(
-        'Synced all portfolio items into Supabase database! You now have full cloud control.'
+        'Synced all portfolio items into Cloudflare D1! You now have full cloud control.'
       );
     } catch (err: unknown) {
-      setStatusNotice(`Failed to sync to Supabase: ${getErrorMessage(err)}`);
+      setStatusNotice(`Failed to sync to D1: ${getErrorMessage(err)}`);
     } finally {
       setSyncingDb(false);
     }
   };
 
   const handleCleanLegacyDemosInDatabase = async () => {
-    if (!isSupabaseConfigured || !supabase) return;
-    if (!(await ensureSupabaseSession())) return;
+    if (!d1ApiAvailable || !d1Configured) return;
     setSyncingDb(true);
     setStatusNotice(null);
     try {
-      const demoPaths = Array.from(REMOVED_DEMO_IMAGE_PATHS);
-      const { error: deleteError } = await supabase
-        .from('portfolio_projects')
-        .delete()
-        .in('image_url', demoPaths);
-
-      if (deleteError) throw deleteError;
+      const res = await fetch('/api/projects?action=clean-legacy', {
+        method: 'DELETE',
+      });
+      if (res.status === 401) {
+        handleSessionExpired();
+        return;
+      }
+      const data = (await res.json().catch(() => ({}))) as { error?: string };
+      if (!res.ok) {
+        throw new Error(data.error || 'Cleanup failed.');
+      }
 
       const missingDefaults = projects.filter((item) => !isUuid(item.id));
       if (missingDefaults.length > 0) {
-        await insertItemsToSupabase(missingDefaults);
+        await insertItemsToD1(missingDefaults);
       }
 
+      window.dispatchEvent(new Event(PORTFOLIO_UPDATED_EVENT));
       await loadProjects();
-      setStatusNotice(
-        'Removed old demo items from Supabase and synced your real projects!'
-      );
+      setStatusNotice('Removed old demo items from D1 and synced your real projects!');
     } catch (err: unknown) {
-      setStatusNotice(
-        `Failed to clean legacy demos in Supabase: ${getErrorMessage(err)}`
-      );
+      setStatusNotice(`Failed to clean legacy demos in D1: ${getErrorMessage(err)}`);
     } finally {
       setSyncingDb(false);
     }
@@ -511,61 +494,43 @@ export default function AdminPage() {
       liveDemoUrl: normalizedLiveUrl,
       client: formData.client.trim() || undefined,
       tags: tagsArray,
-      createdAt: editingProject?.createdAt || new Date().toISOString().split('T')[0],
+      createdAt: editingProject?.createdAt || new Date().toISOString(),
       featured: formData.featured,
     };
 
-    if (isSupabaseConfigured && supabase) {
-      if (!(await ensureSupabaseSession())) {
-        setIsModalOpen(false);
-        return;
-      }
-
+    if (d1ApiAvailable && d1Configured) {
       try {
         const shouldUpdateExisting = Boolean(editingProject && isUuid(editingProject.id));
 
         if (shouldUpdateExisting) {
-          const fullPayload = buildSupabasePayload(newProject, true);
-          const { data: updatedRows, error } = await supabase
-            .from('portfolio_projects')
-            .update(fullPayload)
-            .eq('id', newProject.id)
-            .select('id');
-
-          if (error) {
-            if (isMissingColumnError(error, 'full_screenshot_url')) {
-              const retry = await supabase
-                .from('portfolio_projects')
-                .update(buildSupabasePayload(newProject, false))
-                .eq('id', newProject.id)
-                .select('id');
-              if (retry.error) throw retry.error;
-              if (!retry.data || retry.data.length === 0) {
-                throw new Error(
-                  'Update affected 0 rows. Check your Supabase RLS update policy on portfolio_projects.'
-                );
-              }
-              setStatusNotice(
-                'Saved project, but Supabase table is missing full_screenshot_url column. Run the updated supabase-schema.sql.'
-              );
-            } else {
-              throw error;
-            }
-          } else if (!updatedRows || updatedRows.length === 0) {
-            throw new Error(
-              'Update affected 0 rows. Check your Supabase RLS update policy on portfolio_projects.'
-            );
+          const res = await fetch('/api/projects', {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ project: newProject }),
+          });
+          if (res.status === 401) {
+            handleSessionExpired();
+            return;
+          }
+          const data = (await res.json().catch(() => ({}))) as { error?: string };
+          if (!res.ok) {
+            throw new Error(data.error || `Failed to update in D1 (${res.status}).`);
           }
         } else {
-          await insertItemsToSupabase([newProject]);
+          await insertItemsToD1([newProject]);
         }
 
+        window.dispatchEvent(new Event(PORTFOLIO_UPDATED_EVENT));
         await loadProjects();
       } catch (err: unknown) {
-        console.error('Supabase save error:', err);
-        setFormError(`Failed to save to Supabase: ${getErrorMessage(err)}`);
+        setFormError(`Failed to save to D1: ${getErrorMessage(err)}`);
         return;
       }
+    } else if (d1ApiAvailable && !d1Configured) {
+      setFormError(
+        'Cloudflare D1 binding "DB" is missing. Add the D1 binding in Cloudflare Pages > Settings > Bindings first.'
+      );
+      return;
     } else {
       if (!saveLocally(newProject)) return;
     }
@@ -580,30 +545,40 @@ export default function AdminPage() {
   const handleDelete = async (id: string) => {
     if (!confirm('Are you sure you want to delete this project?')) return;
 
-    if (isSupabaseConfigured && supabase) {
-      if (!(await ensureSupabaseSession())) return;
-
+    if (d1ApiAvailable && d1Configured) {
       try {
         if (!isUuid(id)) {
           const remaining = projects.filter((p) => p.id !== id);
           if (remaining.length > 0) {
-            await insertItemsToSupabase(remaining);
+            await insertItemsToD1(remaining);
+            window.dispatchEvent(new Event(PORTFOLIO_UPDATED_EVENT));
             await loadProjects();
-            setStatusNotice('Moved remaining projects to Supabase database and removed the item.');
+            setStatusNotice('Moved remaining projects to D1 database and removed the item.');
           } else {
             setStatusNotice(
-              'Database is still empty — add at least 1 project so the public site stops showing built-in defaults.'
+              'D1 table is still empty — add at least 1 project so the public site stops showing built-in defaults.'
             );
           }
           return;
         }
 
-        const { error } = await supabase.from('portfolio_projects').delete().eq('id', id);
-        if (error) throw error;
+        const res = await fetch(`/api/projects?id=${encodeURIComponent(id)}`, {
+          method: 'DELETE',
+        });
+        if (res.status === 401) {
+          handleSessionExpired();
+          return;
+        }
+        const data = (await res.json().catch(() => ({}))) as { error?: string };
+        if (!res.ok) {
+          throw new Error(data.error || `Failed to delete from D1 (${res.status}).`);
+        }
+
+        window.dispatchEvent(new Event(PORTFOLIO_UPDATED_EVENT));
         await loadProjects();
         return;
       } catch (err: unknown) {
-        setStatusNotice(`Failed to delete from Supabase: ${getErrorMessage(err)}`);
+        setStatusNotice(`Failed to delete from D1: ${getErrorMessage(err)}`);
         return;
       }
     }
@@ -631,6 +606,14 @@ export default function AdminPage() {
     refreshLocalFlag();
     setStatusNotice('Restored default portfolio items from code.');
   };
+
+  if (checkingAuth) {
+    return (
+      <div className="min-h-screen bg-slate-50 flex items-center justify-center p-6">
+        <div className="w-8 h-8 rounded-full border-2 border-blue-600 border-t-transparent animate-spin" />
+      </div>
+    );
+  }
 
   if (!isAuthenticated) {
     return (
@@ -665,10 +648,10 @@ export default function AdminPage() {
             )}
 
             <form onSubmit={handleLogin} className="space-y-4">
-              {isSupabaseConfigured && (
+              {d1ApiAvailable && emailRequired && (
                 <div>
                   <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">
-                    Email Address
+                    Admin Email
                   </label>
                   <input
                     type="email"
@@ -698,13 +681,17 @@ export default function AdminPage() {
                 </div>
               </div>
 
-              {!isSupabaseConfigured && (
+              {(!d1ApiAvailable || !passwordConfigured) && (
                 <div className="p-3 bg-blue-50 rounded-xl text-[11px] text-blue-700 leading-relaxed border border-blue-100">
-                  <span className="font-bold">Local Demo Mode:</span> You can sign in right now
-                  with default passcode:{' '}
+                  <span className="font-bold">
+                    {d1ApiAvailable ? 'Default Passcode Active:' : 'Local Demo Mode:'}
+                  </span>{' '}
+                  Sign in with{' '}
                   <code className="font-mono bg-blue-100 px-1 py-0.5 rounded font-bold">
                     smartrise2026
                   </code>
+                  {d1ApiAvailable &&
+                    ' — set ADMIN_PASSWORD in Cloudflare Pages Environment Variables for custom security.'}
                 </div>
               )}
 
@@ -793,9 +780,11 @@ export default function AdminPage() {
           <div className="flex items-center gap-3">
             <div
               className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${
-                isSupabaseConfigured
+                d1ApiAvailable && d1Configured && !dbError
                   ? 'bg-emerald-50 text-emerald-600'
-                  : 'bg-amber-50 text-amber-600'
+                  : dbError || (d1ApiAvailable && !d1Configured)
+                    ? 'bg-red-50 text-red-600'
+                    : 'bg-amber-50 text-amber-600'
               }`}
             >
               <Database className="w-5 h-5" />
@@ -803,18 +792,22 @@ export default function AdminPage() {
             <div>
               <h4 className="text-sm font-bold text-slate-900">
                 Storage &amp; Database:{' '}
-                {isSupabaseConfigured ? (
-                  supabaseReadError ? (
+                {d1ApiAvailable ? (
+                  !d1Configured ? (
                     <span className="text-red-600 font-semibold">
-                      Supabase Permission / Connection Error
+                      Cloudflare D1 Binding Missing
                     </span>
-                  ) : dataSource === 'supabase' ? (
+                  ) : dbError ? (
+                    <span className="text-red-600 font-semibold">
+                      Cloudflare D1 Error
+                    </span>
+                  ) : dataSource === 'd1' ? (
                     <span className="text-emerald-600 font-semibold">
-                      Supabase Connected (Live Database Active)
+                      Cloudflare D1 Connected (Live Database Active)
                     </span>
                   ) : (
                     <span className="text-amber-600 font-semibold">
-                      Supabase Connected (Table Empty — Showing Fallback Defaults)
+                      Cloudflare D1 Connected (Table Empty — Showing Defaults)
                     </span>
                   )
                 ) : (
@@ -824,19 +817,30 @@ export default function AdminPage() {
                 )}
               </h4>
               <p className="text-xs text-slate-500 mt-0.5">
-                {isSupabaseConfigured
-                  ? supabaseReadError
-                    ? `Error: ${supabaseReadError} — Run supabase-schema.sql in Supabase SQL Editor to grant permissions.`
-                    : supabaseEmpty
-                      ? 'Your Supabase portfolio_projects table currently has 0 records. Click "Sync Defaults to Database" or "Add New Project" to store items in Supabase.'
-                      : 'Projects, thumbnails, and full homepage screenshots are stored and served live from Supabase.'
-                  : 'Edits update /our-works & /our-works/website immediately on this browser. To sync globally across all devices, configure Supabase in .env.local.'}
+                {d1ApiAvailable
+                  ? !d1Configured
+                    ? 'Bind a D1 database as "DB" in Cloudflare Pages > Settings > Functions > Bindings, then redeploy.'
+                    : dbError
+                      ? `Error: ${dbError}`
+                      : dbEmpty
+                        ? 'Your D1 portfolio_projects table currently has 0 records. Click "Sync Defaults to Database" or "Add New Project" to store items in D1.'
+                        : `Projects are stored and served live from Cloudflare D1.${
+                            r2Configured
+                              ? ' Image uploads go straight to Cloudflare R2.'
+                              : ' Using image URLs or compressed inline images (bind R2 as MEDIA_BUCKET for cloud media).'
+                          }`
+                  : 'Running locally without Cloudflare Pages Functions. Edits save to this browser; live Cloudflare Pages deploys use D1.'}
               </p>
+              {d1ApiAvailable && !passwordConfigured && (
+                <p className="text-[11px] text-amber-700 font-medium mt-1">
+                  Security tip: Set <code className="font-mono bg-amber-50 px-1 rounded">ADMIN_PASSWORD</code> in Cloudflare Pages Environment Variables so the default passcode is replaced.
+                </p>
+              )}
             </div>
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5 w-full lg:w-auto">
-            {isSupabaseConfigured && hasLegacyDemos && (
+            {d1ApiAvailable && d1Configured && hasLegacyDemos && (
               <button
                 type="button"
                 onClick={handleCleanLegacyDemosInDatabase}
@@ -847,7 +851,7 @@ export default function AdminPage() {
                 <span>{syncingDb ? 'Cleaning...' : 'Remove Old Demos in DB'}</span>
               </button>
             )}
-            {isSupabaseConfigured && supabaseEmpty && (
+            {d1ApiAvailable && d1Configured && dbEmpty && (
               <button
                 type="button"
                 onClick={handleSyncDefaultsToDatabase}
@@ -858,7 +862,7 @@ export default function AdminPage() {
                 <span>{syncingDb ? 'Syncing...' : 'Sync Defaults to Database'}</span>
               </button>
             )}
-            {!isSupabaseConfigured && hasLocalOverrides && (
+            {!d1ApiAvailable && hasLocalOverrides && (
               <button
                 type="button"
                 onClick={handleResetDefaults}
@@ -1283,7 +1287,7 @@ export default function AdminPage() {
                     </div>
 
                     <p className="text-[11px] text-slate-600">
-                      Shown inside the scrollable Browser Preview on{' '}
+                      Shown on{' '}
                       <code className="font-mono bg-white px-1 rounded">/our-works/website</code>.
                       If empty, the thumbnail image is used.
                     </p>
@@ -1407,7 +1411,7 @@ export default function AdminPage() {
                 </label>
                 <input
                   type="text"
-                  placeholder="e.g. E-Commerce, Clothing Brand, Responsive UI"
+                  placeholder="e.g. E-Commerce, Reel, Responsive UI"
                   value={formData.tags}
                   onChange={(e) =>
                     setFormData((prev) => ({ ...prev, tags: e.target.value }))

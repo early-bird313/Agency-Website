@@ -1,223 +1,164 @@
 # SmartRise Studio — Technical & Product Specification (spec.md)
 
 **Project Name:** SmartRise Studio Portfolio & Digital Growth Platform  
-**Version:** 1.0.0  
+**Version:** 2.0.0  
 **Status:** Production Ready  
-**Last Updated:** November 2026  
-**Target URL:** `http://localhost:3000`  
+**Last Updated:** December 2026  
+**Target URL:** `http://localhost:3000` (Local) / Cloudflare Pages (Production)  
 **Brand Slogan:** *"Helping Businesses Grow Online"* / *"Create • Grow • Succeed."*
 
 ---
 
 ## 1. Executive Summary & Purpose
 
-SmartRise Studio is a high-growth digital creative agency providing three primary services to businesses across the United States, United Kingdom, and Bangladesh:
-1. **Graphic Design & Social Media Creatives** (Social media posts, ad creatives, campaign banners, brand identity)
+SmartRise Studio is a high-growth digital creative agency providing four core services to businesses across the United States, United Kingdom, and Bangladesh:
+1. **Website Design & Modern Web Development** (High-converting landing pages, e-commerce, interactive web applications)
 2. **Video Editing & High-Retention Reels** (Cinematic video edits, 3-second hook Reels, TikToks, YouTube Shorts)
-3. **Website Design & Modern Web Development** (High-converting landing pages, e-commerce, interactive web applications)
-4. **Digital Marketing & Growth Ads** (Performance marketing, media buying, ROI optimization)
+3. **Graphic Design & Social Media Creatives** (Social media posts, ad creatives, campaign banners, brand identity)
+4. **Digital Marketing & Social Media Management** (Social media management, Meta ads, website traffic growth, YouTube video SEO, conversion tracking)
 
-The primary goal of this web application is to act as a **high-converting visual portfolio and lead generation engine**. Every visual section is engineered to build credibility, showcase scroll-stopping creative work, and funnel qualified business owners directly into a frictionless WhatsApp conversation or audit consultation within 30 seconds.
+The primary goal of this web application is to act as a **high-converting visual portfolio and lead generation engine**, backed by **Cloudflare Pages + Cloudflare D1** so portfolio work can be managed cleanly from any device via `/admin`.
 
 ---
 
 ## 2. Brand Identity & Design System
 
 ### 2.1 Color Palette & Design Tokens
-* **Page Base Background:** `#FAF8F5` (Warm Cream / Soft Canvas) — chosen to make graphic designs, videos, and UI mockups pop without sterile hospital-white glare.
-* **Pure Neutral Contrast:** White (`#FFFFFF`) used for card containers, modals, and input surfaces.
-* **Brand Primary (Electric Royal Blue):** `#2563EB` (Tailwind `blue-600`) and `#1D4ED8` (`blue-700`), with `#3B82F6` (`blue-500`) for glow highlights.
-* **Deep Brand Navy:** `#0B132B` / `#0A1128` (used in logo symbolism and dark UI highlights).
-* **High-Contrast Text:** `#0A0A0A` / `#1C1917` (Tailwind `stone-950` / `stone-900`) for primary typography.
+* **Page Base Background:** `#FAF8F5` (Warm Cream / Soft Canvas) — makes graphic designs, videos, and UI mockups stand out cleanly without harsh white glare.
+* **Pure Neutral Contrast:** White (`#FFFFFF`) for floating navbar pills, project cards, and inputs.
+* **Brand Primary (Electric Royal Blue):** `#044DF2`, `#2563EB` (`blue-600`), `#1D4ED8` (`blue-700`), with `#1D6BFF` / `#3B82F6` for dark-surface highlights.
+* **Deep Brand Navy:** `#070D1E` / `#07132B` / `#0B132B` (used in Process card, Services & About two-tone panels, and floating Footer).
+* **High-Contrast Text:** `#0A0A0A` / `#1C1917` (`stone-950` / `stone-900`) for primary typography.
 * **Secondary Text:** `#57534E` (`stone-600`) and `#78716C` (`stone-500`).
-* **Accent Highlights:**
-  * Mint Green (`#4ADE80` / `emerald-400`): High-converting action items & checkmarks.
-  * Cyan Accent (`#38BDF8` / `sky-400`): Tech stack badges & process indicators.
+* **Soft Form Surface:** `#E7E4DC` warm neutral card with high-contrast black CTA button on the homepage audit form.
 
 ### 2.2 Typography Hierarchy & Font Pairing
-* **Font Pairing:** Exclusively powered by **Geist** and **Inter** across the entire platform (except header banners, which are standalone 3K artwork):
-  * **Headings & Display Typography (`Geist`):** `h1, h2, h3, h4, h5, h6, .font-heading, .font-geist` use Vercel's precision geometric font `Geist` (`font-black` / `font-extrabold`, letter-spacing: `-0.025em`).
-  * **Body Copy & UI Elements (`Inter`):** All paragraphs, body descriptions, form inputs, labels, navigation items, badges, and buttons use `Inter` for optimal readability and micro-typography.
+* **Font Pairing:** Exclusively powered by **Geist** and **Inter** (`src/app/globals.css` & `src/app/layout.tsx`):
+  * **Headings & Display (`Geist`):** `h1, h2, h3, h4, h5, h6, .font-heading, .font-geist` (`letter-spacing: -0.025em`).
+  * **Body & UI (`Inter`):** Paragraphs, descriptions, inputs, badges, and buttons.
 * **Display Scale:**
-  * Giant CTA words: `text-5xl sm:text-6xl md:text-7xl xl:text-8xl font-black tracking-tight leading-[1.02]`.
-* **Section Headers:** `text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight`.
-* **Body Text:** `text-sm sm:text-base text-stone-600 leading-relaxed font-normal`.
-* **Micro-copy & Badges:** `text-xs font-bold uppercase tracking-wider`.
+  * Giant CTA words: `text-5xl sm:text-6xl md:text-6xl lg:text-7xl xl:text-8xl font-black tracking-tight leading-[1.02]`.
+  * Section Headers: `text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight`.
+  * Body Text: `text-sm sm:text-base text-stone-600 leading-relaxed`.
 
 ### 2.3 Visual Rhythm & Spacing
 * Container Max Width: `max-w-7xl mx-auto px-4 sm:px-6 lg:px-8`.
-* Standard Card Border Radius: `rounded-2xl` (16px), `rounded-3xl` (24px), or `rounded-[32px]` (32px).
-* Shadows: Soft multi-layered ambient shadows (`shadow-sm`, `shadow-md`, `shadow-xl`, and colored glow shadows `shadow-[0_0_50px_rgba(37,99,235,0.45)]`).
+* Card Border Radius: `rounded-2xl` (16px), `rounded-3xl` (24px), `rounded-[28px]` / `rounded-[36px]`.
 
 ---
 
 ## 3. Technology Stack & Architecture
 
-| Layer | Technology | Version | Purpose |
+| Layer | Technology | Version / Platform | Purpose |
 | :--- | :--- | :--- | :--- |
-| **Framework** | Next.js (App Router) | `14.2.23` | Server-side rendering, client hydration, asset pipeline |
-| **Language** | TypeScript | `^5.0.0` | Strict static typing across components, models, and API |
-| **Styling** | Tailwind CSS | `^3.4.17` | Utility-first CSS, custom design tokens, responsive breakpoints |
-| **Icons** | Lucide React | `^0.475.0` | Consistent, lightweight SVG iconography |
-| **Database & Auth** | Supabase JS SDK | `^2.48.1` | PostgreSQL persistence for portfolio items and admin auth |
-| **Local Fallback** | HTML5 LocalStorage | Native | Zero-dependency offline/demo fallback when Supabase keys are unset |
-| **Image Optimization** | `next/image` | Native | Responsive srcset, lazy loading, WebP/AVIF delivery |
+| **Framework** | Next.js (App Router, Static Export) | `14.2.35` (`output: 'export'`) | Static frontend built to `out/` |
+| **Language** | TypeScript | `^5` (`strict: true`) | Strict static typing across `src/` and `functions/` |
+| **Styling** | Tailwind CSS | `^3.4.17` | Utility-first CSS & responsive design |
+| **Icons** | Lucide React | `^0.475.0` | Lightweight SVG iconography |
+| **Serverless API** | Cloudflare Pages Functions | `functions/api/*` | REST API for D1 portfolio CRUD, auth cookies, & R2 media |
+| **Database** | Cloudflare D1 (SQLite) | Binding: `DB` | Persistent edge SQLite storage for `portfolio_projects` |
+| **Media Storage** | Cloudflare R2 (Optional) | Binding: `MEDIA_BUCKET` | Optional object storage via `/api/upload` and `/api/media/[key]` |
+| **Local Fallback** | HTML5 `localStorage` | Native | Seamless offline/dev fallback during `next dev` without Wrangler |
 
 ---
 
 ## 4. Site Structure & Page Specifications
 
 ### 4.1 Global Navigation (`src/components/Navbar.tsx`)
-* **Type:** Sticky / Fixed top navbar (`fixed top-0 left-0 right-0 z-50 h-16 sm:h-18`).
-* **Visual States:**
-  * Default: `bg-[#FAF8F5]/90 backdrop-blur-sm border-b border-[#E8E2D8]/60`.
-  * Scrolled (>15px): `bg-[#FAF8F5]/95 backdrop-blur-md shadow-xs border-b border-[#E8E2D8]`.
+* **Type:** Fixed floating centered white pill navbar (`rounded-full bg-white/95 backdrop-blur-xl`).
 * **Elements:**
-  * **Brand Identity (Left):** Official logo square (`48x48px`) with subtle rounded border + `SmartRise Studio` typography. Subtitles like "Digital Agency" removed for clean minimalism.
-  * **Nav Links (Center Desktop):** `Home`, `Services`, `Our Works`, `About Us`, `Contact Us`. Dynamic active route underline indicator.
-  * **Action CTA (Right):** "Let's Talk ↗" blue pill button opening WhatsApp direct chat. (Admin shield button removed from public view).
-  * **Mobile Menu:** Hamburger toggle button animating to full-screen dropdown drawer for viewports under `768px`.
+  * **Left:** SmartRise Studio logo mark (`/images/logo-mark.png`).
+  * **Center Desktop:** `Home`, `Services`, `Our Works`, `About Us`, `Contact Us` with active route highlighting.
+  * **Right:** `Let's Talk` blue pill button opening WhatsApp directly. (No Admin Shield icon on public navbar; Admin is accessed directly at `/admin`.)
+  * **Mobile Menu:** Floating white dropdown card under `< md`.
 
 ---
 
 ### 4.2 Home Page (`src/app/page.tsx`)
 
 #### A. Hero Banner Slider (`src/components/HeroBannerSlider.tsx`)
-* **Banner Resolution:** Full-bleed 3K Master Banners (`3168 x 1344` aspect ratio `aspect-[3168/1344]`).
-* **Slides (4 Rotational Master Banners):**
-  1. `banner-graphic-design-3k.png`: Graphic Design solutions banner with clickable CTA hotspot.
-  2. `banner-video-editing-3k.png`: Video Editing & Cinematic Reels banner.
-  3. `banner-web-dev-3k.png`: High-converting website design & landing pages.
-  4. `banner-growth-3k.png`: All-in-one digital growth & ads banner.
-* **Controls:**
-  * Autoplay timer: 6 seconds per slide with pause on mouse hover.
-  * Manual navigation: Previous/Next arrows with sleek backdrop blur circles.
-  * Bottom indicator pills: Active slide width expansion (`w-8` vs `w-2.5`).
-  * Keyboard support: ArrowLeft and ArrowRight navigation.
-  * Responsive Scaling: Maintains aspect ratio across mobile (`390px`), tablet (`768px`), and ultra-wide (`1440px+`) with zero cropping of critical text.
+* **Master Banners:** `public/banners/banner-main.jpg`, `banner-graphic.jpg`, `banner-video.jpg`, `banner-web.jpg` preserving `aspect-[3168/1344]` scaling with clickable CTA hotspots.
+* **Controls:** Autoplay rotation, Previous/Next arrows, indicator pills, keyboard navigation, touch swipe.
 
-#### B. 3D Cover-Flow "Featured Works" Showcase
-* **Concept:** Interactive 3D carousel inspired by Apple Cover-Flow and modern portfolio galleries.
-* **Multi-Format Work Samples:**
-  * Graphic Design sample (Ad creative with high visual hierarchy).
-  * Cinematic Video sample (Video player overlay with centered Play button icon).
-  * Website UI Mockup (Responsive web app mockup with clean device frame).
-* **Behaviors:**
-  * 4-second automatic carousel progression.
-  * Click-to-activate slide navigation.
-  * Previous / Next circular arrow buttons below carousel.
-  * Direct CTA button: "See All Works →" linking to `/our-works`.
+#### B. 3D Cover-Flow "Featured Works!" Showcase
+* **Concept:** Interactive 3D square (`1:1`) cover-flow carousel (`SHOWCASE_ITEMS`) with 2-second autoplay (pauses on hover), touch swipe, arrow controls, and direct links to `/our-works#graphic-design`, `/our-works#video-editing`, and `/our-works#website-design`.
+* **Call to Action:** Prominent `See All Works →` pill button leading to `/our-works`.
 
-#### C. Process Flow Diagram ("From Idea to Measurable Growth")
-* **Concept:** Dark cyber-tech workflow architecture inspired by modern SaaS process maps.
-* **Structure:**
-  * Central Core Hub: Glowing blue neon SmartRise core pulse icon.
-  * 4 Interactive Growth Nodes:
-    * **Step 01:** Understanding Goals & Brand Discovery.
-    * **Step 02:** Market Research & Strategy Blueprint.
-    * **Step 03:** Content Creation & High-Speed Asset Production.
-    * **Step 04:** Campaign Launch, Monitoring & Continuous ROI Optimization.
-  * Connecting glowing data bus lines linking steps to the central hub.
+#### C. Process Section ("From Idea to Measurable Growth")
+* **Container:** Dark navy `#070D1E` floating rounded card (`rounded-[28px] sm:rounded-[36px]`).
+* **4 Minimal Cards (`1`–`4`):** Understanding Your Business (`Discovery`), Planning Your Strategy (`Strategy`), Creating Digital Solutions (`Creation`), Launching & Driving Growth (`Growth`).
 
-#### D. Brand CTA & Audit Section (`ContactSection`)
-* **Left Column:**
-  * Huge bold black typography:
-    ```
-    Create,
-    Grow,
-    Succeed.
-    ```
-  * Style: `text-5xl sm:text-6xl md:text-7xl xl:text-8xl font-black tracking-tight text-stone-950`.
-  * Accented with SmartRise electric blue dot on `Succeed.`.
-  * Descriptive mission value statement.
-  * No outer container box underneath — text sits directly and cleanly on the `#FAF8F5` background.
-* **Right Column:**
-  * Compact glowing brand-blue form card (`bg-gradient-to-br from-[#1E40AF] via-[#1D4ED8] to-[#0F1E4A]`, glowing border `border-2 border-blue-400/60`, ambient glow `shadow-[0_0_50px_rgba(37,99,235,0.45)]`).
-  * Header: `Tell us what to audit` (concise, no extra clutter).
-  * 3 Clean Input Fields:
-    1. `Your Name` (text, required)
-    2. `Your Email` (email, required)
-    3. `What to audit / Message` (textarea, required)
-  * Submit Button: High-contrast white button (`bg-white text-blue-900 font-black`) "Request Free Audit →".
-  * Action: Generates formatted pre-filled WhatsApp message and opens WhatsApp instantly in a new window.
+#### D. Brand CTA & Compact Audit Form
+* **Left Column:** Bold black typography `Create, Grow, Succeed.` (with blue period) sitting directly on `#FAF8F5`.
+* **Right Column:** Warm gray `#E7E4DC` card (`Tell us what to audit`) with 3 fields (`Your Name`, `Your Email`, `What to audit / Message`) and solid black `Request Free Audit →` button opening pre-filled WhatsApp chat.
 
-#### E. Graphy-Style Minimal Floating Footer (`src/components/Footer.tsx`)
-* **Container:** Floating rounded shape card (`rounded-[28px] sm:rounded-[36px] bg-white border border-stone-200/90 shadow-sm relative overflow-hidden`).
-* **Left Column:** Agency logo badge, "SmartRise Studio" brand title, bio statement, and 5 circular social links (Facebook, WhatsApp, Instagram, LinkedIn, X/Twitter).
-* **Right Columns (3 Links Columns):**
-  * **Services:** Graphic Design, Video Editing, Website Design, Digital Marketing.
-  * **Explore:** Home, Our Works, About Us, Contact Us.
-  * **Connect:** WhatsApp Chat, Email link, Facebook Page, Request Free Audit.
-* **Bottom Bar:** Divider line, copyright `© 2026 SmartRise Studio. All rights reserved.`, and slogan `Your Growth, Our Mission.`.
+#### E. Floating Dark Navy Footer (`src/components/Footer.tsx`)
+* **Container:** Dark `#070D1E` floating rounded card (`rounded-[28px] sm:rounded-[36px]`).
+* **Contents:** Agency mark & mission bio, 3 social links (Facebook, WhatsApp, Instagram), 3 navigation columns (`Services`, `Explore`, `Connect`), copyright bar, and slogan `Your Growth, Our Mission.`.
 
 ---
 
 ### 4.3 Services Page (`src/app/services/page.tsx`)
-* In-depth showcase for each of the 4 core disciplines.
-* Feature grids detailing deliverables, turnaround times, and revision policies.
-* ROI calculation and business benefit breakdown.
-* Direct WhatsApp inquiry button mapped specifically to each individual service.
+* Clean centered display header (`Everything Your Brand Needs to Stand Out & Scale` with `#044DF2` accent).
+* 4 full-width two-tone split cards (`Website Design & Development`, `Video Editing Services`, `Graphic Design Solutions`, `Digital Marketing & Social Media Management`):
+  * **Left White Panel:** Service overview, tagline, description, `Discuss on WhatsApp`, and `Request Free Audit` buttons.
+  * **Right `#07132B` Navy Panel:** `What's Included` bullet checklist.
 
 ---
 
-### 4.4 Our Works Portfolio & Lightbox (`src/app/our-works/page.tsx`)
-* **Category Filters:** `All`, `Graphic Design`, `Video Editing`, `Web Development`.
-* **Grid Display:** Responsive masonry/grid with image thumbnails, tags, and client names.
-* **Interactive Project Modal (`src/components/ProjectModal.tsx`):**
-  * Opens upon clicking any portfolio card.
-  * High-resolution image zoom.
-  * Responsive 16:9 embedded video player for YouTube / Vimeo videos.
-  * "Live Demo" external link for web development projects.
-  * Direct "Inquire About Similar Project" WhatsApp button with pre-filled project title.
+### 4.4 Our Works Portfolio (`src/app/our-works/page.tsx`, `PortfolioSection.tsx`, `PortfolioMarqueeRow.tsx`)
+* **Header:** Minimal `Our Works!` (`Works!` in `#044DF2`) + subtitle (no pill tags above headings).
+* **Adaptive Category Rows (`Website Design`, `Video Editing`, `Graphic Design`):**
+  * Renders a clean static row when a category has `1–2` items and automatically activates an edge-to-edge infinite marquee (`60fps` GPU transform + Prev/Pause/Next controls) when `3+` items exist.
+  * Skeleton loading state prevents flash/overwrite on page reload while `/api/projects` loads from D1.
+* **Website Cards & Dedicated Preview Page (`src/app/our-works/website/page.tsx`):**
+  * Minimal website card displays thumbnail (`object-contain` on `#27282C`) + Title + Subtitle/Description.
+  * Clicking navigates to `/our-works/website?id=<id>` displaying project title, description, tags, `Visit Live Website` & `Build Similar Site` CTAs, and an unobstructed full-page homepage preview (`fullScreenshotUrl || imageUrl`).
+* **Video Editing Cards & Full-Viewport Lightbox (`src/components/ProjectModal.tsx`):**
+  * Minimal card displays thumbnail + Play overlay + Title + Subtitle/Description (no category/client/hashtag pills).
+  * Clicking opens a clean full-viewport lightbox (`aspect-[9/16]` for vertical Reels/Shorts or `aspect-video` for landscape) without headers, tags, or footer bars.
+  * Supports **Google Drive** (`/file/d/.../view` -> `/preview`), **YouTube / YouTube Shorts**, **Vimeo**, and direct **`.mp4`/`.webm`/`.mov`** with automatic orientation detection.
+* **Graphic Design Cards & Lightbox (`src/components/ProjectModal.tsx`):**
+  * `object-contain` on `#070D1E` midnight canvas opening a clean modal with artwork preview and description.
 
 ---
 
-### 4.5 About Us Page (`src/app/about/page.tsx`)
-* Story of SmartRise Studio, founding vision, and mission.
-* Agency metrics: Projects completed, average client ROI improvement, client retention rate.
-* Core guiding principles: Visual Retention First, Data-Driven Iteration, Zero Fluff Communication.
+### 4.5 About Us Page (`src/app/about/page.tsx`, `src/components/AboutSection.tsx`)
+* Centered header (`About SmartRise Studio` — *"Your Business, Our Digital Responsibility."*).
+* Split card: Story panel + `#07132B` dark navy `One Partner. Everything Digital.` panel.
+* `Our Mission` & `Our Vision` bento cards + closing CTA (`You Handle the Business. We'll Handle the Digital.`).
 
 ---
 
-### 4.6 Contact Page (`src/app/contact/page.tsx`)
-* Dual-channel contact layout:
-  * Left: Direct agency communication details (WhatsApp phone, email, Facebook page, location info).
-  * Right: Comprehensive audit request form with service selector, website/page link, and message textarea.
+### 4.6 Contact Page (`src/app/contact/page.tsx`, `src/components/ContactSection.tsx`)
+* Direct 3-card contact hub (`WhatsApp` with copyable number, `Facebook @SmartRiseStudioo`, `Email` with copyable address).
 
 ---
 
-### 4.7 Admin Dashboard (`src/app/admin/page.tsx`)
-* **Security:**
-  * Dual-mode authentication: Supabase Auth (when credentials exist) OR Local Demo Passcode (`smartrise2026`).
-* **Capabilities:**
-  * View complete list of portfolio items with category filters.
-  * Add new portfolio project with fields: Title, Category, Description, Image URL, Video URL, Live Demo URL, Client, Tags, Featured Flag.
-  * Edit existing portfolio projects.
-  * Delete projects with confirmation safety.
-  * Automatic synchronization with Supabase PostgreSQL and fallback sync with browser LocalStorage.
+### 4.7 Admin Dashboard & Cloudflare D1 API (`src/app/admin/page.tsx`, `functions/api/*`)
+* **Authentication (`functions/api/auth.ts`):**
+  * Web Crypto HMAC-SHA256 signed `HttpOnly` cookie session (`smartrise_admin_session`, 7-day expiry).
+  * Uses `ADMIN_PASSWORD` (and optional `ADMIN_EMAIL` + `AUTH_SECRET`) from Cloudflare Pages Environment Variables, falling back to `smartrise2026` until `ADMIN_PASSWORD` is configured.
+* **Portfolio API (`functions/api/projects.ts`):**
+  * `GET`, `POST`, `PUT`, `DELETE` backed by Cloudflare D1 (`DB` binding, auto-creating `portfolio_projects` table via `ensurePortfolioTable` or `d1-schema.sql`).
+  * Supports single CRUD, batch `Sync Defaults to Database`, and `Remove Old Demos in DB` cleanup.
+* **Media Upload API (`functions/api/upload.ts`, `functions/api/media/[key].ts`):**
+  * When R2 (`MEDIA_BUCKET` binding) is attached, uploads images directly to R2 and serves them at `/api/media/<key>`.
+  * When R2 is not attached, `/admin` supports external/local image URLs and client-side compressed inline uploads.
 
 ---
 
 ## 5. WhatsApp Automated Integration Logic
 
-All user inquiries generate structured WhatsApp messages to ensure rapid 15-minute response times without requiring server-side SMTP mail setups:
+All inquiry CTAs use `buildWhatsAppUrl()` (`src/lib/portfolio.ts`) to format pre-filled WhatsApp messages targeting `+8801304630918`:
 
 ```typescript
-// Helper format
 export function buildWhatsAppUrl(message: string): string {
-  const phone = '8801304630918';
-  return `https://wa.me/${phone}?text=${encodeURIComponent(
+  const cleanPhone = (AGENCY_INFO.whatsappNumber || '01304630918').replace(/^0+/, '');
+  return `https://wa.me/88${cleanPhone}?text=${encodeURIComponent(
     `Hello SmartRise Studio! ${message}`
   )}`;
 }
-```
-
-**Standard Audit Request Output:**
-```
-Hello SmartRise Studio! I'm requesting a Free Audit.
-• Name: Alex Morgan
-• Email: alex@example.com
-• What to audit / Message: https://facebook.com/mybusinesspage
 ```
 
 ---
@@ -225,12 +166,9 @@ Hello SmartRise Studio! I'm requesting a Free Audit.
 ## 6. Non-Functional Specifications
 
 1. **Performance & Core Web Vitals:**
-   * Largest Contentful Paint (LCP) optimized through preloaded 3K hero banners.
-   * Cumulative Layout Shift (CLS) near zero by fixing aspect ratios on images and slider containers (`aspect-[3168/1344]`).
-   * First Input Delay (FID) minimized through standard React client hydration.
+   * Static HTML export (`out/`) served from Cloudflare Pages global edge network.
+   * Zero-CLS responsive aspect ratios (`aspect-[3168/1344]` hero, `aspect-[4/3]` cards, `aspect-[9/16]` / `aspect-video` lightbox).
 2. **Mobile Responsiveness:**
-   * Breakpoints tested: Mobile (`390px`, `414px`), Tablet (`768px`, `820px`), Laptop (`1024px`, `1280px`), Desktop (`1440px`, `1920px`).
-   * Zero horizontal scrollbar overflow.
-3. **SEO & Social Sharing:**
-   * Dynamic OpenGraph metadata (`title`, `description`, `images`).
-   * Semantic HTML tags (`<header>`, `<main>`, `<section>`, `<article>`, `<footer>`).
+   * Tested across Mobile (`390px`), Tablet (`768px`), Laptop (`1280px`), and Desktop (`1440px+`) with `overflow-x: hidden`.
+3. **SEO & Metadata:**
+   * Per-route `metadata` exports and SmartRise Studio rounded-square favicon/icon set (`public/favicon.ico`, `favicon-32x32.png`, `favicon-192x192.png`, `apple-touch-icon.png`).

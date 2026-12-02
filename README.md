@@ -1,78 +1,45 @@
 # 🚀 SmartRise Studio — Portfolio & Digital Growth Platform
 
 [![Next.js](https://img.shields.io/badge/Next.js-14.2-black?logo=next.js)](https://nextjs.org/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.0-blue?logo=typescript)](https://www.typescriptlang.org/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5-blue?logo=typescript)](https://www.typescriptlang.org/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.4-38B2AC?logo=tailwind-css)](https://tailwindcss.com/)
-[![Supabase](https://img.shields.io/badge/Supabase-Database_%26_Auth-3ECF8E?logo=supabase)](https://supabase.com/)
-[![License](https://img.shields.io/badge/License-Proprietary-red)](#)
+[![Cloudflare D1](https://img.shields.io/badge/Cloudflare-D1_%26_Pages-F38020?logo=cloudflare)](https://developers.cloudflare.com/d1/)
 
 > **"Helping Businesses Grow Online"** • **"Create • Grow • Succeed."**
 
-A modern, high-converting digital agency portfolio website engineered for **SmartRise Studio**. Designed to showcase top-tier Graphic Design, high-retention Video Editing / Reels, and modern high-converting Websites while seamlessly converting visitors into direct WhatsApp inquiries.
+A modern digital agency portfolio platform built for **SmartRise Studio** to showcase Website Design, Video Editing Reels, and Graphic Design creatives while funneling inquiries directly to WhatsApp and managing all portfolio items globally via **Cloudflare D1** and `/admin`.
 
 ---
 
-## 🌟 Key Highlights & Features
+## 🌟 Key Features
 
-### 1. 🖼️ Full-Bleed 3K Hero Banner Slider
-* **True 3K Master Banners (`3168 x 1344`):** Engineered with dynamic aspect-ratio scaling (`aspect-[3168/1344]`) to preserve crystal-clear typography across ultra-wide monitors, laptops, tablets, and phones without clipping.
-* **Rotational Showcase:** 4 master banners for Graphic Design, Video Editing, Website Development, and All-in-One Digital Growth.
-* **Interactive Hotspots:** Clickable "View Projects" hot zones that guide visitors directly to relevant work samples.
+### 1. 🖼️ 3K Hero Banner Slider & 3D Featured Works
+* **Full-Bleed Master Banners (`3168 × 1344`):** Aspect-ratio locked (`aspect-[3168/1344]`) rotational hero banners with clickable hotspots.
+* **3D Cover-Flow Showcase:** Interactive 1:1 square showcase carousel linking directly to category sections on `/our-works`.
+* **4-Step Process & Audit CTA:** Dark navy `#070D1E` floating process card (`Discovery → Strategy → Creation → Growth`) and 3-field Audit form opening pre-filled WhatsApp chats.
 
-### 2. 🎡 3D Cover-Flow "Featured Works" Showcase
-* **Interactive Multi-Format Gallery:** Inspired by modern 3D coverflow carousels.
-* **Cross-Discipline Samples:**
-  * 🎨 **Graphic Design:** Ad creatives and visual campaign banners.
-  * 🎬 **Video Editing:** Cinematic video reel preview with centered play button.
-  * 💻 **Web Mockup:** Clean device mockups demonstrating responsive websites.
-* **Navigation:** Auto-slides every 4 seconds, supporting direct slide click and previous/next arrows.
-* **Call to Action:** Direct button linking to the full `/our-works` portfolio.
+### 2. 🎨 Clean "Our Works!" Showcase (`/our-works`)
+* **Adaptive Category Rows:** Static card alignment for 1–2 items; automatic smooth edge-to-edge infinite marquee for 3+ items.
+* **Dedicated Website Showcase (`/our-works/website`):** Clean website cards open a dedicated case-study page with full homepage screenshot preview and live site link.
+* **Full-Viewport Video Lightbox:** Supports **Google Drive** video links (`/file/d/.../view`), **YouTube / Shorts**, **Vimeo**, and direct **`.mp4`** files with automatic `9:16` portrait / `16:9` landscape fitting.
+* **Graphic Design Lightbox:** Full-resolution artwork preview on a `#070D1E` midnight canvas.
 
-### 3. ⚡ Cyber-Tech Growth Process Diagram
-* **"From Idea to Measurable Growth":** A dark-mode cybernetic interactive workflow map.
-* **4 Core Execution Stages:**
-  1. *Understanding Goals & Brand Discovery*
-  2. *Market Research & Strategy Blueprint*
-  3. *Content Creation & High-Speed Asset Production*
-  4. *Campaign Launch, Monitoring & Continuous ROI Optimization*
-* Central glowing neon core hub connecting all operational stages.
-
-### 4. 🎯 Minimalist High-Conversion CTA & Free Audit Form
-* **Monumental Typography:** Left side features huge, bold black typography:
-  ```
-  Create,
-  Grow,
-  Succeed.
-  ```
-  with our signature electric blue brand dot.
-* **Glowing Brand-Blue Form:** Right side features a compact, glowing brand-blue card with electric royal blue gradient and ambient glow.
-* **Frictionless Lead Funnel:** Only 3 essential fields (Name, Email, Message) — instantly compiles a structured inquiry and opens directly in WhatsApp.
-
-### 5. 🗂️ Minimal Floating Card Footer (Graphy Style)
-* Floating rounded card shape container (`rounded-[32px] sm:rounded-[36px] bg-white border border-stone-200/90 shadow-sm`).
-* Brand logo, mission bio, social media row (Facebook, WhatsApp, Instagram, LinkedIn, X/Twitter).
-* Clean 3-column navigation (Services, Explore, Connect) and copyright bar.
-
-### 6. 📱 Filterable Portfolio & Interactive Lightbox Modal (`/our-works`)
-* Instant category filtering: `All`, `Graphic Design`, `Video Editing`, `Web Development`.
-* Fullscreen interactive modal with image zoom, responsive 16:9 embedded video player, and live website demo launcher.
-
-### 7. 🔒 Full Admin Management Dashboard (`/admin`)
-* Manage portfolio items without code changes.
-* Add, edit, or delete projects with live image preview and category tagging.
-* Dual-mode authentication: Supabase PostgreSQL authentication or built-in Local Demo Passcode (`smartrise2026`) with browser LocalStorage fallback.
+### 3. 🔒 Admin Dashboard (`/admin`) Powered by Cloudflare D1
+* Manage Website, Video Editing, and Graphic Design projects directly from any device—no code edits or local PC storage required.
+* Secure `HttpOnly` HMAC-SHA256 cookie authentication (`ADMIN_PASSWORD`, optional `ADMIN_EMAIL` & `AUTH_SECRET`).
+* Supports **Cloudflare R2** (`MEDIA_BUCKET`) direct image uploads, compressed inline uploads, image URLs, and 1-click YouTube thumbnail extraction.
+* Built-in `Sync Defaults to Database` and `Remove Old Demos in DB` utilities.
+* Graceful `localStorage` fallback when running `npm run dev` locally without Cloudflare Wrangler.
 
 ---
 
 ## 🛠️ Tech Stack & Architecture
 
-* **Framework:** [Next.js 14 (App Router)](https://nextjs.org/)
-* **Language:** [TypeScript](https://www.typescriptlang.org/)
-* **Styling:** [Tailwind CSS](https://tailwindcss.com/)
-* **Icons:** [Lucide React](https://lucide.dev/)
-* **Database & Storage:** [Supabase](https://supabase.com/) (PostgreSQL)
-* **Offline / Demo Persistence:** HTML5 LocalStorage fallback
-* **Package Manager:** `npm`
+* **Frontend:** [Next.js 14](https://nextjs.org/) (App Router, `output: 'export'`), TypeScript, Tailwind CSS, Lucide React
+* **API Layer:** [Cloudflare Pages Functions](https://developers.cloudflare.com/pages/functions/) (`functions/api/*`)
+* **Database:** [Cloudflare D1](https://developers.cloudflare.com/d1/) (Serverless SQLite, zero auto-pausing)
+* **Media Storage (Optional):** [Cloudflare R2](https://developers.cloudflare.com/r2/) via `MEDIA_BUCKET` binding
+* **Local Dev Fallback:** HTML5 `localStorage`
 
 ---
 
@@ -80,99 +47,74 @@ A modern, high-converting digital agency portfolio website engineered for **Smar
 
 ```
 Portfolio/
+├── d1-schema.sql                  # Cloudflare D1 SQLite table & index schema
+├── functions/
+│   ├── lib/                       # D1 helper, HMAC cookie auth, shared types
+│   └── api/                       # /api/auth, /api/projects, /api/upload, /api/media/[key]
 ├── public/
-│   ├── banners/              # High-resolution 3K hero banners (3168x1344)
-│   ├── images/               # Agency logo and brand assets
-│   └── portfolio/            # Work samples and icons
+│   ├── banners/                   # 3K hero banners
+│   ├── images/                    # Agency logos
+│   └── portfolio/                 # Website screenshots, video thumbnails & graphic creatives
 ├── src/
-│   ├── app/
-│   │   ├── layout.tsx        # Root layout, fonts, meta tags
-│   │   ├── page.tsx          # Homepage with all core visual sections
-│   │   ├── services/page.tsx # Detailed service offerings & deliverables
-│   │   ├── our-works/page.tsx# Full portfolio gallery with category filters
-│   │   ├── about/page.tsx    # About SmartRise Studio, mission & stats
-│   │   ├── contact/page.tsx  # Extended contact & audit consultation page
-│   │   └── admin/page.tsx    # Secure admin dashboard (CRUD portfolio manager)
-│   ├── components/
-│   │   ├── Navbar.tsx        # Responsive sticky navbar
-│   │   ├── Footer.tsx        # Graphy minimal floating card footer
-│   │   ├── HeroBannerSlider.tsx # 3K rotational hero banner slider
-│   │   ├── PortfolioSection.tsx # Filterable portfolio grid
-│   │   └── ProjectModal.tsx  # Lightbox preview modal (Image / Video / Web)
-│   ├── lib/
-│   │   ├── constants.ts      # Agency configuration, contacts, seed data
-│   │   └── supabase.ts       # Supabase client initialization
-│   └── types/
-│       └── portfolio.ts      # TypeScript interfaces and models
-├── spec.md                   # Complete Product & Technical Specification
-├── agent.md                  # Autonomous Agent & Developer Playbook
-├── supabase-schema.sql       # Database table definitions & RLS policies
+│   ├── app/                       # Home, Services, Our Works, Website Preview, About, Contact, Admin
+│   ├── components/                # Navbar, Footer, HeroBannerSlider, PortfolioSection, ProjectModal, etc.
+│   ├── lib/                       # constants.ts & portfolio.ts (D1 API client + URL helpers)
+│   └── types/                     # TypeScript interfaces
+├── spec.md                        # Product & technical specification
+├── agent.md                       # AI agent & developer playbook
 └── package.json
 ```
 
 ---
 
-## 🚦 Getting Started
+## 🚦 Local Development
 
-### Prerequisites
-* [Node.js](https://nodejs.org/) v18.17.0 or higher
-* `npm` v9 or higher
-
-### 1. Clone & Install Dependencies
+### 1. Install Dependencies & Run Next.js Dev Server
 ```bash
-git clone https://github.com/your-username/smartrise-studio.git
-cd smartrise-studio
 npm install
-```
-
-### 2. Configure Environment Variables (Optional)
-Create a `.env.local` file in the root directory:
-```env
-NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
-NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key
-```
-> **Note:** If Supabase keys are omitted, the application runs automatically with local seed data and browser `localStorage` fallback.
-
-### 3. Run Development Server
-```bash
 npm run dev
 ```
-Open [http://localhost:3000](http://localhost:3000) in your browser to view the application.
+Open [http://localhost:3000](http://localhost:3000). During `npm run dev` (without Cloudflare Pages Functions), `/admin` automatically runs in **Local Browser Storage Mode** with default passcode `smartrise2026`.
+
+### 2. Build Static Output
+```bash
+npm run build
+```
 
 ---
 
-## 🔑 Admin Access
+## 🌐 Cloudflare Pages + Cloudflare D1 Deployment Guide
 
-Navigate to [http://localhost:3000/admin](http://localhost:3000/admin):
-* **Default Local Demo Passcode:** `smartrise2026`
-* Once logged in, you can create, modify, and delete portfolio projects.
+1. **Create a D1 Database:**
+   * Open [Cloudflare Dashboard](https://dash.cloudflare.com/) → **Storage & Databases** → **D1 SQL Database** → **Create**.
+   * Name it (e.g. `smartrise-portfolio-db`).
+   * *(Optional)* Open the D1 **Console** tab and run the SQL from [`d1-schema.sql`](d1-schema.sql) (Functions also auto-create the table on first request).
 
----
+2. **Deploy via Cloudflare Pages:**
+   * Push this repository to GitHub.
+   * Go to **Workers & Pages** → **Create** → **Pages** → **Connect to Git** and select your repo.
+   * Build settings:
+     * **Framework preset:** `Next.js (Static HTML Export)`
+     * **Build command:** `npm run build`
+     * **Build output directory:** `out`
 
-## 🗄️ Supabase Database Setup
+3. **Bind D1 Database (Required):**
+   * In your Cloudflare Pages project → **Settings** → **Bindings** (or **Functions > D1 database bindings**) → **Add**:
+     * **Variable name:** `DB`
+     * **D1 database:** select your new `smartrise-portfolio-db` (set for both Production & Preview).
 
-To enable cloud persistence across devices:
-1. Create a free project on [Supabase](https://supabase.com).
-2. Open the **SQL Editor** in the Supabase Dashboard.
-3. Paste the contents of `supabase-schema.sql` and click **Run**.
-4. Retrieve your **Project URL** and **Anon Key** from **Project Settings > API** and add them to `.env.local`.
+4. **Set Admin Security Environment Variables (Recommended):**
+   * Go to **Settings** → **Environment variables** and add:
+     * `ADMIN_PASSWORD` = your strong admin password *(if omitted, defaults to `smartrise2026`)*
+     * `AUTH_SECRET` = a long random secret string *(optional, signs session cookies)*
+     * `ADMIN_EMAIL` = your admin email *(optional — if set, login requires both email & password)*
 
----
+5. **(Optional) Bind Cloudflare R2 for Direct Image Uploads:**
+   * Create an R2 bucket (e.g. `smartrise-media`), then in Pages **Settings → Bindings**, add an **R2 bucket** binding named `MEDIA_BUCKET`. Uploaded thumbnails and screenshots from `/admin` will then store in R2 and serve via `/api/media/<key>`.
 
-## 🌐 Free Cloudflare Pages Deployment
-
-This project is optimized for **100% free forever** deployment on **Cloudflare Pages**:
-
-1. Push your code to GitHub.
-2. In the [Cloudflare Dashboard](https://dash.cloudflare.com/):
-   * Go to **Workers & Pages** > **Create application** > **Pages** > **Connect to Git**.
-   * Select your repository.
-3. Build Configuration:
-   * **Framework preset:** `Next.js (Static HTML Export)`
-   * **Build command:** `npm run build`
-   * **Build output directory:** `out`
-4. Set Environment Variables (`NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`).
-5. Click **Save and Deploy**.
+6. **Redeploy & Sync:**
+   * Trigger a new deployment (or push a commit) so the bindings take effect.
+   * Visit `https://your-site.pages.dev/admin`, log in, and click **Sync Defaults to Database** (or **Add New Project**) to manage everything live from D1!
 
 ---
 

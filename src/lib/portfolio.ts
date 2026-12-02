@@ -1,41 +1,21 @@
 import { PortfolioItem } from '@/types/portfolio';
 import { AGENCY_INFO, INITIAL_PORTFOLIO_ITEMS } from './constants';
-import { supabase, isSupabaseConfigured } from './supabase';
 
 export const LOCAL_STORAGE_KEY = 'smartrise_portfolio_items';
 export const PORTFOLIO_UPDATED_EVENT = 'smartrise-portfolio-updated';
 
-export interface SupabasePortfolioRow {
-  id: string;
-  title: string;
-  category: PortfolioItem['category'];
-  description: string | null;
-  image_url: string;
-  full_screenshot_url?: string | null;
-  video_url: string | null;
-  live_demo_url: string | null;
-  tags: string[] | null;
-  client: string | null;
-  created_at: string | null;
-  featured: boolean | null;
-}
+export type PortfolioDataSource = 'd1' | 'local' | 'default';
 
-export function mapRowToPortfolioItem(row: SupabasePortfolioRow): PortfolioItem {
-  return {
-    id: row.id,
-    title: row.title,
-    category: row.category,
-    description: row.description ?? '',
-    imageUrl: row.image_url,
-    fullScreenshotUrl: row.full_screenshot_url || undefined,
-    videoUrl: row.video_url || undefined,
-    liveDemoUrl: row.live_demo_url || undefined,
-    tags: row.tags ?? [],
-    client: row.client || undefined,
-    createdAt: row.created_at || undefined,
-    featured: Boolean(row.featured),
-  };
-}
+export const REMOVED_DEMO_IMAGE_PATHS = new Set([
+  '/portfolio/web-1.svg',
+  '/portfolio/web-2.svg',
+  '/portfolio/web-3.svg',
+  '/portfolio/web-4.svg',
+  '/portfolio/video-1.svg',
+  '/portfolio/video-2.svg',
+  '/portfolio/video-3.svg',
+  '/portfolio/video-4.svg',
+]);
 
 /**
  * Builds a properly encoded WhatsApp chat URL targeting SmartRise Studio.
@@ -90,21 +70,8 @@ export function extractGoogleDriveFileId(url?: string): string | null {
   return queryMatch ? queryMatch[1] : null;
 }
 
-export type PortfolioDataSource = 'supabase' | 'local' | 'default';
-
-export const REMOVED_DEMO_IMAGE_PATHS = new Set([
-  '/portfolio/web-1.svg',
-  '/portfolio/web-2.svg',
-  '/portfolio/web-3.svg',
-  '/portfolio/web-4.svg',
-  '/portfolio/video-1.svg',
-  '/portfolio/video-2.svg',
-  '/portfolio/video-3.svg',
-  '/portfolio/video-4.svg',
-]);
-
 /**
- * Checks whether an ID is a valid PostgreSQL UUID string.
+ * Checks whether an ID is a valid UUID string.
  */
 export function isUuid(id: string): boolean {
   return /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id);
@@ -144,67 +111,58 @@ function reconcileLegacyDemos(items: PortfolioItem[]): {
 }
 
 /**
- * Loads portfolio items along with the active data source metadata.
+ * Loads portfolio items from Cloudflare D1 (/api/projects), localStorage fallback,
+ * or default INITIAL_PORTFOLIO_ITEMS along with source metadata.
  */
 export async function loadPortfolioProjectsWithMeta(): Promise<{
   items: PortfolioItem[];
   source: PortfolioDataSource;
-  supabaseEmpty: boolean;
+  dbEmpty: boolean;
   hasLegacyDemos: boolean;
-  supabaseError?: string;
+  apiAvailable: boolean;
+  dbError?: string;
 }> {
-  let supabaseEmpty = false;
-
-  if (isSupabaseConfigured && supabase) {
+  if (typeof window !== 'undefined') {
     try {
-      const { data, error } = await supabase
-        .from('portfolio_projects')
-        .select('*')
-        .order('created_at', { ascending: false });
+      const response = await fetch('/api/projects', { cache: 'no-store' });
 
-      if (!error && data) {
-        if (data.length > 0) {
-          const mapped = (data as SupabasePortfolioRow[]).map(mapRowToPortfolioItem);
-          const reconciled = reconcileLegacyDemos(mapped);
+      if (response.ok) {
+        const data = (await response.json()) as { items?: PortfolioItem[] };
+        const items = Array.isArray(data.items) ? data.items : [];
+        if (items.length > 0) {
+          const reconciled = reconcileLegacyDemos(items);
           return {
             items: reconciled.items,
-            source: 'supabase',
-            supabaseEmpty: false,
+            source: 'd1',
+            dbEmpty: false,
             hasLegacyDemos: reconciled.hasLegacyDemos,
+            apiAvailable: true,
           };
         }
-        supabaseEmpty = true;
         return {
           items: INITIAL_PORTFOLIO_ITEMS,
           source: 'default',
-          supabaseEmpty: true,
+          dbEmpty: true,
           hasLegacyDemos: false,
+          apiAvailable: true,
         };
       }
 
-      if (error) {
-        console.warn('Supabase fetch error, using built-in defaults', error);
+      if (response.status === 503 || response.status === 500) {
+        const data = (await response.json().catch(() => ({}))) as { error?: string };
         return {
           items: INITIAL_PORTFOLIO_ITEMS,
           source: 'default',
-          supabaseEmpty: false,
+          dbEmpty: false,
           hasLegacyDemos: false,
-          supabaseError: `${error.message}${error.code ? ` [${error.code}]` : ''}`,
+          apiAvailable: true,
+          dbError: data.error || 'Cloudflare D1 database is not bound yet.',
         };
       }
-    } catch (err) {
-      console.warn('Supabase fetch failed, using built-in defaults', err);
-      return {
-        items: INITIAL_PORTFOLIO_ITEMS,
-        source: 'default',
-        supabaseEmpty: false,
-        hasLegacyDemos: false,
-        supabaseError: err instanceof Error ? err.message : 'Supabase connection error',
-      };
+    } catch {
+      // /api/projects unavailable (e.g. local next dev without Wrangler) -> fall back to localStorage
     }
-  }
 
-  if (typeof window !== 'undefined') {
     try {
       const local = window.localStorage.getItem(LOCAL_STORAGE_KEY);
       if (local !== null) {
@@ -224,8 +182,9 @@ export async function loadPortfolioProjectsWithMeta(): Promise<{
           return {
             items: reconciled.items,
             source: 'local',
-            supabaseEmpty,
+            dbEmpty: false,
             hasLegacyDemos: false,
+            apiAvailable: false,
           };
         }
       }
@@ -237,13 +196,14 @@ export async function loadPortfolioProjectsWithMeta(): Promise<{
   return {
     items: INITIAL_PORTFOLIO_ITEMS,
     source: 'default',
-    supabaseEmpty,
+    dbEmpty: false,
     hasLegacyDemos: false,
+    apiAvailable: false,
   };
 }
 
 /**
- * Loads portfolio items from Supabase (if configured), localStorage fallback,
+ * Loads portfolio items from Cloudflare D1 (if available), localStorage fallback,
  * or default INITIAL_PORTFOLIO_ITEMS.
  */
 export async function loadPortfolioProjects(): Promise<PortfolioItem[]> {
@@ -286,7 +246,7 @@ export function resetLocalPortfolioProjects(): PortfolioItem[] {
 }
 
 /**
- * Finds a single portfolio item by ID across Supabase, localStorage, and constants.
+ * Finds a single portfolio item by ID across Cloudflare D1, localStorage, and constants.
  */
 export async function findPortfolioProjectById(id: string): Promise<PortfolioItem | null> {
   const decodedId = decodeURIComponent(id);
