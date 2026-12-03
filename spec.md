@@ -109,7 +109,7 @@ The primary goal of this web application is to act as a **high-converting visual
 ### 4.4 Our Works Portfolio (`src/app/our-works/page.tsx`, `PortfolioSection.tsx`, `PortfolioMarqueeRow.tsx`)
 * **Header:** Minimal `Our Works!` (`Works!` in `#044DF2`) + subtitle (no pill tags above headings).
 * **Adaptive Category Rows (`Website Design`, `Video Editing`, `Graphic Design`):**
-  * Renders a clean static row when a category has `1–2` items and automatically activates an edge-to-edge infinite marquee (`60fps` GPU transform + Prev/Pause/Next controls) when `3+` items exist.
+  * Renders a clean static row when a category has `1–2` items and automatically activates an edge-to-edge auto-scrolling infinite marquee (`60fps` GPU transform, pause on hover/touch, no arrow/pause buttons or side fade overlays) when `3+` items exist.
   * Skeleton loading state prevents flash/overwrite on page reload while `/api/projects` loads from D1.
 * **Website Cards & Dedicated Preview Page (`src/app/our-works/website/page.tsx`):**
   * Minimal website card displays thumbnail (`object-contain` on `#27282C`) + Title + Subtitle/Description.

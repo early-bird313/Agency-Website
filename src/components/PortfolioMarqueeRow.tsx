@@ -1,7 +1,6 @@
 'use client';
 
-import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowLeft, ArrowRight, Pause, Play } from 'lucide-react';
+import React, { useEffect, useMemo, useRef } from 'react';
 
 interface PortfolioMarqueeRowProps<T> {
   id: string;
@@ -24,19 +23,11 @@ export default function PortfolioMarqueeRow<T>({
   const firstHalfRef = useRef<HTMLDivElement | null>(null);
   const halfWidthRef = useRef<number>(0);
   const offsetRef = useRef<number>(0);
-  const nudgeRemainingRef = useRef<number>(0);
   const isHoveredRef = useRef<boolean>(false);
-  const isPausedRef = useRef<boolean>(false);
   const isTouchingRef = useRef<boolean>(false);
   const touchStartXRef = useRef<number>(0);
   const lastTouchXRef = useRef<number>(0);
   const didSwipeRef = useRef<boolean>(false);
-
-  const [isPaused, setIsPaused] = useState(false);
-
-  useEffect(() => {
-    isPausedRef.current = isPaused;
-  }, [isPaused]);
 
   const shouldMarquee = items.length >= 3;
 
@@ -80,18 +71,8 @@ export default function PortfolioMarqueeRow<T>({
 
       const halfWidth = halfWidthRef.current;
 
-      if (!isPausedRef.current && !isHoveredRef.current && !isTouchingRef.current) {
+      if (!isHoveredRef.current && !isTouchingRef.current) {
         offsetRef.current += speedPxPerSec * dt;
-      }
-
-      // Smoothly apply any manual Prev / Next step nudge
-      if (Math.abs(nudgeRemainingRef.current) > 0.4) {
-        const step = nudgeRemainingRef.current * Math.min(1, dt * 11);
-        offsetRef.current += step;
-        nudgeRemainingRef.current -= step;
-      } else if (nudgeRemainingRef.current !== 0) {
-        offsetRef.current += nudgeRemainingRef.current;
-        nudgeRemainingRef.current = 0;
       }
 
       if (halfWidth > 0) {
@@ -108,10 +89,6 @@ export default function PortfolioMarqueeRow<T>({
     rafId = window.requestAnimationFrame(tick);
     return () => window.cancelAnimationFrame(rafId);
   }, [repeatedItems.length, speedPxPerSec]);
-
-  const handleStep = (deltaPx: number) => {
-    nudgeRemainingRef.current += deltaPx;
-  };
 
   const handleTouchStart = (e: React.TouchEvent) => {
     isTouchingRef.current = true;
@@ -157,55 +134,13 @@ export default function PortfolioMarqueeRow<T>({
     <div id={id} className="scroll-mt-24">
       {/* Row Header */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-7">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 border-b border-[#E8E2D8]">
-          <div>
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-stone-950 tracking-tight">
-              {title}
-            </h2>
-            <p className="mt-1.5 text-sm sm:text-base text-stone-600 max-w-2xl">
-              {subtitle}
-            </p>
-          </div>
-
-          {/* Slider Controls (only shown when marquee loop is active) */}
-          {shouldMarquee && (
-            <div className="flex items-center gap-2 shrink-0 self-start sm:self-end">
-              <button
-                type="button"
-                onClick={() => handleStep(-380)}
-                aria-label={`Slide ${title} left`}
-                className="w-10 h-10 rounded-full bg-white border border-[#E8E2D8] hover:border-stone-900 text-stone-700 hover:text-stone-950 flex items-center justify-center shadow-xs transition-all active:scale-95 cursor-pointer"
-              >
-                <ArrowLeft className="w-4 h-4" />
-              </button>
-              <button
-                type="button"
-                onClick={() => setIsPaused((prev) => !prev)}
-                aria-label={isPaused ? `Play ${title} slider` : `Pause ${title} slider`}
-                className="inline-flex items-center gap-1.5 px-3.5 h-10 rounded-full bg-white border border-[#E8E2D8] hover:border-blue-500 text-xs font-semibold text-stone-700 hover:text-blue-600 shadow-xs transition-all cursor-pointer"
-              >
-                {isPaused ? (
-                  <>
-                    <Play className="w-3.5 h-3.5 fill-current" />
-                    <span>Resume</span>
-                  </>
-                ) : (
-                  <>
-                    <Pause className="w-3.5 h-3.5" />
-                    <span>Pause</span>
-                  </>
-                )}
-              </button>
-              <button
-                type="button"
-                onClick={() => handleStep(380)}
-                aria-label={`Slide ${title} right`}
-                className="w-10 h-10 rounded-full bg-white border border-[#E8E2D8] hover:border-stone-900 text-stone-700 hover:text-stone-950 flex items-center justify-center shadow-xs transition-all active:scale-95 cursor-pointer"
-              >
-                <ArrowRight className="w-4 h-4" />
-              </button>
-            </div>
-          )}
+        <div className="pb-5 border-b border-[#E8E2D8]">
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-stone-950 tracking-tight">
+            {title}
+          </h2>
+          <p className="mt-1.5 text-sm sm:text-base text-stone-600 max-w-2xl">
+            {subtitle}
+          </p>
         </div>
       </div>
 
@@ -242,17 +177,7 @@ export default function PortfolioMarqueeRow<T>({
           onTouchEnd={handleTouchEnd}
           onClickCapture={handleClickCapture}
         >
-          {/* Soft Edge Fade Gradients matching #FAF8F5 canvas */}
-          <div
-            aria-hidden="true"
-            className="hidden sm:block pointer-events-none absolute inset-y-0 left-0 w-12 md:w-20 bg-gradient-to-r from-[#FAF8F5] to-transparent z-10"
-          />
-          <div
-            aria-hidden="true"
-            className="hidden sm:block pointer-events-none absolute inset-y-0 right-0 w-12 md:w-20 bg-gradient-to-l from-[#FAF8F5] to-transparent z-10"
-          />
-
-          <div ref={trackRef} className="flex w-max will-change-transform pl-4 sm:pl-8">
+          <div ref={trackRef} className="flex w-max will-change-transform">
             {/* Primary Track Half */}
             <div ref={firstHalfRef} className="flex items-stretch gap-6 pr-6 shrink-0">
               {repeatedItems.map((item, idx) => renderCard(item, false, idx))}
