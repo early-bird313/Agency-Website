@@ -13,7 +13,6 @@ import PortfolioMarqueeRow from './PortfolioMarqueeRow';
 import ProjectModal from './ProjectModal';
 import {
   ArrowUpRight,
-  Palette,
   Play,
 } from 'lucide-react';
 
@@ -232,58 +231,35 @@ export default function PortfolioSection() {
                 tabIndex={isDuplicate ? -1 : undefined}
                 className="group w-[300px] sm:w-[360px] lg:w-[400px] shrink-0 bg-white rounded-3xl overflow-hidden border border-[#E8E2D8] shadow-xs hover:shadow-xl hover:border-blue-400 transition-all duration-300 flex flex-col text-left cursor-pointer"
               >
-                {/* Artwork Frame (object-contain on midnight canvas prevents cropping 1:1 posters) */}
+                {/* Artwork Thumbnail (clean blurred ambient fill + full uncropped artwork, matching Video Editing card layout) */}
                 <div className="relative w-full aspect-[4/3] bg-[#070D1E] overflow-hidden">
+                  <Image
+                    src={project.imageUrl}
+                    alt=""
+                    aria-hidden="true"
+                    fill
+                    unoptimized
+                    className="object-cover scale-110 blur-2xl opacity-80 pointer-events-none"
+                    sizes="(max-width: 640px) 300px, 400px"
+                  />
                   <Image
                     src={project.imageUrl}
                     alt={project.title}
                     fill
                     unoptimized
-                    className="object-contain p-1.5 group-hover:scale-105 transition-transform duration-500"
+                    className="relative z-[1] object-contain group-hover:scale-105 transition-transform duration-500"
                     sizes="(max-width: 640px) 300px, 400px"
                   />
-
-                  <div className="absolute top-3.5 left-3.5 z-10">
-                    <span className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-white/95 text-stone-900 shadow-xs">
-                      <Palette className="w-3 h-3 text-blue-600" />
-                      <span>Graphic Design</span>
-                    </span>
-                  </div>
-
-                  <div className="absolute inset-0 bg-gradient-to-t from-stone-950/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
-                    <span className="inline-flex items-center gap-1.5 text-xs font-bold text-white bg-blue-600 px-3.5 py-1.5 rounded-full shadow-sm">
-                      <span>View Artwork</span>
-                      <ArrowUpRight className="w-3.5 h-3.5" />
-                    </span>
-                  </div>
                 </div>
 
-                {/* Card Copy */}
-                <div className="p-5 flex-1 flex flex-col justify-between w-full">
-                  <div>
-                    <div className="text-[11px] font-bold text-blue-600 uppercase tracking-wider mb-1">
-                      {project.client || 'Brand Creative'}
-                    </div>
-                    <h3 className="font-bold text-base sm:text-lg text-stone-950 group-hover:text-blue-600 transition-colors line-clamp-1">
-                      {project.title}
-                    </h3>
-                    <p className="mt-1.5 text-xs sm:text-sm text-stone-500 line-clamp-2 leading-relaxed">
-                      {project.description}
-                    </p>
-                  </div>
-
-                  {project.tags && project.tags.length > 0 && (
-                    <div className="mt-4 pt-3 border-t border-stone-100 flex flex-wrap gap-1.5">
-                      {project.tags.slice(0, 3).map((tag, tIdx) => (
-                        <span
-                          key={tIdx}
-                          className="text-[11px] font-medium text-stone-500 bg-[#FAF8F5] px-2.5 py-0.5 rounded-md border border-[#E8E2D8]/70"
-                        >
-                          #{tag}
-                        </span>
-                      ))}
-                    </div>
-                  )}
+                {/* Card Copy (Title & Subtitle Only) */}
+                <div className="p-5 flex-1 flex flex-col w-full">
+                  <h3 className="font-bold text-base sm:text-lg text-stone-950 group-hover:text-blue-600 transition-colors line-clamp-1">
+                    {project.title}
+                  </h3>
+                  <p className="mt-1.5 text-xs sm:text-sm text-stone-500 line-clamp-2 leading-relaxed">
+                    {project.description}
+                  </p>
                 </div>
               </button>
             )}

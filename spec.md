@@ -119,7 +119,7 @@ The primary goal of this web application is to act as a **high-converting visual
   * Clicking opens a clean full-viewport lightbox (`aspect-[9/16]` for vertical Reels/Shorts or `aspect-video` for landscape) without headers, tags, or footer bars.
   * Supports **Google Drive** (`/file/d/.../view` -> `/preview`), **YouTube / YouTube Shorts**, **Vimeo**, and direct **`.mp4`/`.webm`/`.mov`** with automatic orientation detection.
 * **Graphic Design Cards & Lightbox (`src/components/ProjectModal.tsx`):**
-  * `object-contain` on `#070D1E` midnight canvas opening a clean modal with artwork preview and description.
+  * Minimal card displays clean unobstructed artwork (`object-contain` over blurred ambient fill inside `aspect-[4/3]`, matching Video Editing card layout with Title + Subtitle only — no category badge, client label, or `#tags`), opening a clean modal with artwork preview and description.
 
 ---
 
