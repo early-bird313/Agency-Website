@@ -116,8 +116,8 @@ The primary goal of this web application is to act as a **high-converting visual
   * Clicking navigates to `/our-works/website?id=<id>` displaying project title, description, tags, `Visit Live Website` & `Build Similar Site` CTAs, and an unobstructed full-page homepage preview (`fullScreenshotUrl || imageUrl`).
 * **Video Editing Cards & Full-Viewport Lightbox (`src/components/ProjectModal.tsx`):**
   * Minimal card displays thumbnail + Play overlay + Title + Subtitle/Description (no category/client/hashtag pills).
-  * Clicking opens a clean full-viewport lightbox (`aspect-[9/16]` for vertical Reels/Shorts or `aspect-video` for landscape) without headers, tags, or footer bars.
-  * Supports **Google Drive** (`/file/d/.../view` -> `/preview`), **YouTube / YouTube Shorts**, **Vimeo**, and direct **`.mp4`/`.webm`/`.mov`** with automatic orientation detection.
+  * Clicking opens a clean full-viewport lightbox (`aspect-video` uniform `16:9` player up to `980px`) without headers, tags, or footer bars.
+  * Supports **Google Drive** (`/file/d/.../view` -> `/preview`), **YouTube / YouTube Shorts**, **Vimeo**, and direct **`.mp4`/`.webm`/`.mov`** videos.
 * **Graphic Design Cards & Lightbox (`src/components/ProjectModal.tsx`):**
   * Minimal card displays clean unobstructed artwork (`object-contain` over blurred ambient fill inside `aspect-[4/3]`, matching Video Editing card layout with Title + Subtitle only — no category badge, client label, or `#tags`), opening a clean modal with artwork preview and description.
 
@@ -167,7 +167,7 @@ export function buildWhatsAppUrl(message: string): string {
 
 1. **Performance & Core Web Vitals:**
    * Static HTML export (`out/`) served from Cloudflare Pages global edge network.
-   * Zero-CLS responsive aspect ratios (`aspect-[3168/1344]` hero, `aspect-[4/3]` cards, `aspect-[9/16]` / `aspect-video` lightbox).
+   * Zero-CLS responsive aspect ratios (`aspect-[3168/1344]` hero, `aspect-[4/3]` cards, `aspect-video` lightbox).
 2. **Mobile Responsiveness:**
    * Tested across Mobile (`390px`), Tablet (`768px`), Laptop (`1280px`), and Desktop (`1440px+`) with `overflow-x: hidden`.
 3. **SEO & Metadata:**
